@@ -421,3 +421,7 @@ ul.pills, ol.pills { list-style: none; padding: 0; margin: 0; }
 .viewer__desc { margin: 14px 0 20px; font-size: 16px; max-width: 70ch; opacity: .8; }
 .viewer__pages { display: flex; flex-direction: column; gap: 14px; }
 .viewer__pages img { width: 100%; height: auto; border-radius: 18px; background: #fff; }
+
+/* Work page: More Projects tiles reuse the archive viewer */
+.tile .archive__open { border-radius: 22px; }
+.tile h3 { font-size: 20px; }
