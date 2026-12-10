@@ -440,3 +440,7 @@ section[aria-labelledby="journey-title"] { padding-top: 94px; }
   ul.tools.pills { margin-top: 28px; }
   section[aria-labelledby="journey-title"] { padding-top: 80px; }
 }
+
+/* Crisp pill outlines: whole-pixel borders so no edge gets dropped */
+.pill, .topics span { border-width: 1px; }
+.journey .pill { line-height: 1.2; }
