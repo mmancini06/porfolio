@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Work — Madison Mancini</title>
+  <meta name="description" content="UX/UI, branding and graphic design projects by Madison Mancini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__home" href="index.html"><img src="assets/site/logotype.svg" width="149" height="54" alt="Madison Mancini — home"></a>
+      <a class="nav__badge" href="index.html" aria-hidden="true" tabindex="-1"><img src="assets/site/mm-logo.svg" width="128" height="126" alt=""></a>
+      <ul class="nav__links">
+        <li><a href="work.html" aria-current="page">My work</a></li>
+        <li><a href="archives.html">Archives</a></li>
+        <li><a href="about.html">More about me</a></li>
+        <li><a class="btn btn--grad" href="contact.html">Say hi! ✦</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-hero">
+      <h1><img class="type type--hero" src="assets/site/type/h-my-work.svg" width="669" height="193" alt="My work"></h1>
+      <p class="lede">A collection of UX/UI, branding and graphic design projects — from first sketch to final screens.</p>
+      <div class="filters" data-filters="#work-list" role="group" aria-label="Filter projects">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="uxui" aria-pressed="false">UX/UI</button>
+        <button class="chip" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+        <button class="chip" type="button" data-filter="print" aria-pressed="false">Print</button>
+        <button class="chip" type="button" data-filter="digital" aria-pressed="false">Digital</button>
+      </div>
+    </section>
+
+    <div id="work-list">
+      <article class="feature card" id="outset" data-cat="uxui digital">
+        <div class="media collage-outset">
+          <img class="a" src="assets/outset/02-categories.png" alt="" loading="lazy">
+          <img class="b" src="assets/outset/03-transfer-send.png" alt="" loading="lazy">
+          <img class="c" src="assets/outset/01-dashboard.png" alt="Outset dashboard showing total savings and an upcoming trip goal" loading="lazy">
+        </div>
+        <div class="feature__text">
+          <span class="narrow">01</span>
+          <h2><img class="type type--lg" src="assets/site/type/p-outset.svg" width="551" height="193" alt="Outset"></h2>
+          <p class="kicker">A home for all of your planned spending — and more.</p>
+          <ul class="pills"><li class="pill">Web app</li><li class="pill">UX/UI</li><li class="pill">Finance</li></ul>
+          <p class="blurb">Save toward trips and splurges with goals you can share, collaborate on, and even compete on — plus rewards along the way.</p>
+          <dl class="meta">
+            <div><dt>ROLE</dt><dd>UX/UI Designer</dd></div>
+            <div><dt>TOOLS</dt><dd>Figma, Claude Code</dd></div>
+            <div><dt>TIMELINE</dt><dd>[# weeks]</dd></div>
+          </dl>
+          <a class="btn btn--grad" href="outset.html" style="align-self:flex-start">View case study</a>
+        </div>
+      </article>
+
+      <article class="feature feature--flip card" id="prepwise" data-cat="uxui digital">
+        <div class="media media--hot collage-phones">
+          <img src="assets/prepwise/12-todays-menu.png" alt="" loading="lazy">
+          <img src="assets/prepwise/04-hello-kent.png" alt="PrepWise home screen greeting the user" loading="lazy">
+          <img src="assets/prepwise/14-lessons.png" alt="" loading="lazy">
+        </div>
+        <div class="feature__text">
+          <span class="narrow">02</span>
+          <h2><img class="type type--lg" src="assets/site/type/p-prepwise.svg" width="687" height="193" alt="PrepWise"></h2>
+          <p class="kicker">Meal prep made simple, with a guide named Pip.</p>
+          <ul class="pills"><li class="pill">Mobile app</li><li class="pill">UX/UI</li><li class="pill">Food</li></ul>
+          <p class="blurb">Plans your week, builds the grocery list, and teaches you to cook one lesson at a time — designed for busy students.</p>
+          <dl class="meta">
+            <div><dt>ROLE</dt><dd>UX/UI Designer</dd></div>
+            <div><dt>TOOLS</dt><dd>Figma</dd></div>
+            <div><dt>TIMELINE</dt><dd>[# weeks]</dd></div>
+          </dl>
+          <span class="btn btn--grad" aria-disabled="true" style="align-self:flex-start">Case study coming soon</span>
+        </div>
+      </article>
+
+      <section class="section" style="padding-top:85.8px" aria-labelledby="more-title">
+        <h2 id="more-title" class="center" style="display:flex;justify-content:center"><img class="type type--lg" src="assets/site/type/h-more-projects.svg" width="1148" height="193" alt="More projects"></h2>
+        <div class="grid-3">
+          <article class="tile card" data-cat="branding"><div class="placeholder">Add image</div><h3>[Project name]</h3><div class="row"><span class="pill">Branding</span><span class="narrow">[Year]</span></div></article>
+          <article class="tile card" data-cat="print"><div class="placeholder">Add image</div><h3>[Project name]</h3><div class="row"><span class="pill">Print</span><span class="narrow">[Year]</span></div></article>
+          <article class="tile card" data-cat="digital"><div class="placeholder">Add image</div><h3>[Project name]</h3><div class="row"><span class="pill">Digital</span><span class="narrow">[Year]</span></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="finale">
+    <h2><img class="type" src="assets/site/type/h-lets-make-fun.svg" width="1069" height="338" alt="Let’s make something fun!"></h2>
+    <p>Have a project, an internship, or just want to say hi? My inbox is open!</p>
+    <div class="actions">
+      <a class="btn btn--outline" href="contact.html">Get in touch</a>
+      <a class="btn btn--glass" href="#" aria-disabled="true" title="Resume coming soon">Download resume</a>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Madison Mancini</span>
+      <nav aria-label="Social"><a href="https://www.linkedin.com/in/madison-mancini" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/mads.mancini/" target="_blank" rel="noopener">Instagram</a><a href="#">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

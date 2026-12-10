@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Say Hi — Madison Mancini</title>
+  <meta name="description" content="Get in touch with Madison Mancini about internships, freelance projects or collaborations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__home" href="index.html"><img src="assets/site/logotype.svg" width="149" height="54" alt="Madison Mancini — home"></a>
+      <a class="nav__badge" href="index.html" aria-hidden="true" tabindex="-1"><img src="assets/site/mm-logo.svg" width="128" height="126" alt=""></a>
+      <ul class="nav__links">
+        <li><a href="work.html">My work</a></li>
+        <li><a href="archives.html">Archives</a></li>
+        <li><a href="about.html">More about me</a></li>
+        <li><a class="btn btn--grad" href="contact.html" aria-current="page">Say hi! ✦</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-hero">
+      <h1 style="align-items:center;gap:.3em"><img class="type type--hero" src="assets/site/type/h-say-hi.svg" width="462" height="193" alt="Say hi!"><span aria-hidden="true" style="color:#fff;font-size:clamp(37.4px,10vw,109.2px);line-height:1">✦</span></h1>
+      <p class="lede">Have a project, an internship, or just want to chat? I’d love to hear from you.</p>
+    </section>
+
+    <section class="contact card" aria-labelledby="note-title">
+      <!-- Set data-to to the email address messages should go to -->
+      <form class="form" id="contact-form" data-to="">
+        <h2 id="note-title"><img class="type type--sm" src="assets/site/type/h-send-note.svg" width="861" height="145" alt="Send me a note"></h2>
+        <div class="two">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="First and last name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+        </div>
+        <fieldset class="field">
+          <legend>What’s this about?</legend>
+          <div class="topics">
+            <label><input type="radio" name="topic" value="Internship" checked><span>Internship</span></label>
+            <label><input type="radio" name="topic" value="Freelance project"><span>Freelance project</span></label>
+            <label><input type="radio" name="topic" value="Collaboration"><span>Collaboration</span></label>
+            <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me a little about what you have in mind…" required></textarea></div>
+        <button class="btn btn--grad" type="submit">Send message ✦</button>
+        <p class="form-status" role="status"></p>
+      </form>
+
+      <aside class="info" aria-labelledby="ways-title">
+        <h2 id="ways-title"><img class="type type--xs" src="assets/site/type/h-other-ways.svg" width="822" height="259" alt="Other ways to reach me" style="height:clamp(37.4px,5vw,54.6px)"></h2>
+        <dl>
+          <div><dt>LINKEDIN</dt><dd><a href="https://www.linkedin.com/in/madison-mancini" target="_blank" rel="noopener">linkedin.com/in/madison-mancini</a></dd></div>
+          <div><dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/mads.mancini/" target="_blank" rel="noopener">@mads.mancini</a></dd></div>
+          <div><dt>BASED IN</dt><dd>Las Vegas &amp; Reno, NV</dd></div>
+        </dl>
+        <p class="status">Open to internships · Spring 2026</p>
+        <a class="btn btn--white" href="#" aria-disabled="true" style="align-self:flex-start" title="Resume coming soon">Download resume ↓</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer-bar footer-bar--pill">
+    <span>© 2026 Madison Mancini</span>
+    <nav aria-label="Social"><a href="https://www.linkedin.com/in/madison-mancini" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/mads.mancini/" target="_blank" rel="noopener">Instagram</a><a href="#">Back to top ↑</a></nav>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

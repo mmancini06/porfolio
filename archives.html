@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archives — Madison Mancini</title>
+  <meta name="description" content="Class projects, experiments, sketches and older work by Madison Mancini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__home" href="index.html"><img src="assets/site/logotype.svg" width="149" height="54" alt="Madison Mancini — home"></a>
+      <a class="nav__badge" href="index.html" aria-hidden="true" tabindex="-1"><img src="assets/site/mm-logo.svg" width="128" height="126" alt=""></a>
+      <ul class="nav__links">
+        <li><a href="work.html">My work</a></li>
+        <li><a href="archives.html" aria-current="page">Archives</a></li>
+        <li><a href="about.html">More about me</a></li>
+        <li><a class="btn btn--grad" href="contact.html">Say hi! ✦</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-hero">
+      <h1><img class="type type--hero" src="assets/site/type/h-archives.svg" width="688" height="193" alt="Archives"></h1>
+      <p class="lede">Class projects, experiments, sketches and older work — the stuff that got me here.</p>
+      <div class="filters" data-filters="#archive-grid" role="group" aria-label="Filter by type">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="print" aria-pressed="false">Print</button>
+        <button class="chip" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+        <button class="chip" type="button" data-filter="digital" aria-pressed="false">Digital</button>
+      </div>
+    </section>
+
+    <!-- Replace each placeholder with <img src="assets/archives/your-file.jpg" alt="…"> and fill in the caption -->
+    <div class="masonry" id="archive-grid">
+      <article class="archive card" data-cat="print"><div class="placeholder" style="height:241.8px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Poster · [Year]</span></div><span class="pill">Print</span></div></article>
+      <article class="archive card" data-cat="branding"><div class="placeholder" style="height:148.2px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Logo · [Year]</span></div><span class="pill">Branding</span></div></article>
+      <article class="archive card" data-cat="digital"><div class="placeholder" style="height:195px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Illustration · [Year]</span></div><span class="pill">Digital</span></div></article>
+      <article class="archive card" data-cat="print"><div class="placeholder" style="height:148.2px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Typography · [Year]</span></div><span class="pill">Print</span></div></article>
+      <article class="archive card" data-cat="branding"><div class="placeholder" style="height:273px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Packaging · [Year]</span></div><span class="pill">Branding</span></div></article>
+      <article class="archive card" data-cat="digital"><div class="placeholder" style="height:148.2px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Photography · [Year]</span></div><span class="pill">Digital</span></div></article>
+      <article class="archive card" data-cat="print"><div class="placeholder" style="height:210.6px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Editorial · [Year]</span></div><span class="pill">Print</span></div></article>
+      <article class="archive card" data-cat="digital"><div class="placeholder" style="height:163.8px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Social · [Year]</span></div><span class="pill">Digital</span></div></article>
+      <article class="archive card" data-cat="print branding digital"><div class="placeholder" style="height:210.6px">Add image</div><div class="cap"><div><strong>[Piece name]</strong><span class="narrow">Sketches · [Year]</span></div><span class="pill">Process</span></div></article>
+    </div>
+
+    <section class="section" style="padding-top:85.8px;text-align:center" aria-labelledby="sketch-title">
+      <h2 id="sketch-title" style="display:flex;justify-content:center"><img class="type type--lg" src="assets/site/type/h-sketchbook.svg" width="1687" height="193" alt="From the sketchbook"></h2>
+      <p class="lede">Thumbnails, doodles and early ideas</p>
+      <div class="sketches">
+        <div class="sketch"><div class="placeholder">Add sketch</div></div>
+        <div class="sketch"><div class="placeholder">Add sketch</div></div>
+        <div class="sketch"><div class="placeholder">Add sketch</div></div>
+        <div class="sketch"><div class="placeholder">Add sketch</div></div>
+      </div>
+      <a class="btn btn--glass" href="work.html" style="margin-top:34.3px">See my current work →</a>
+    </section>
+  </main>
+
+  <footer class="finale">
+    <h2><img class="type" src="assets/site/type/h-lets-make-fun.svg" width="1069" height="338" alt="Let’s make something fun!"></h2>
+    <p>Have a project, an internship, or just want to say hi? My inbox is open!</p>
+    <div class="actions">
+      <a class="btn btn--outline" href="contact.html">Get in touch</a>
+      <a class="btn btn--glass" href="#" aria-disabled="true" title="Resume coming soon">Download resume</a>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Madison Mancini</span>
+      <nav aria-label="Social"><a href="https://www.linkedin.com/in/madison-mancini" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/mads.mancini/" target="_blank" rel="noopener">Instagram</a><a href="#">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
