@@ -157,11 +157,11 @@ button { font: inherit; }
 .hero__logo { display: inline-block; position: relative; }
 .hero__logo .logotype { width: min(596.7px, 84vw); height: auto; }
 .hero__role { position: absolute; right: 0; bottom: -34px; height: clamp(12.5px, 2vw, 20.3px); width: auto; }
-.hero__hello { color: var(--white); font-size: clamp(14px, 1.8vw, 19.5px); margin: 62.4px auto 20.3px; max-width: 764.4px; }
+.hero__hello { color: var(--white); font-size: clamp(14px, 1.8vw, 19.5px); margin: 62.4px auto 20.3px; max-width: 860px; }
 
 /* ---------- Home about ---------- */
-.about { display: flex; align-items: center; margin-top: 85.8px; padding-right: var(--gutter); }
-.about__photo { flex: 0 0 auto; width: min(507.8px, 46vw); margin-left: -77px; z-index: 2; border-radius: 50%; }
+.about { display: flex; align-items: center; width: min(1150px, 100% - 2 * var(--gutter)); margin: 85.8px auto 0; }
+.about__photo { flex: 0 0 auto; width: min(430px, 40vw); margin-left: 0; z-index: 2; border-radius: 50%; }
 .about__card {
   flex: 1 1 auto; margin-left: -190px; padding: 34.3px 37.4px 34.3px 179.4px;
   text-align: center;
@@ -373,3 +373,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 
 ul.pills, ol.pills { list-style: none; padding: 0; margin: 0; }
 .about__card .type { height: clamp(56.2px, 9vw, 96.7px); }
+
+/* keep the About pills in a tidy 2 x 2 block like the Figma frame */
+.about__card .pills { max-width: 600px; margin-inline: auto; }
