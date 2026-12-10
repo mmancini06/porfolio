@@ -60,6 +60,30 @@
     });
   });
 
+  // ----- Archives viewer: click a piece to see all of its pages -----
+  var viewer = document.getElementById("viewer");
+  if (viewer && viewer.showModal) {
+    var vTitle = viewer.querySelector("#viewer-title"), vMeta = viewer.querySelector(".viewer__meta"),
+        vDesc = viewer.querySelector(".viewer__desc"), vPages = viewer.querySelector(".viewer__pages");
+    document.querySelectorAll(".archive__open").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        vTitle.textContent = btn.dataset.title;
+        vMeta.textContent = btn.dataset.meta;
+        vDesc.textContent = btn.dataset.desc;
+        vPages.innerHTML = "";
+        btn.dataset.pages.split(",").forEach(function (src, i) {
+          var img = document.createElement("img");
+          img.src = src; img.alt = btn.dataset.title + " — image " + (i + 1); img.loading = "lazy";
+          vPages.appendChild(img);
+        });
+        viewer.showModal();
+        viewer.scrollTop = 0;
+      });
+    });
+    viewer.querySelector(".viewer__close").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+  }
+
   // ----- Contact form: opens the visitor's email app with the message filled in -----
   var form = document.getElementById("contact-form");
   if (form) {
