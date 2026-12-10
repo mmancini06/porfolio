@@ -425,3 +425,7 @@ ul.pills, ol.pills { list-style: none; padding: 0; margin: 0; }
 /* Work page: More Projects tiles reuse the archive viewer */
 .tile .archive__open { border-radius: 22px; }
 .tile h3 { font-size: 20px; }
+
+/* Filter pills: white text; selected = black text on a white fill */
+.chip { color: var(--white); }
+.chip[aria-pressed="true"] { background: var(--white); color: var(--black); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
