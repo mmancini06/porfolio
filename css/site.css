@@ -380,3 +380,15 @@ ul.pills, ol.pills { list-style: none; padding: 0; margin: 0; }
 
 /* phones: fill the screen with the Figma background instead of a thin strip */
 @media (max-width: 820px) { body { background-size: cover, 100% 100%; } }
+
+/* About page: rounded-rectangle portrait beside the bio card (matches Figma "About · Desktop") */
+.bio { grid-template-columns: 411px 1fr; max-width: 1030px; margin-inline: auto; align-items: center; }
+.bio__photo--rect { width: 411px; aspect-ratio: 822 / 942; object-fit: cover; border-radius: 73px; margin-top: 40px; }
+.bio .bio__card { margin-left: -16px; }
+.hobbies { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin-inline: auto; }
+@media (max-width: 1100px) {
+  .bio { grid-template-columns: 1fr; }
+  .bio__photo--rect { width: min(330px, 78vw); margin: 0 auto -60px; border-radius: 56px; }
+  .bio .bio__card { margin-left: 0; padding-top: 90px; }
+}
+@media (max-width: 820px) { .hobbies { grid-template-columns: 1fr; } }
