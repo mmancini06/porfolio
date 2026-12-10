@@ -447,3 +447,6 @@ section[aria-labelledby="journey-title"] { padding-top: 94px; }
 
 /* Skills pills: don't inherit the Education row divider (was turning the top outline grey) */
 .journey .skills li.pill { display: inline-flex; gap: 0; padding: 7px 14px; border: 1px solid var(--black); }
+
+/* Hero "View my work" glass button: white text */
+.btn--glass-light { color: var(--white); }
