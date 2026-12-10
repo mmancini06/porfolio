@@ -450,3 +450,74 @@ section[aria-labelledby="journey-title"] { padding-top: 94px; }
 
 /* Hero "View my work" glass button: white text */
 .btn--glass-light { color: var(--white); }
+
+/* ================================================================
+   Match Figma "Home Page Final" sizing & spacing (measured at 1440px)
+   ================================================================ */
+@media (min-width: 1101px) {
+  /* nav sits lower, like Figma */
+  .site-header { padding-top: 88px; }
+
+  /* inner page titles */
+  .page-hero { padding-top: 84px; }
+  .page-hero img[src*="h-my-work"], .page-hero img[src*="h-archives"] { height: 168px; }
+  .page-hero img[src*="h-more-about-me"] { height: 150px; }
+  .page-hero img[src*="h-say-hi"] { height: 170px; }
+  .page-hero h1 span[aria-hidden] { font-size: 150px !important; }
+  .filters { margin-top: 35px; }
+
+  /* Home hero */
+  .hero { padding-top: 121px; }
+  .hero__hello { margin: 81px auto 30px; }
+
+  /* Home About: 540px photo + 760px card, 1260px wide */
+  .about { width: 1260px; margin-top: 121px; align-items: flex-start; }
+  .about__photo { width: 540px; }
+  .about__card { margin-left: -40px; margin-top: 45px; min-height: 422px; padding: 35px 48px 35px 82px; }
+  .about__card--left { padding-left: 82px; }
+  .about__card h2 img { height: 111px; }
+
+  /* Recent projects */
+  #projects { padding-top: 68px; }
+  #projects-title img { height: 112px; }
+  #projects .section__head { margin-bottom: 5px; }
+
+  /* Work page */
+  #outset { margin-top: 65px; }
+  section[aria-labelledby="more-title"] { padding-top: 70px !important; }
+
+  /* Archives page */
+  .masonry { margin-top: 32px; }
+
+  /* About page */
+  .bio { margin-top: 84px; align-items: start; grid-template-columns: 411px 631px; justify-content: center; }
+  .bio__photo--rect { margin-top: 54px; }
+  .bio .bio__card { margin-left: -20px; }
+  #hi-title img { height: 49px; }
+  section[aria-labelledby="tools-title"] { padding-top: 46px; }
+
+  /* Contact page */
+  .page-hero .lede { max-width: 900px; }
+  .contact { margin-top: 107px; }
+  .footer-bar--pill { margin-top: 137px; }
+
+  /* Footer "Lets make something fun!" */
+  .finale { margin-top: 180px; }
+}
+@media (min-width: 1101px) {
+  .about { margin-top: 85px; }
+  .about__card h2 img.type { height: 111px; }
+  .filters { margin-top: 48px; }
+  .bio { padding-left: 58px; }
+  .contact { margin-top: 92px; }
+  .footer-bar--pill { margin-top: 82px; }
+  body:has(#work-list) .finale { margin-top: 95px; }
+  body:has(#archive-grid) .finale { margin-top: 308px; }
+  body:has(.bio) .finale { margin-top: 157px; }
+}
+@media (min-width: 1101px) {
+  .finale { border-radius: 50% 50% 28px 28px / 420px 420px 28px 28px; padding-top: 170px; }
+  .about__card p { font-size: 17px; max-width: 600px; }
+  .about__card .pill { font-size: 12px; padding: 7px 14px; }
+  .journey h3 img.type { height: 34px; }
+}
