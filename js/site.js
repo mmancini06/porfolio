@@ -54,6 +54,8 @@
           var cats = item.getAttribute("data-cat").split(" ");
           item.hidden = !(f === "all" || cats.indexOf(f) !== -1);
         });
+        var note = document.querySelector(".empty-note");
+        if (note) note.hidden = !!target.querySelector("[data-cat]:not([hidden])");
       });
     });
   });
