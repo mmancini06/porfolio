@@ -609,3 +609,6 @@ img.cs-h { height: auto; max-width: 100%; }
 /* Live prototype: render the app at desktop width (1440) and scale it into the laptop */
 .laptop__live { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #0d090c; }
 .laptop__live iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(var(--s, .6)); }
+
+.cs-photo--lg { flex-basis: 282px; width: 282px; height: 282px; }
+@media (max-width: 900px) { .cs-photo--lg { width: 220px; height: 220px; flex-basis: auto; } }
