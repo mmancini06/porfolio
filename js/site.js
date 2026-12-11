@@ -84,6 +84,13 @@
     viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
   }
 
+
+  // ----- Live prototype: scale the 1440px app to fit the laptop screen -----
+  document.querySelectorAll("[data-live-scale]").forEach(function (box) {
+    function fit() { box.style.setProperty("--s", box.clientWidth / 1440); }
+    fit(); window.addEventListener("resize", fit);
+  });
+
   // ----- Contact form: opens the visitor's email app with the message filled in -----
   var form = document.getElementById("contact-form");
   if (form) {

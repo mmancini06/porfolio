@@ -4,98 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Outset — Case Study | Madison Mancini</title>
-  <meta name="description" content="Outset: a home for all of your planned spending and more. A UX case study by Madison Mancini.">
+  <meta name="description" content="Outset: a home for all of your planned spending, and more. A website UX/UI case study by Madison Mancini.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@300;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/case-study.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=202612101724">
+  
 </head>
 <body>
-  <main class="case-study">
 
-    <!-- Title -->
-    <header class="cs-hero">
-      <h1 class="cs-hero__title">
-        <img src="assets/outset/outset-wordmark.svg" width="366" height="165" alt="Outset">
-      </h1>
-      <p class="cs-body cs-hero__tagline">A home for all for all of your planned spending and more</p>
-    </header>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__home" href="index.html"><img src="assets/site/logotype.svg" width="149" height="54" alt="Madison Mancini — home"></a>
+      <a class="nav__badge" href="index.html" aria-hidden="true" tabindex="-1"><img src="assets/site/mm-logo.svg" width="128" height="126" alt=""></a>
+      <ul class="nav__links">
+        <li><a href="about.html">More about me</a></li>
+        <li><a href="work.html">My work</a></li>
+        <li><a href="archives.html">Archives</a></li>
+        <li><a class="btn btn--grad" href="contact.html">Say hi! ✦</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- Persona -->
-    <section class="cs-persona" aria-labelledby="persona-name">
-      <img class="cs-persona__photo" src="assets/outset/lauren-portrait.png" width="441" height="441" alt="Portrait of Lauren Price, the persona for Outset">
-      <dl class="cs-persona__details">
-        <div class="cs-persona__item">
-          <dt class="cs-label">WHO</dt>
-          <dd class="cs-persona__name" id="persona-name">Lauren Price</dd>
-        </div>
-        <div class="cs-persona__item">
-          <dt class="cs-label">WHAT</dt>
-          <dd class="cs-body">A woman in her mid 20s who wants to have a place to put her money for her future splurges or planned trips without just keeping all of her money in one savings account</dd>
-        </div>
-        <div class="cs-persona__item">
-          <dt class="cs-label">GOAL</dt>
-          <dd class="cs-body">Laurens biggest goal is to save up for a trip to the Maldives in the summer with her husband Daniel Price which they both collaborate on.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- Competitive landscape -->
-    <section class="cs-existing" aria-labelledby="existing-heading">
-      <h2 class="cs-label cs-label--center" id="existing-heading">WHAT ALREADY EXISTS</h2>
-
-      <div class="cs-existing__groups">
-        <div class="cs-existing__group">
-          <div class="cs-logos cs-logos--wide">
-            <img src="assets/outset/logo-capital-one.png" width="134" height="48" alt="Capital One">
-            <span class="cs-crop cs-crop--sofi"><img src="assets/outset/logo-sofi.png" alt="SoFi"></span>
-          </div>
-          <p class="cs-body">Banking platforms such as Capital one, SoFi, and Ally bank that allows you to have multiple savings accounts</p>
-        </div>
-
-        <div class="cs-existing__group">
-          <div class="cs-logos cs-logos--wide">
-            <img src="assets/outset/logo-sallie-mae.png" width="120" height="48" alt="Sallie Mae">
-            <img src="assets/outset/logo-betterment.png" width="202" height="28" alt="Betterment">
-          </div>
-          <p class="cs-body">SmartyPig by Sallie Mae and Betterment Cash Reserve that give you APY for savings</p>
-        </div>
-
-        <div class="cs-existing__group">
-          <div class="cs-logos">
-            <img src="assets/outset/logo-qapital.png" width="146" height="38" alt="Qapital">
-            <span class="cs-crop cs-crop--oportun"><img src="assets/outset/logo-oportun.png" alt="Oportun"></span>
-            <img src="assets/outset/logo-acorns.png" width="170" height="51" alt="Acorns">
-          </div>
-          <p class="cs-body">Budgeting apps such as Quapital, Oportun, and Acorns that are automatic savings and budgeting platforms.</p>
-        </div>
-      </div>
-
-      <div class="cs-but">
-        <h2 class="cs-label cs-label--center">BUT</h2>
-        <p class="cs-but__statement">None of these platforms are unlimited, allow for collaborative and competitive savings goals, nor have reward points.</p>
-      </div>
-    </section>
-
-    <!-- Greyscale screens -->
-    <section class="cs-screens" aria-labelledby="greyscale-heading">
-      <h2 class="cs-label cs-label--center" id="greyscale-heading">GREY SCALE - MY 5 SCREENS</h2>
-      <div class="cs-screens__grid">
-        <img src="assets/outset/screen-01-outset.png" width="1440" height="1024" alt="Outset home screen, greyscale">
-        <img src="assets/outset/screen-02-categories.png" width="1440" height="1024" alt="Categories of your savings screen, greyscale">
-        <img src="assets/outset/screen-03-send-money.png" width="1440" height="1024" alt="Transfer: send money screen, greyscale">
-        <img src="assets/outset/screen-03-request-money.png" width="1440" height="1024" alt="Transfer: request money screen, greyscale">
-        <img src="assets/outset/screen-04-progress.png" width="1440" height="1024" alt="Progress screen, greyscale">
-      </div>
-    </section>
-
-    <!-- Claude screen -->
-    <section class="cs-claude" aria-labelledby="claude-heading">
-      <h2 class="cs-label cs-label--center" id="claude-heading">CLAUDE - 6TH SCREEN</h2>
-      <img class="cs-claude__screen" src="assets/outset/screen-06-claude.png" width="265" height="426" alt="Sixth screen created with Claude Code, showing personal changes">
-      <p class="cs-body cs-claude__text">Claude was introduced into this assignment. Making 5 screens and a 6th with the help of Claude Code. Taking from the design that we had made and with a few tweaks having to be made from the output of this applications work, we had it make several more states for our website to be fully function and have all of its moving parts.</p>
-    </section>
-
+  <main class="cs">
+<header class="cs-hero">
+  <a class="cs-back" href="work.html">← All work</a>
+  <h1 class="sr-only">Outset — website case study</h1>
+  <img class="cs-banner" src="assets/site/banner-outset.jpg" width="1658" height="1104" alt="Outset website case study banner: the Outset dashboard in a laptop on a purple and pink glow">
+  <ul class="cs-tags"><li class="chip">Web app</li><li class="chip">UX/UI</li><li class="chip">Personal finance</li></ul>
+</header>
+<section class="cs-card cs-row cs-row--top" aria-label="Overview">
+  <div class="cs-grow"><p class="cs-label">Overview</p><p class="cs-lead">Outset makes saving for experiences fun, with unlimited savings goals, redeemable reward points, and goals you can share with friends and family.</p></div>
+  <div class="cs-meta"><div class="cs-field"><p class="cs-label">Role</p><p>UX/UI Designer</p></div><div class="cs-field"><p class="cs-label">Tools</p><p>Figma, FigJam, Claude Code</p></div><div class="cs-field"><p class="cs-label">Deliverables</p><p>Teardown, grayscale wireframes, component library, 4 screens + 19 states, a Claude-built fifth screen, HTML prototype</p></div></div>
+</section>
+<section class="cs-sec" aria-label="Her, the goal, and what makes it hard"><p class="cs-eyebrow">01 / Her, the goal, and what makes it hard</p><h2><img class="cs-h" src="assets/site/type/cs-os-01.svg" width="816" height="68" alt="Saving for the Maldives — together."></h2><div class="cs-card cs-row"><img class="cs-photo" src="assets/outset/lauren-portrait.png" alt="Lauren Price, the persona"><div class="cs-grow"><p class="cs-name">LAUREN PRICE</p><p class="cs-lead">A woman in her mid-20s who wants a place to put money aside for future splurges and planned trips, without keeping it all in one savings account.</p>
+ <div class="cs-cols"><div class="cs-field"><p class="cs-label">The goal</p><p>Save up for a summer trip to the Maldives with her husband, Daniel Price. They collaborate on it.</p></div><div class="cs-field"><p class="cs-label">What makes it hard</p><p>Everything sits in one savings account, so trip money and everyday money blur together, and Daniel can’t see or add to the same goal.</p></div></div></div></div></section>
+<section class="cs-sec" aria-label="What I’m proposing"><p class="cs-eyebrow">02 / What I’m proposing</p><h2><img class="cs-h" src="assets/site/type/cs-os-02.svg" width="767" height="68" alt="Saving for experiences, made fun."></h2><p class="cs-intro">Outset makes saving for experiences fun by offering unlimited savings, redeemable reward points, and collaborative savings goals with friends.</p><div class="cs-cols-3"><div class="cs-card" style="padding:32px"><p class="cs-title" style="font-size:22px">UNLIMITED</p><p class="cs-body" style="font-size:16px">An aesthetic home that lets her save for anything, in as many goals as she wants.</p></div><div class="cs-card" style="padding:32px"><p class="cs-title" style="font-size:22px">OUTSET POINTS</p><p class="cs-body" style="font-size:16px">Instead of APY or interest, she earns points that unlock deals on vacations, concerts, self care and more.</p></div><div class="cs-card" style="padding:32px"><p class="cs-title" style="font-size:22px">TOGETHER</p><p class="cs-body" style="font-size:16px">Partner or group up on savings, with a leaderboard that tracks the points saved with friends.</p></div></div></section>
+<section class="cs-sec" aria-label="The hard parts"><p class="cs-eyebrow">03 / The hard parts</p><h2><img class="cs-h" src="assets/site/type/cs-os-03.svg" width="777" height="68" alt="Three questions it had to answer."></h2><div class="cs-stack"><div class="cs-card" style="padding:36px"><p class="cs-title">What does the dashboard say in a bad month?</p><p class="cs-body">A bad month can’t read as failure, or she stops opening the app. The dashboard keeps the streak and the goal in view and points at the next paycheck, not the loss.</p></div><div class="cs-card" style="padding:36px"><p class="cs-title">How do two people own one goal?</p><p class="cs-body">Lauren and Daniel save toward the same trip. Essential costs show who is covering what, so each sees their share without opening a second account.</p></div><div class="cs-card" style="padding:36px"><p class="cs-title">What does she earn instead of interest?</p><p class="cs-body">Outset Points replace APY, so the reward has to be visible: points, streaks and a friends leaderboard live together on the Status page.</p></div></div></section>
+<section class="cs-sec" aria-label="The teardown"><p class="cs-eyebrow">04 / The teardown</p><h2><img class="cs-h" src="assets/site/type/cs-os-04.svg" width="547" height="125" alt="Plenty of ways to save. None of them together."></h2><div class="cs-card cs-stack" style="gap:30px"><div class="cs-row"><div class="cs-grow" style="gap:4px"><p class="cs-label">Banking platforms</p><p style="font-size:17px">Capital One, SoFi and Ally let you hold multiple savings accounts.</p></div><div class="cs-logos"><img src="assets/outset/logo-capital-one.png" alt="Capital One"><img src="assets/outset/logo-sofi.png" alt="Sofi"></div></div><div class="cs-row"><div class="cs-grow" style="gap:4px"><p class="cs-label">High-yield savings</p><p style="font-size:17px">SmartyPig by Sallie Mae and Betterment Cash Reserve give you APY on savings.</p></div><div class="cs-logos"><img src="assets/outset/logo-sallie-mae.png" alt="Sallie Mae"><img src="assets/outset/logo-betterment.png" alt="Betterment"></div></div><div class="cs-row"><div class="cs-grow" style="gap:4px"><p class="cs-label">Budgeting apps</p><p style="font-size:17px">Qapital, Oportun and Acorns automate saving and budgeting.</p></div><div class="cs-logos"><img src="assets/outset/logo-qapital.png" alt="Qapital"><img src="assets/outset/logo-oportun.png" alt="Oportun"><img src="assets/outset/logo-acorns.png" alt="Acorns"></div></div></div>
+ <div class="cs-card" style="padding:28px 36px"><p class="cs-label">But</p><p class="cs-title" style="font-size:24px;margin:0">None of these platforms are unlimited, allow for collaborative and competitive savings goals, or have reward points.</p></div>
+ <div class="cs-cols"><div class="cs-card" style="padding:32px"><div class="cs-field"><p class="cs-label">Finding 1 · No limits</p><p>Every option caps how many goals you can keep, or hides them inside a bank. Outset lets her save for anything, in as many goals as she wants.</p></div></div><div class="cs-card" style="padding:32px"><div class="cs-field"><p class="cs-label">Finding 2 · No one saves together</p><p>Saving is solo, and the only reward is interest. That’s why Outset has shared goals, a leaderboard and points.</p></div></div></div></section>
+<section class="cs-sec" aria-label="The map and the shell"><p class="cs-eyebrow">05 / The map and the shell</p><h2><img class="cs-h" src="assets/site/type/cs-os-05.svg" width="543" height="68" alt="Original Idea - Not Used"></h2><p class="cs-intro">Weeks one and two were grayscale only: no color, no typefaces, no shadows. The shell came first — the nav, the header and what persists — and every screen had to fit inside it.</p><div class="cs-card cs-stack" style="padding:32px;gap:24px"><p class="cs-label">The shell</p><img class="cs-img" src="assets/outset/wf-shell.jpg" alt="Grayscale wireframe shell"><div class="cs-cols" style="gap:22px"><figure style="margin:0" class="cs-stack" ><img class="cs-img" src="assets/outset/wf-dashboard.jpg" alt="01 · Dashboard wireframe" style="gap:8px"><figcaption class="cs-cap">01 · Dashboard</figcaption></figure><figure style="margin:0" class="cs-stack" ><img class="cs-img" src="assets/outset/wf-accounts.jpg" alt="02 · Accounts wireframe" style="gap:8px"><figcaption class="cs-cap">02 · Accounts</figcaption></figure><figure style="margin:0" class="cs-stack" ><img class="cs-img" src="assets/outset/wf-goal.jpg" alt="03 · Goal wireframe" style="gap:8px"><figcaption class="cs-cap">03 · Goal</figcaption></figure><figure style="margin:0" class="cs-stack" ><img class="cs-img" src="assets/outset/wf-move.jpg" alt="04 · Move wireframe" style="gap:8px"><figcaption class="cs-cap">04 · Move</figcaption></figure></div></div></section>
+<section class="cs-sec" aria-label="The library"><p class="cs-eyebrow">06 / The library</p><h2><img class="cs-h" src="assets/site/type/cs-os-06.svg" width="836" height="68" alt="What the starter had no answer for."></h2><p class="cs-intro">The starter gave me twenty empty slots, twelve color variables and seven text styles: the shell, data display, form and feedback.</p><div class="cs-cols"><div class="cs-card cs-stack" style="padding:24px;gap:14px"><p class="cs-label">What the starter gave me</p><img class="cs-img" src="assets/outset/library-starter.jpg" alt="Starter component library"></div><div class="cs-card cs-stack" style="padding:24px;gap:14px"><p class="cs-label">What I built</p><img class="cs-img" src="assets/outset/library-local.jpg" alt="Outset component library"></div></div>
+ <div class="cs-card" style="padding:28px 36px"><div class="cs-field"><p class="cs-label">What it had no answer for</p><p>The glass cards and sunset glow, a friends leaderboard, Outset Points and trophies, avatar orbs, and a currency converter for the trip.</p></div></div></section>
+<section class="cs-sec" aria-label="One moment, four screens"><p class="cs-eyebrow">07 / One moment, four screens</p><h2><img class="cs-h" src="assets/site/type/cs-os-07.svg" width="266" height="68" alt="It’s payday."></h2><p class="cs-intro">Lauren gets paid and opens Outset. In the order she meets them:</p><div class="cs-cols" style="gap:24px"><div class="cs-card cs-stack" style="padding:24px;gap:14px"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/01-dashboard.png" alt="01 · Dashboard" loading="lazy"></div><div class="laptop__base"></div></div><div><p class="cs-label">01 · Dashboard</p><p style="font-size:15px;line-height:1.45;opacity:.85">She sees her and Daniel’s progress, and the paycheck predictor suggests how much to put away.</p></div></div><div class="cs-card cs-stack" style="padding:24px;gap:14px"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/02-categories.png" alt="02 · Accounts" loading="lazy"></div><div class="laptop__base"></div></div><div><p class="cs-label">02 · Accounts</p><p style="font-size:15px;line-height:1.45;opacity:.85">She looks across her categories and decides to add money to the Maldives goal.</p></div></div><div class="cs-card cs-stack" style="padding:24px;gap:14px"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/04-progress.png" alt="03 · Goal" loading="lazy"></div><div class="laptop__base"></div></div><div><p class="cs-label">03 · Goal</p><p style="font-size:15px;line-height:1.45;opacity:.85">She checks how close the trip is. The one chart lives here.</p></div></div><div class="cs-card cs-stack" style="padding:24px;gap:14px"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/03-transfer-send.png" alt="04 · The move" loading="lazy"></div><div class="laptop__base"></div></div><div><p class="cs-label">04 · The move</p><p style="font-size:15px;line-height:1.45;opacity:.85">On the Transfer page, she adds the amount she chose.</p></div></div></div><p class="cs-intro" style="font-size:17px">Then she goes to Status to see where she ranks, and where her friends are at too — that’s the fifth screen, below.</p></section>
+<section class="cs-sec" aria-label="The states"><p class="cs-eyebrow">08 / The states</p><h2><img class="cs-h" src="assets/site/type/cs-os-08.svg" width="543" height="125" alt="Nineteen states. Two that matter most."></h2><div class="cs-cols" style="gap:24px"><div class="cs-card cs-stack" style="padding:24px;gap:14px"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/state-bad-month.jpg" alt="Dashboard · A bad month" loading="lazy"></div><div class="laptop__base"></div></div><div><p class="cs-label">Dashboard · A bad month</p><p style="font-size:15px;line-height:1.45;opacity:.85">The dashboard says so plainly, then keeps the goal and the streak in view so she has a reason to come back.</p></div></div><div class="cs-card cs-stack" style="padding:24px;gap:14px"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/state-save-failed.jpg" alt="Move · A save that fails" loading="lazy"></div><div class="laptop__base"></div></div><div><p class="cs-label">Move · A save that fails</p><p style="font-size:15px;line-height:1.45;opacity:.85">Her amount stays filled in, the message says what happened, and trying again is one click.</p></div></div></div><div class="cs-card cs-stack" style="padding:28px 36px;gap:10px"><p class="cs-label">All nineteen</p><p style="font-size:15px">Dashboard: default, a good month, a bad month, first login</p><p style="font-size:15px">Accounts: default, loading, failed to sync, a single account, many accounts</p><p style="font-size:15px">Goal: default, zero progress, on track, behind, goal met</p><p style="font-size:15px">Move: empty, partially filled, validation error, save failed, destructive confirm</p></div></section>
+<section class="cs-sec" aria-label="The fifth screen"><p class="cs-eyebrow">09 / The fifth screen</p><h2><img class="cs-h" src="assets/site/type/cs-os-09.svg" width="376" height="68" alt="Aided by Claude"></h2><p class="cs-intro">Claude was brought in after my four screens were done. On Nov 17 it read my file and built Status, the leaderboard and points page.</p><div class="cs-card cs-row" style="padding:32px"><div style="flex:0 0 46%"><div class="laptop" style="--lw:900px"><div class="laptop__lid"><img class="laptop__screen" src="assets/outset/05-status-claude.jpg" alt="Status page built with Claude" loading="lazy"></div><div class="laptop__base"></div></div></div><div class="cs-grow"><div class="cs-field"><p class="cs-label">My prompt</p><p>“Help me build out my Frame 5, a status page that involves all of your friends that you share savings accounts with… a leaderboard section, a section of all of your points and how to redeem them.”</p></div><div class="cs-field"><p class="cs-label">What the machine got wrong</p><p>Where my components had real variants, Claude reused them cleanly. Where I’d drawn one-offs, it guessed — and those were exactly the parts I had to fix by hand. Its misses pointed at the gaps in my own file.</p></div></div></div></section>
+<section class="cs-sec" aria-label="The prototype"><p class="cs-eyebrow">10 / The prototype</p><h2><img class="cs-h" src="assets/site/type/cs-os-10.svg" width="424" height="68" alt="Go ahead — use it."></h2><p class="cs-intro">The screens made it into working HTML. This is the real prototype — scroll inside the laptop and click the tabs to move between Dashboard, Categories, Transfer, Progress and Status.</p><div class="cs-stage cs-stage--outset"><div class="laptop"><div class="laptop__lid"><div class="laptop__live" data-live-scale><iframe src="outset-app/#dashboard" title="Outset — live interactive prototype" loading="lazy" width="1440" height="900"></iframe></div></div><div class="laptop__base"></div></div><p class="cs-hint">↕ Scroll · click the tabs · <a href="outset-app/" target="_blank" rel="noopener" style="color:inherit">open full screen ↗</a></p></div>
+ <div class="cs-cols"><div class="cs-card cs-stack" style="padding:24px;gap:14px"><p class="cs-label">Transfer · currency converter</p><img class="cs-img" src="assets/outset/prototype-converter.jpg" alt="Currency converter on the transfer page"></div><div class="cs-card cs-stack" style="padding:32px"><div class="cs-field"><p class="cs-label">What made it</p><p>The transfer page, including a live currency converter for the trip: 1 USD to Maldivian rufiyaa, updated through the day.</p></div><div class="cs-field"><p class="cs-label">What broke on the way</p><p>The glass cards and gradients didn’t carry over one to one, and the layout needed fixing once the window got narrower than the 1440 frame.</p></div></div></div></section>
+<section class="cs-sec" aria-label="How I would know, and what I would change"><p class="cs-eyebrow">11 / How I would know, and what I would change</p><h2><img class="cs-h" src="assets/site/type/cs-os-11.svg" width="555" height="125" alt="No users yet. Here’s what I’d measure."></h2><div class="cs-cols" style="gap:16px"><div class="cs-card" style="padding:28px"><p class="cs-title" style="font-size:22px">Payday transfers</p><p class="cs-body" style="font-size:15px">How many paychecks end with money moved into a goal.</p></div><div class="cs-card" style="padding:28px"><p class="cs-title" style="font-size:22px">Streaks</p><p class="cs-body" style="font-size:15px">How many weeks in a row a pair keeps saving together.</p></div><div class="cs-card" style="padding:28px"><p class="cs-title" style="font-size:22px">Shared goals</p><p class="cs-body" style="font-size:15px">How many goals get a second person added.</p></div><div class="cs-card" style="padding:28px"><p class="cs-title" style="font-size:22px">Points redeemed</p><p class="cs-body" style="font-size:15px">Whether the rewards actually bring people back.</p></div></div><div class="cs-card" style="padding:28px 36px"><div class="cs-field"><p class="cs-label">What I would change</p><p>Fewer things on the dashboard at once, and a first login that walks her into her first goal instead of an empty screen.</p></div></div><div class="cs-card cs-stack" style="padding:36px"><p class="cs-label">Why I built it</p><div class="cs-cols-3" style="gap:28px"><div><p class="cs-title" style="font-size:22px">VISIBLE</p><p class="cs-body" style="font-size:15px">Make savings more in your face, not hidden in a bank tab.</p></div><div><p class="cs-title" style="font-size:22px">SIMPLE</p><p class="cs-body" style="font-size:15px">Make saving simple and more personal to what you want.</p></div><div><p class="cs-title" style="font-size:22px">SOCIAL</p><p class="cs-body" style="font-size:15px">Bring friends in, so saving is something you do together.</p></div></div></div></section>
+<a class="cs-card cs-next" href="prepwise.html"><div class="cs-grow"><p class="cs-label">Next project</p><img src="assets/site/type/p-prepwise.svg" alt="PrepWise" style="height:62px;width:auto"><p class="cs-lead">Meal prep made simple, with a guide named Pip.</p><span class="btn btn--glass" style="align-self:flex-start">View case study →</span></div><img src="assets/site/banner-prepwise.jpg" alt=""></a>
   </main>
+
+  <footer class="finale">
+    <h2><img class="type" src="assets/site/type/h-lets-make-fun.svg" width="1069" height="338" alt="Let’s make something fun!"></h2>
+    <p>Have a project, an internship, or just want to say hi? My inbox is open!</p>
+    <div class="actions">
+      <a class="btn btn--outline" href="contact.html">Get in touch</a>
+      <a class="btn btn--glass" href="#" aria-disabled="true" title="Resume coming soon">Download resume</a>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Madison Mancini</span>
+      <nav aria-label="Social"><a href="https://www.linkedin.com/in/madison-mancini-20aa73261" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/mads.mancini/" target="_blank" rel="noopener">Instagram</a><a href="#">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <script src="js/site.js?v=202612101724" defer></script>
 </body>
 </html>
