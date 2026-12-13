@@ -71,9 +71,9 @@
 }
 .lm-tabs button {
   border: 0; cursor: pointer; padding: 12px 22px; border-radius: 999px; background: transparent;
-  font-size: 16px; font-weight: 500; color: #000; display: inline-flex; align-items: baseline; gap: 8px;
+  font-size: 16px; font-weight: 500; color: #000; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.2;
 }
-.lm-tabs button small { font-family: var(--font-narrow); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.lm-tabs button small { font-family: var(--font-narrow); font-size: 10.5px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
 .lm-tabs button[aria-selected="true"] { background: var(--grad-pill); color: #fff; }
 .lm-tabs button[aria-selected="true"] small { opacity: .85; }
 .lm-tabs button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
