@@ -1,0 +1,170 @@
+// Lamiak case study: theme switch, tabs, glyph inspector, ligatures, type tester, footprint trail.
+(function () {
+  var root = document.documentElement;
+
+  // ----- Theme switch (light = site theme, dark = Lamiak mode) -----
+  var modeBtns = document.querySelectorAll(".lm-mode button");
+  function setTheme(t, save) {
+    root.classList.toggle("lm-dark", t === "dark");
+    modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme") === t ? "true" : "false"); });
+    if (save) { try { localStorage.setItem("lamiak-theme", t); } catch (e) {} }
+    placeFeet();
+  }
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme"), true); }); });
+
+  // ----- Tabs -----
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.lm-tabs [role="tab"]'));
+  var names = { "panel-type": "type-design", "panel-print": "poster-postcard", "panel-show": "exhibition" };
+  function select(tab, focus, scroll) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+    var id = tab.getAttribute("aria-controls");
+    if (history.replaceState) history.replaceState(null, "", "#" + names[id]);
+    if (scroll) {
+      var bar = document.querySelector(".lm-tabs");
+      var y = bar.getBoundingClientRect().top + window.scrollY - 12;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" });
+    }
+    placeFeet();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t, false, true); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") n = tabs[0];
+      if (e.key === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true, false); }
+    });
+  });
+  var fromHash = { "#type-design": 0, "#poster-postcard": 1, "#exhibition": 2 }[location.hash];
+  var qTab = { "type-design": 0, "poster-postcard": 1, "exhibition": 2 }[new URLSearchParams(location.search).get("tab")];
+  if (fromHash === undefined) fromHash = qTab;
+  if (fromHash !== undefined) select(tabs[fromHash], false, false);
+
+  // ----- Glyph sets + inspector -----
+  var sets = [
+    ["Letters", "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")],
+    ["Numbers", "0123456789".split("")],
+    ["Accents", "ÁÄÇÉÍÑÓÚÜ".split("")],
+    ["Punctuation", "! \" & ( ) , - . : ; ? ~ × – — ” €".split(" ")],
+    ["Ligatures", ["DD", "TX", "TZ", "TS", "TT", "RR", "LL"]]
+  ];
+  var big = document.getElementById("lm-big"), bigName = document.getElementById("lm-big-name"), bigCode = document.getElementById("lm-big-code");
+  var holder = document.getElementById("lm-sets");
+  function code(g) { return g.length > 1 ? "Ligature · " + g.split("").join(" + ") : "U+" + g.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"); }
+  if (holder) {
+    sets.forEach(function (s) {
+      var wrap = document.createElement("div");
+      wrap.className = "lm-set" + (s[0] === "Ligatures" ? " lm-set--ligs" : "");
+      var h = document.createElement("p"); h.textContent = s[0]; wrap.appendChild(h);
+      var grid = document.createElement("div");
+      s[1].forEach(function (g) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = g; b.setAttribute("aria-pressed", g === "K" ? "true" : "false");
+        b.setAttribute("aria-label", (s[0] === "Ligatures" ? "Ligature " : "") + g);
+        b.addEventListener("click", function () {
+          holder.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          big.textContent = g; bigName.textContent = s[0] === "Ligatures" ? g + " ligature" : g; bigCode.textContent = code(g);
+          big.style.fontSize = g.length > 1 ? "150px" : "";
+        });
+        grid.appendChild(b);
+      });
+      wrap.appendChild(grid); holder.appendChild(wrap);
+    });
+  }
+
+  // ----- Curl family -----
+  var fam = document.querySelector(".lm-family");
+  if (fam) {
+    var curls = "CEFGJKLOQRSTXYZ";
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function (c) {
+      var sp = document.createElement("span"); sp.textContent = c;
+      if (curls.indexOf(c) !== -1) sp.className = "on";
+      fam.appendChild(sp);
+    });
+  }
+
+  // ----- Ligature cards (Euskara + English words from our presentation) -----
+  var ligs = [
+    ["TT", [["TIPI", "Tiny, small"], ["TAKA-TAKA", "Tap-tap"]], ["LETTER, BUTTER"]],
+    ["RR", [["ZORAGARRI", "Wonderful"], ["ELURRA", "Snow"]], ["BORROW, MIRROR"]],
+    ["LL", [["LABUR", "Short"], ["BELLO", "Warm"]], ["HELLO, YELLOW"]],
+    ["DD", [["ANDERE", "Lady"], ["ONDDO", "Mushroom"]], ["LADDER, HIDDEN"]],
+    ["TX", [["ETXE", "House"], ["TXAKUR", "Dog"]], null],
+    ["TS", [["MAHATS", "Grapes"], ["ITSASO", "Sea"]], ["MEETS, THOUGHTS"]],
+    ["TZ", [["ZORTZI", "Eight"], ["HOTZ", "Cold"]], ["BLITZ, PRETZEL"]]
+  ];
+  var lg = document.getElementById("lm-ligs");
+  if (lg) {
+    ligs.forEach(function (l) {
+      var card = document.createElement("div"); card.className = "lm-lig";
+      var html = '<p class="lm-lig__g lm-font">' + l[0] + "<small>" + l[0].split("").join(" + ") + "</small></p><ul>";
+      l[1].forEach(function (w) { html += "<li><b>" + w[0] + "</b><span>" + w[1] + "</span></li>"; });
+      if (l[2]) html += '<li class="en"><b>' + l[2][0] + "</b><span>English</span></li>";
+      card.innerHTML = html + "</ul>";
+      lg.appendChild(card);
+    });
+  }
+
+  // ----- Type tester -----
+  var out = document.getElementById("lm-out"), size = document.getElementById("lm-size"), lig = document.getElementById("lm-lig");
+  if (out) {
+    size.addEventListener("input", function () { out.style.fontSize = size.value + "px"; });
+    lig.addEventListener("change", function () { out.style.fontFeatureSettings = lig.checked ? '"dlig" 1' : '"dlig" 0'; });
+    document.querySelectorAll(".lm-presets .chip").forEach(function (c) {
+      c.addEventListener("click", function () { out.textContent = c.getAttribute("data-t"); });
+    });
+    out.addEventListener("paste", function (e) {
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData("text");
+      document.execCommand("insertText", false, t);
+    });
+  }
+
+  // ----- Duck footprints that walk down the page as you scroll (dark mode only) -----
+  var feetBox = document.querySelector(".lm-feet"), feet = [];
+  function placeFeet() {
+    if (!feetBox) return;
+    feetBox.innerHTML = ""; feet = [];
+    if (!root.classList.contains("lm-dark")) return;
+    var n = 26, w = window.innerWidth;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      s.setAttribute("viewBox", "0 0 100 100");
+      s.innerHTML = '<use href="#duckfoot"/>';
+      var t = i / (n - 1);
+      var side = i % 2 ? 1 : -1;
+      // a wandering path that hugs the left margin, then crosses to the right
+      var x = (t < 0.5 ? 0.035 : 0.955) * w + Math.sin(t * 9) * 14 + side * 11;
+      var y = 6 + t * 88;
+      var ang = 180 + Math.cos(t * 9) * 18 + (t < 0.5 ? -8 : 8);
+      s.style.left = x + "px"; s.style.top = y + "vh";
+      s.style.transform = "rotate(" + ang + "deg)";
+      feetBox.appendChild(s); feet.push(s);
+    }
+    step();
+  }
+  function step() {
+    if (!feet.length) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    var shown = Math.round(4 + p * (feet.length - 4));
+    feet.forEach(function (f, i) { f.classList.toggle("on", i < shown); });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { step(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener("resize", placeFeet);
+
+  setTheme(root.classList.contains("lm-dark") ? "dark" : "light", false);
+})();

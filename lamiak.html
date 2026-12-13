@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamiak — Typeface Case Study | Madison Mancini</title>
+  <meta name="description" content="Lamiak: a Basque display typeface with sharp serifs and siren curls, designed by Claire McNeel-Caird, Gretchen Riccobuono and Madison Mancini. Type design, poster, postcard and exhibition.">
+  <script>try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||(q!=='light'&&localStorage.getItem('lamiak-theme')==='dark'))document.documentElement.classList.add('lm-dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/lamiak/lamiak.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=2026121220521">
+  <link rel="stylesheet" href="css/lamiak.css?v=202612131500">
+</head>
+<body class="lm">
+
+  <!-- dark mode scenery: water light, bubbles and a trail of duck footprints -->
+  <div class="lm-sea" aria-hidden="true">
+    <div class="lm-caustics"></div>
+    <div class="lm-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="lm-feet"></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="duckfoot" viewBox="0 0 100 100"><path d="M50 92C44 92 42 86 43 79L6 46Q2 41 8 40Q19 44 28 42Q36 25 46 8Q50 2 54 8Q64 25 72 42Q81 44 92 40Q98 41 94 46L57 79C58 86 56 92 50 92Z"/><path d="M50 80V13M46 77 10 44M54 77l36-33" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></symbol>
+      <filter id="lm-ripple" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="3" result="n">
+          <animate attributeName="baseFrequency" dur="9s" values="0.012 0.09;0.016 0.12;0.012 0.09" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__home" href="index.html"><img src="assets/site/logotype.svg" width="149" height="54" alt="Madison Mancini — home"></a>
+      <a class="nav__badge" href="index.html" aria-hidden="true" tabindex="-1"><img src="assets/site/mm-logo.svg" width="128" height="126" alt=""></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="about.html">More about me</a></li>
+        <li><a href="work.html">My work</a></li>
+        <li><a href="archives.html">Archives</a></li>
+        <li><a class="btn btn--grad" href="contact.html">Say hi! ✦</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="lm-mode" role="group" aria-label="Page theme">
+    <button type="button" data-theme="light" aria-pressed="true"><span aria-hidden="true">☀</span> Light</button>
+    <button type="button" data-theme="dark" aria-pressed="false"><svg aria-hidden="true" width="16" height="16"><use href="#duckfoot"/></svg> Lamiak</button>
+  </div>
+
+  <main class="cs">
+<header class="cs-hero">
+  <a class="cs-back" href="work.html">← All work</a>
+  <h1 class="sr-only">Lamiak — typeface case study</h1>
+  <div class="lm-hero">
+    <div class="lm-hero__text">
+      <p class="lm-kicker">A Basque display typeface</p>
+      <div class="lm-mark" aria-hidden="true">
+        <span class="lm-mark__word">LAMIAK</span>
+        <span class="lm-mark__reflect">LAMIAK</span>
+      </div>
+      <p class="lm-tagline lm-font">Siren that lurks under dark caves</p>
+    </div>
+    <img class="lm-hero__poster" src="assets/lamiak/ex-6604.jpg" width="1067" height="1600" alt="The Lamiak poster: a duck-billed siren posed like the Mona Lisa, with LAMIAK rippling down the page in blue">
+    <svg class="lm-hero__waves" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 20 150 40 T300 40 T450 40 T600 40 T750 40 T900 40 T1050 40 T1200 40 T1350 40 T1500 40 V80 H0Z"/><path d="M0 52 Q75 36 150 52 T300 52 T450 52 T600 52 T750 52 T900 52 T1050 52 T1200 52 T1350 52 T1500 52 V80 H0Z"/></svg>
+  </div>
+  <ul class="cs-tags"><li class="chip">Typeface</li><li class="chip">Poster &amp; print</li><li class="chip">Exhibition</li><li class="chip">Group project</li></ul>
+</header>
+
+<section class="cs-card cs-row cs-row--top" aria-label="Overview">
+  <div class="cs-grow">
+    <p class="cs-label">Overview</p>
+    <p class="cs-lead">Lamiak is a display typeface that mixes the sharp serifs and heavy stems of Basque lettering with whimsical curls inspired by the Lamiak — the sirens of Basque myth who lurk in deep water and dark caves. Claire, Gretchen and I drew it together, as equals. Then I designed the final poster and postcard that showed it off.</p>
+    <p class="cs-label" style="margin-top:6px">The team</p>
+    <ul class="lm-team"><li>Claire McNeel-Caird</li><li>Gretchen Riccobuono</li><li>Madison Mancini <small>(me)</small></li></ul>
+  </div>
+  <div class="cs-meta">
+    <div class="cs-field"><p class="cs-label">My role</p><p>Type designer (shared equally) · Designer of the final poster and postcard</p></div>
+    <div class="cs-field"><p class="cs-label">Timeline</p><p>Fall 2026</p></div>
+    <div class="cs-field"><p class="cs-label">Tools</p><p>Illustrator, Fontself</p></div>
+    <div class="cs-field"><p class="cs-label">Course</p><p>GRC 410 Typography 3</p></div>
+    <div class="cs-field"><p class="cs-label">Deliverables</p><p>Typeface with 7 ligatures, presentation, poster, postcard, gallery exhibition</p></div>
+  </div>
+</section>
+
+<nav class="lm-tabs" role="tablist" aria-label="Case study sections">
+  <button role="tab" id="tab-type" aria-controls="panel-type" aria-selected="true">Type design</button>
+  <button role="tab" id="tab-print" aria-controls="panel-print" aria-selected="false" tabindex="-1">Poster &amp; postcard <small>my part</small></button>
+  <button role="tab" id="tab-show" aria-controls="panel-show" aria-selected="false" tabindex="-1">Exhibition</button>
+</nav>
+
+<!-- ======================= TYPE DESIGN ======================= -->
+<div class="lm-panel" role="tabpanel" id="panel-type" aria-labelledby="tab-type" tabindex="0">
+
+<section class="cs-sec" aria-label="The name">
+  <p class="cs-eyebrow">01 / The name</p>
+  <h2><span class="sr-only">A siren with duck feet.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t1.svg" width="530" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">A siren with duck feet.</span></h2>
+  <p class="cs-intro">While researching Basque mythology and culture we kept running into its creatures. The one we couldn’t stop talking about was the Lamia: a beautiful siren who lives in rivers, caves and deep water, combs her long hair with a golden comb — and has the feet of a duck. Lamiak is the plural. It became our name.</p>
+  <div class="cs-card cs-row">
+    <div class="lm-say"><p class="lm-say__word lm-font">LAMIAK</p><p class="lm-say__how">la · me · awk</p></div>
+    <div class="cs-grow">
+      <div class="cs-field"><p class="cs-label">Why a siren</p><p>She is two things at once — beautiful and a little frightening. That split became the whole idea of the typeface: one side calm and pretty, one side sharp.</p></div>
+      <div class="cs-field"><p class="cs-label">Why the duck feet</p><p>They’re the detail that gives her away. We loved that a myth this eerie has something this silly hidden in it, and the feet walked straight into my poster and postcard.</p></div>
+    </div>
+  </div>
+  <div class="lm-gallery" style="--cols:1.33fr .8fr">
+    <figure><img src="assets/lamiak/research-lamia-statue.jpg" width="1253" height="939" alt="Stone statue of a Lamia combing her hair, kneeling on a rock" loading="lazy"><figcaption>A Lamia statue</figcaption></figure>
+    <figure><img src="assets/lamiak/research-basque-creatures.jpg" width="788" height="986" alt="Illustrated poster of the many creatures of Basque mythology" loading="lazy"><figcaption>Creatures of Basque myth</figcaption></figure>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Inspiration and research">
+  <p class="cs-eyebrow">02 / Inspiration &amp; research</p>
+  <h2><span class="sr-only">Sharp Basque edges. Whimsical curls.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t2.svg" width="488" height="125" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Sharp Basque edges. Whimsical curls.</span></h2>
+  <p class="cs-intro">We studied what makes Basque lettering look Basque — sharp, angular serifs and heavy stems, carved like stone. The whimsical side came from the stories of the Lamiak. We also looked at display fonts that mix sharp and swirly details, and at Basque fonts that use ligatures, an idea we used later for Euskara.</p>
+  <div class="cs-card cs-card--tight"><img class="cs-img" src="assets/lamiak/research-basque-lettering.jpg" width="708" height="304" alt="Basque lettering on posters and a carved stone tablet" loading="lazy"><p class="cs-cap lm-capin">Basque lettering — heavy stems and angular serifs</p></div>
+  <div class="lm-gallery" style="--cols:2fr 1.5fr .56fr">
+    <figure><img src="assets/lamiak/research-harri-ligatures.jpg" width="1104" height="552" alt="Specimen of alternates and ligatures in the Basque font Harri" loading="lazy"><figcaption>Ligatures and alternates in a Basque font</figcaption></figure>
+    <figure><img src="assets/lamiak/research-fantasy-curls.jpg" width="580" height="387" alt="A fantasy display font with large swirling curls" loading="lazy"><figcaption>Whimsical curls</figcaption></figure>
+    <figure><img src="assets/lamiak/research-engraving.jpg" width="785" height="1400" alt="An old engraving of statues in a forest under the moon" loading="lazy"><figcaption>Mood: old engravings</figcaption></figure>
+  </div>
+  <div class="cs-card cs-card--tight"><img class="cs-img" src="assets/lamiak/research-uncharted.jpg" width="708" height="84" alt="Display type with sharp, angular details" loading="lazy"><p class="cs-cap lm-capin">Sharp, angular details</p></div>
+</section>
+
+<section class="cs-sec" aria-label="Conceptual ideas">
+  <p class="cs-eyebrow">03 / Conceptual ideas</p>
+  <h2><span class="sr-only">Six feelings, two sides.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t3.svg" width="531" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Six feelings, two sides.</span></h2>
+  <p class="cs-intro">At first we gathered ideas from the character of Basque type. These are the feelings we wanted the letters to carry. We ended up joining calligraphic forms with sharper, more angular details, so every letter has two sides.</p>
+  <ul class="lm-themes"><li>Mystery</li><li>Beauty</li><li>Fear</li><li>Curiosity</li><li>Protection</li><li>Wonder</li></ul>
+  <div class="cs-card cs-row">
+    <div class="lm-k" aria-hidden="true"><span class="lm-font">K</span><b class="lm-pin lm-pin--1">1</b><b class="lm-pin lm-pin--2">2</b></div>
+    <div class="cs-grow">
+      <div class="cs-field"><p class="cs-label">1 · The sharp side: Basque type</p><p>Heavy stems and angular, flared serifs. Solid and old, like carved stone. This is the protection and the fear.</p></div>
+      <div class="cs-field"><p class="cs-label">2 · The whimsical side: the Lamiak</p><p>A round, calligraphic curl that slips out of the letter, like the siren’s hair or a swirl of dark water. This is the mystery, beauty and wonder.</p></div>
+      <figure class="lm-fig"><img class="cs-img" src="assets/lamiak/concept-old-folktale.jpg" width="474" height="316" alt="Sepia illustration of a siren combing her hair in a lake, titled Old Folktales" loading="lazy"><figcaption class="cs-cap">The mood we were after: an old folktale</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Implementation">
+  <p class="cs-eyebrow">04 / Implementation</p>
+  <h2><span class="sr-only">We moved the curls to the edges.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t4.svg" width="802" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">We moved the curls to the edges.</span></h2>
+  <ol class="lm-steps">
+    <li><b>Research</b><span>Basque myths, Basque lettering and display fonts.</span></li>
+    <li><b>Initial letterforms</b><span>Our first letters, like P, R, B and H, had spirals curling inside them.</span></li>
+    <li><b>Refine on guides</b><span>We redrew the whole alphabet in Illustrator on cap-height and baseline guides.</span></li>
+    <li><b>Test spacing</b><span>We set test words like BREAD at different sizes to check the spacing.</span></li>
+    <li><b>Build the font</b><span>We turned it into a working font with Fontself and added accents, numbers and ligatures.</span></li>
+  </ol>
+  <div class="lm-compare">
+    <figure class="cs-card cs-card--tight"><img class="cs-img" src="assets/lamiak/early-jlprk.jpg" width="446" height="304" alt="Early letters J L P R K and Ñ N Ä A Q with big spirals inside the bowls" loading="lazy"><figcaption class="cs-cap lm-capin"><b>Before:</b> spirals curling inside the bowls</figcaption></figure>
+    <figure class="cs-card cs-card--tight lm-after"><div class="lm-after__set lm-font" aria-label="The same letters in the final Lamiak">JLPRK<br>ÑNÄAQ</div><figcaption class="cs-cap lm-capin"><b>Final:</b> clean insides, the curl at the end of the stroke</figcaption></figure>
+  </div>
+  <div class="cs-card lm-note"><p class="cs-label">Why we changed it</p><p>With a spiral inside every letter, the letters got heavy and busy, and the openings started to close up. Moving the curl to the ends of the strokes kept the insides clear, let the sharp Basque serifs show, and made the curl feel special instead of everywhere.</p></div>
+</section>
+
+<section class="cs-sec" aria-label="The typeface as a whole">
+  <p class="cs-eyebrow">05 / The typeface as a whole</p>
+  <h2><span class="sr-only">A complete set, plus seven ligatures.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t5.svg" width="868" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">A complete set, plus seven ligatures.</span></h2>
+  <p class="cs-intro">Lamiak is unicase: there’s one set of capitals, and the lowercase keys type them too. It covers the accents Basque and Spanish need, plus seven ligatures for Euskara’s double letters. Tap any character to see it up close.</p>
+  <div class="cs-card lm-glyphs">
+    <div class="lm-inspect" aria-live="polite"><span class="lm-inspect__g lm-font" id="lm-big">K</span><span class="lm-inspect__meta"><b id="lm-big-name">K</b><span id="lm-big-code">U+004B</span></span></div>
+    <div class="lm-sets" id="lm-sets"></div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Letterform highlights">
+  <p class="cs-eyebrow">06 / Letterform highlights</p>
+  <h2><span class="sr-only">One curl ties it all together.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t6.svg" width="648" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">One curl ties it all together.</span></h2>
+  <div class="cs-card">
+    <div class="cs-row cs-row--top" style="gap:32px"><p class="cs-title" style="flex:0 0 260px">The system: the curl family</p><p class="cs-body" style="opacity:.85">The same round curl shows up on <b>15 of the 26 letters</b>. The other 11 stay sharp and plain, so every word has calm letters between the curly ones.</p></div>
+    <p class="lm-family lm-font" aria-label="The alphabet with the fifteen curled letters highlighted: C, E, F, G, J, K, L, O, Q, R, S, T, X, Y, Z"></p>
+  </div>
+  <div class="cs-card cs-row">
+    <div class="lm-kr lm-font" aria-hidden="true"><span>K</span><span>R</span></div>
+    <div class="cs-grow"><p class="cs-title">K and R are built from the same parts</p><p class="cs-body" style="opacity:.85">Same heavy stem, same angular serifs, same leg kicking out, and the same curl at the end. If you can read one, you can read the other.</p></div>
+  </div>
+  <div class="lm-cards4">
+    <div class="lm-hl"><p class="lm-hl__g lm-font">RKX</p><p class="cs-title">The tails</p><p>Each leg sweeps down and curls back up, like a tail slipping into water. The K ends the name, so a curl ends every LAMIAK.</p></div>
+    <div class="lm-hl"><p class="lm-hl__g lm-font">EFZ</p><p class="cs-title">Sharp meets curl</p><p>Flat, angular arms from Basque type, finished with a small curl at the tip. Both halves of the idea in one letter.</p></div>
+    <div class="lm-hl"><p class="lm-hl__g lm-font">689</p><p class="cs-title">Curls in the numbers</p><p>The numbers carry the curl too, tucked inside the 8 and 9 and swinging out of the 6, so dates and prices match the letters.</p></div>
+    <div class="lm-hl"><p class="lm-hl__g lm-font">A</p><p class="cs-title">A cave mouth</p><p>The crossbar curves up like a smile, and the narrow opening above it looks like the mouth of a cave.</p></div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Built for Euskara">
+  <p class="cs-eyebrow">07 / Built for Euskara</p>
+  <h2><span class="sr-only">Built for Euskara.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t7.svg" width="396" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Built for Euskara.</span></h2>
+  <p class="cs-intro">Euskara, the Basque language, is full of double letters and letter pairs. We designed a ligature for seven of them, so each pair joins into one shape. They work in English too.</p>
+  <div class="lm-ligs" id="lm-ligs"></div>
+  <p class="cs-eyebrow" style="margin-top:12px">Euskara close-up</p>
+  <div class="lm-words">
+    <div><p class="lm-font">KAIXO</p><span>Hello</span></div>
+    <div><p class="lm-font">MESEDEZ</p><span>Please</span></div>
+    <div><p class="lm-font">AGUR</p><span>Goodbye</span></div>
+    <div><p class="lm-font">TOPA!</p><span>Cheers!</span></div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Typed examples">
+  <p class="cs-eyebrow">08 / Typed examples</p>
+  <h2><span class="sr-only">Big or small, it reads like a folktale.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t8.svg" width="471" height="125" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Big or small, it reads like a folktale.</span></h2>
+  <div class="cs-card lm-sizes">
+    <p class="lm-font" style="font-size:clamp(48px,9vw,110px)">DARK WATERS</p>
+    <p class="lm-font" style="font-size:clamp(32px,5.4vw,64px)">THE SIREN OF THE CAVES</p>
+    <p class="lm-font" style="font-size:clamp(22px,3.2vw,38px)">SHE COMBS HER HAIR WITH A GOLDEN COMB</p>
+    <p class="lm-font" style="font-size:clamp(15px,1.9vw,22px)">THE STORY OF THE LAMIAK SIREN WHO LURKS IN THE DARK WATERS OF CAVES</p>
+    <p class="lm-font" style="font-size:15px">MYSTERY, BEAUTY, FEAR, CURIOSITY, PROTECTION AND WONDER. 0123456789</p>
+    <p class="cs-cap">110 · 64 · 38 · 22 · 15 px</p>
+  </div>
+  <div class="cs-cols">
+    <div class="cs-card lm-pan"><p class="lm-font">The quick brown fox jumps over the lazy dog.</p><p class="lm-font lm-eus">Azeri arre azkarrak txakur alferraren gainetik salto egiten du.</p><p class="cs-cap">English / Euskara</p></div>
+    <div class="cs-card lm-pan"><p class="lm-font">Sphinx of black quartz, judge my vow.</p><p class="lm-font lm-eus">Kuartzo beltzezko esfinge, epa ezazu nire zina.</p><p class="cs-cap">English / Euskara</p></div>
+  </div>
+  <div class="cs-card cs-row lm-para">
+    <p class="lm-font cs-grow">The story of the Lamiak siren who lurks in the dark waters of caves. Travelers who stop at the edge of the water hear her combing her hair, and some of them never leave. Happily ever after?</p>
+    <p class="cs-body" style="flex:0 0 260px;opacity:.7">A short paragraph shows how Lamiak holds up in a block of text. It’s a display face, so it works best in short lines like titles, signs and labels.</p>
+  </div>
+  <div class="cs-card lm-tester">
+    <div class="lm-tester__bar">
+      <label>Size <input type="range" id="lm-size" min="24" max="160" value="88"></label>
+      <label><input type="checkbox" id="lm-lig" checked> Ligatures</label>
+      <span class="lm-presets"><button type="button" class="chip" data-t="Siren that lurks under dark caves">Siren</button><button type="button" class="chip" data-t="Zoragarri elurra, itsaso hotza">Euskara</button><button type="button" class="chip" data-t="ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789">A to Z</button></span>
+    </div>
+    <p class="lm-tester__out lm-font" id="lm-out" contenteditable="true" spellcheck="false" role="textbox" aria-label="Type anything to try Lamiak" style="font-size:88px">Type anything</p>
+    <p class="cs-cap">Try it: click the line above and type.</p>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Reflection">
+  <p class="cs-eyebrow">09 / Reflection</p>
+  <h2><span class="sr-only">Three designers, one typeface.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t9.svg" width="722" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Three designers, one typeface.</span></h2>
+  <div class="cs-stack">
+    <div class="cs-card" style="padding:36px"><p class="cs-title">The hard part was agreeing.</p><p class="cs-body">At the start it was hard to make letters that looked like they belonged together — and that all three of us liked 100% — when we’re three designers with different tastes. But we came together, made compromises and took every idea into account, and Lamiak is better for having all three of us in it.</p></div>
+    <div class="cs-card" style="padding:36px"><p class="cs-title">What I’d change with more time</p><p class="cs-body">Consistency. I’d go back through the alphabet for small tweaks — letter heights, serifs, and stroke thickness — so every letter sits on exactly the same rules.</p></div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= POSTER & POSTCARD ======================= -->
+<div class="lm-panel" role="tabpanel" id="panel-print" aria-labelledby="tab-print" tabindex="0" hidden>
+
+<section class="cs-sec" aria-label="My part">
+  <p class="cs-eyebrow">01 / My part</p>
+  <h2><span class="sr-only">The poster and postcard were mine.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-p1.svg" width="850" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">The poster and postcard were mine.</span></h2>
+  <p class="cs-intro">Once the three of us had finished the typeface, it needed to be seen. I designed the final poster and the postcard for the exhibition — the two pieces that had to sell Lamiak to someone walking past.</p>
+  <div class="cs-card cs-row">
+    <div class="cs-grow">
+      <div class="cs-field"><p class="cs-label">The goal</p><p>Show the typeface off at a glance, and tell the Lamiak story without a paragraph of explanation.</p></div>
+      <div class="cs-field"><p class="cs-label">The idea</p><p>A famous beauty with a secret. The Lamia is lovely from far away — but look closer and you notice the duck.</p></div>
+      <div class="cs-field"><p class="cs-label">Printed on a Risograph</p><p>Riso prints one ink color at a time, so each piece is built from just a few layers.</p></div>
+      <div class="cs-field"><p class="cs-label">Poster inks</p><p class="lm-inks"><span style="--c:#ffae3b">Melon</span><span style="--c:#82d8d5">Mint</span><span style="--c:#235ba8">Lake</span></p></div>
+      <div class="cs-field"><p class="cs-label">Postcard inks</p><p class="lm-inks"><span style="--c:#00838a">Teal</span><span style="--c:#000000">Black</span><span style="--c:#ffae3b">Melon</span><span style="--c:#82d8d5">Mint</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="The poster">
+  <p class="cs-eyebrow">02 / The poster</p>
+  <h2><span class="sr-only">Type that ripples like water.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-p2.svg" width="659" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Type that ripples like water.</span></h2>
+  <div class="lm-poster">
+    <figure class="lm-frame"><img src="assets/lamiak/ex-6604.jpg" width="1067" height="1600" alt="The Lamiak poster hanging in the gallery" loading="lazy"></figure>
+    <div class="cs-stack">
+      <div class="cs-card" style="padding:32px"><p class="cs-label">The type</p><p class="cs-body">LAMIAK sits sharp at the top, then repeats down the page, stretched and warped like a reflection on moving water — fading as it sinks, the way she disappears into the dark.</p></div>
+      <div class="cs-card" style="padding:32px"><p class="cs-label">The siren</p><p class="cs-body">She poses like the Mona Lisa, the most famous beauty there is — with a duck bill. Mint duck footprints wander across the page behind her.</p></div>
+      <div class="cs-card" style="padding:32px"><p class="cs-label">Three riso layers</p><p class="cs-body">Melon for the siren, Lake for the rippling type, and Mint for the footprints. Where the inks overlap they mix into new tones.</p><p class="lm-inks" style="margin-top:14px"><span style="--c:#ffae3b">Melon</span><span style="--c:#82d8d5">Mint</span><span style="--c:#235ba8">Lake</span></p></div>
+      <figure class="lm-frame lm-frame--wide"><img src="assets/lamiak/ex-6617.jpg" width="1600" height="1067" alt="Close-up of the poster: the duck-billed face and rippling type" loading="lazy"><figcaption class="cs-cap">Up close: the bill, the ripples and the footprints</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="The postcard">
+  <p class="cs-eyebrow">03 / The postcard</p>
+  <h2><span class="sr-only">Rule no. 1: never look back.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-p3.svg" width="616" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Rule no. 1: never look back.</span></h2>
+  <figure class="lm-frame lm-frame--wide"><img src="assets/lamiak/ex-6626.jpg" width="1600" height="1067" alt="The Lamiak postcard: LAM IAK stacked in teal with la-me-awk, the duck-billed siren in melon, and NEVER LOOK BACK in black" loading="lazy"></figure>
+  <div class="cs-cols-3">
+    <div class="cs-card" style="padding:28px"><p class="cs-label">Say it right</p><p class="cs-body">LAM / IAK, stacked big in teal, with “la-me-awk” running between — so nobody walks away saying it wrong.</p></div>
+    <div class="cs-card" style="padding:28px"><p class="cs-label">A rule, like a folktale</p><p class="cs-body">“Never look back” reads like the warning in an old story. It’s set in Lamiak so the curls of the R, K and C get their moment.</p></div>
+    <div class="cs-card" style="padding:28px"><p class="cs-label">A small takeaway</p><p class="cs-body">The postcard carries the poster’s siren and footprints at pocket size — something visitors could take home.</p></div>
+  </div>
+  <div class="cs-card" style="padding:28px 36px"><p class="cs-label">Four riso layers</p><p class="cs-body">Teal for LAM IAK, Black for “Never look back,” Melon for the siren and Mint for the footprints.</p><p class="lm-inks" style="margin-top:14px"><span style="--c:#00838a">Teal</span><span style="--c:#000000">Black</span><span style="--c:#ffae3b">Melon</span><span style="--c:#82d8d5">Mint</span></p></div>
+</section>
+
+<section class="cs-sec" aria-label="At the show">
+  <p class="cs-eyebrow">04 / At the show</p>
+  <h2><span class="sr-only">Side by side on the wall.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-p4.svg" width="562" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Side by side on the wall.</span></h2>
+  <div class="lm-gallery" style="--cols:1.5fr .667fr">
+    <figure><img src="assets/lamiak/ex-6630.jpg" width="1600" height="1067" alt="The postcard next to stacks of Lamiak booklets in front of the poster" loading="lazy"><figcaption>Postcard, booklets and poster together</figcaption></figure>
+    <figure><img src="assets/lamiak/ex-6605.jpg" width="1067" height="1600" alt="A column of Lamiak posters on the gallery wall" loading="lazy"><figcaption>The posters, hung as a column</figcaption></figure>
+  </div>
+</section>
+</div>
+
+<!-- ======================= EXHIBITION ======================= -->
+<div class="lm-panel" role="tabpanel" id="panel-show" aria-labelledby="tab-show" tabindex="0" hidden>
+
+<section class="cs-sec" aria-label="The exhibition">
+  <p class="cs-eyebrow">01 / The exhibition</p>
+  <h2><span class="sr-only">Five typefaces, one show.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-e1.svg" width="609" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Five typefaces, one show.</span></h2>
+  <p class="cs-intro">Tipografia Basque showed a semester of work from the 15 students in Typography 3, led by Associate Professor Ashley Fuchs. Working in teams of three, we each designed a typeface inspired by Basque culture — five in all. Lamiak hung alongside the others with the research, process and prints that made it.</p>
+  <div class="cs-cols-3">
+    <div class="cs-card" style="padding:28px"><p class="cs-label">On display</p><p>December 11, 2026 – January 29, 2027</p></div>
+    <div class="cs-card" style="padding:28px"><p class="cs-label">Location</p><p>McNamara Gallery, Church Fine Arts</p></div>
+    <div class="cs-card" style="padding:28px"><p class="cs-label">Course</p><p>GRC 410 Typography 3</p></div>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="On the wall">
+  <p class="cs-eyebrow">02 / On the wall</p>
+  <h2><span class="sr-only">Everything we hung up.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-e2.svg" width="549" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Everything we hung up.</span></h2>
+  <figure class="lm-frame lm-frame--wide"><img src="assets/lamiak/ex-6603.jpg" width="1600" height="1067" alt="The Lamiak wall: FLIP FLAP FLOP cards, a folded paper fan and the postcard" loading="lazy"></figure>
+  <div class="lm-gallery" style="--cols:.667fr 1.5fr">
+    <figure><img src="assets/lamiak/ex-6610.jpg" width="1067" height="1600" alt="Large single-letter prints with curls hung on the wall" loading="lazy"><figcaption>Big single-letter prints</figcaption></figure>
+    <figure><img src="assets/lamiak/ex-6612.jpg" width="1600" height="1067" alt="A stack of Lamiak posters and booklets on a stand" loading="lazy"><figcaption>Posters and booklets, ready to take</figcaption></figure>
+  </div>
+</section>
+
+<section class="cs-sec" aria-label="Booklets">
+  <p class="cs-eyebrow">03 / Booklets</p>
+  <h2><span class="sr-only">Booklets to take home.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-e3.svg" width="557" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Booklets to take home.</span></h2>
+  <div class="lm-gallery" style="--cols:.667fr 1.5fr .667fr">
+    <figure><img src="assets/lamiak/ex-6619.jpg" width="1067" height="1600" alt="The blue Lamiak specimen booklet with LA MI AK on the cover" loading="lazy"><figcaption>The specimen booklet</figcaption></figure>
+    <figure><img src="assets/lamiak/ex-6620.jpg" width="1600" height="1067" alt="An open booklet telling the story of the golden comb, set in Lamiak" loading="lazy"><figcaption>Urrezko orrazia — the golden comb story</figcaption></figure>
+    <figure><img src="assets/lamiak/ex-6618.jpg" width="1067" height="1600" alt="The artist credits booklet listing Claire McNeel-Caird, Gretchen Riccobuono and Madison Mancini" loading="lazy"><figcaption>Artist credits — all three of us</figcaption></figure>
+  </div>
+  <div class="cs-card" style="padding:28px 36px"><p class="cs-label">Magazine inks</p><p class="cs-body">The magazine was riso-printed in two colors, Yellow and Lake.</p><p class="lm-inks" style="margin-top:14px"><span style="--c:#ffe800">Yellow</span><span style="--c:#235ba8">Lake</span></p></div>
+</section>
+
+<section class="cs-sec" aria-label="Flip, flap, flop">
+  <p class="cs-eyebrow">04 / Flip, flap, flop</p>
+  <h2><span class="sr-only">Flip, flap, flop.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-e4.svg" width="310" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Flip, flap, flop.</span></h2>
+  <p class="cs-intro">Folded FLIP FLAP FLOP pieces sat on a shelf beside the postcards, with paper fans flying off the wall above them.</p>
+  <div class="lm-gallery" style="--cols:1fr 1fr">
+    <figure><img src="assets/lamiak/ex-6623.jpg" width="1600" height="1067" alt="Folded FLIP FLAP FLOP pieces on a black shelf with paper fans" loading="lazy"><figcaption>On the shelf</figcaption></figure>
+    <figure><img src="assets/lamiak/ex-6628.jpg" width="1600" height="1067" alt="FLIP FLAP FLOP pieces next to the postcard on the shelf" loading="lazy"><figcaption>Next to the postcard</figcaption></figure>
+  </div>
+</section>
+</div>
+
+<section class="lm-close" aria-label="Closing">
+  <p class="lm-font lm-close__line">The story of the Lamiak siren<br>who lurks in the dark waters of caves</p>
+  <div class="lm-mark lm-mark--close" aria-hidden="true"><span class="lm-mark__word">LAMIAK</span><span class="lm-mark__reflect">LAMIAK</span></div>
+  <p class="lm-close__sub">Lamiak began as a Basque legend and a curl. Now it’s a typeface three of us can type with.</p>
+</section>
+
+<a class="cs-card cs-next" href="prepwise.html"><div class="cs-grow"><p class="cs-label">Next project</p><img src="assets/site/type/p-prepwise.svg" alt="PrepWise" style="height:62px;width:auto"><p class="cs-lead">Meal prep made simple, with a guide named Pip.</p><span class="btn btn--glass" style="align-self:flex-start">View case study →</span></div><img src="assets/site/banner-prepwise.jpg" alt=""></a>
+  </main>
+
+  <footer class="finale">
+    <h2><img class="type" src="assets/site/type/h-lets-make-fun.svg" width="1069" height="338" alt="Let’s make something fun!"></h2>
+    <p>Have a project, an internship, or just want to say hi? My inbox is open!</p>
+    <div class="actions">
+      <a class="btn btn--outline" href="contact.html">Get in touch</a>
+      <a class="btn btn--glass" href="#" aria-disabled="true" title="Resume coming soon">Download resume</a>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Madison Mancini</span>
+      <nav aria-label="Social"><a href="https://www.linkedin.com/in/madison-mancini-20aa73261" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/mads.mancini/" target="_blank" rel="noopener">Instagram</a><a href="#">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <script src="js/site.js?v=2026121220521" defer></script>
+  <script src="js/lamiak.js?v=202612131500" defer></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script><!-- TEMP figma capture -->
+</body>
+</html>
