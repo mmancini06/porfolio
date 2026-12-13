@@ -296,7 +296,7 @@ html.lm-dark .lm-tabs button[aria-selected="true"] { background: var(--lm-gold);
 html.lm-dark .lm-close { color: var(--lm-cream); }
 html.lm-dark .lm-mark--close .lm-mark__word { color: var(--lm-gold); text-shadow: 0 0 50px rgba(217,169,74,.35); }
 html.lm-dark .lm-mark--close .lm-mark__reflect { color: var(--lm-gold); }
-html.lm-dark .cs-next img:first-of-type { filter: invert(1) hue-rotate(180deg) brightness(1.4); }
+html.lm-dark .cs-next .cs-grow img { filter: invert(1) hue-rotate(180deg) brightness(1.4); }
 html.lm-dark .btn--glass { color: var(--lm-cream); }
 
 /* footer */
