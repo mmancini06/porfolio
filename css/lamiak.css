@@ -240,17 +240,21 @@ html.lm-dark .lm-sea { display: block; position: fixed; inset: 0; z-index: 0; po
 .lm-feet svg.on { opacity: .55; }
 
 /* nav stays the site's white bar in both modes; only the switch changes */
-html.lm-dark .nav__links a:not(.btn) { color: #000; }
-/* Lamiak mode: a webbed duck-foot texture on the nav bar and badge */
+
+/* Lamiak mode: the nav becomes frosted water glass with a faint webbed texture */
 html.lm-dark .nav, html.lm-dark .nav__badge {
-  background-color: #f3efe2;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='26' viewBox='0 0 44 26'><path d='M0 16 Q22 -4 44 16' fill='none' stroke='%2300838a' stroke-opacity='.30' stroke-width='1.1'/><path d='M22 22 L7 10 M22 22 L17 7 M22 22 L27 7 M22 22 L37 10' fill='none' stroke='%2300838a' stroke-opacity='.13' stroke-width='.9' stroke-linecap='round'/><path d='M-22 29 Q0 9 22 29' fill='none' stroke='%2300838a' stroke-opacity='.30' stroke-width='1.1'/><path d='M0 35 L-15 23 M0 35 L-5 20 M0 35 L5 20 M0 35 L15 23' fill='none' stroke='%2300838a' stroke-opacity='.13' stroke-width='.9' stroke-linecap='round'/><path d='M22 29 Q44 9 66 29' fill='none' stroke='%2300838a' stroke-opacity='.30' stroke-width='1.1'/><path d='M44 35 L29 23 M44 35 L39 20 M44 35 L49 20 M44 35 L59 23' fill='none' stroke='%2300838a' stroke-opacity='.13' stroke-width='.9' stroke-linecap='round'/><path d='M-22 3 Q0 -17 22 3' fill='none' stroke='%2300838a' stroke-opacity='.30' stroke-width='1.1'/><path d='M0 9 L-15 -3 M0 9 L-5 -6 M0 9 L5 -6 M0 9 L15 -3' fill='none' stroke='%2300838a' stroke-opacity='.13' stroke-width='.9' stroke-linecap='round'/><path d='M22 3 Q44 -17 66 3' fill='none' stroke='%2300838a' stroke-opacity='.30' stroke-width='1.1'/><path d='M44 9 L29 -3 M44 9 L39 -6 M44 9 L49 -6 M44 9 L59 -3' fill='none' stroke='%2300838a' stroke-opacity='.13' stroke-width='.9' stroke-linecap='round'/></svg>"),
-    radial-gradient(120% 140% at 50% 0%, #fbf8ef 0%, #eae6d6 100%);
+  background-color: rgba(14, 49, 52, .55);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='26' viewBox='0 0 44 26'><path d='M0 16 Q22 -4 44 16' fill='none' stroke='%23f3e6c8' stroke-opacity='.10' stroke-width='1.1'/><path d='M22 22 L7 10 M22 22 L17 7 M22 22 L27 7 M22 22 L37 10' fill='none' stroke='%23f3e6c8' stroke-opacity='.05' stroke-width='.9' stroke-linecap='round'/><path d='M-22 29 Q0 9 22 29' fill='none' stroke='%23f3e6c8' stroke-opacity='.10' stroke-width='1.1'/><path d='M0 35 L-15 23 M0 35 L-5 20 M0 35 L5 20 M0 35 L15 23' fill='none' stroke='%23f3e6c8' stroke-opacity='.05' stroke-width='.9' stroke-linecap='round'/><path d='M22 29 Q44 9 66 29' fill='none' stroke='%23f3e6c8' stroke-opacity='.10' stroke-width='1.1'/><path d='M44 35 L29 23 M44 35 L39 20 M44 35 L49 20 M44 35 L59 23' fill='none' stroke='%23f3e6c8' stroke-opacity='.05' stroke-width='.9' stroke-linecap='round'/><path d='M-22 3 Q0 -17 22 3' fill='none' stroke='%23f3e6c8' stroke-opacity='.10' stroke-width='1.1'/><path d='M0 9 L-15 -3 M0 9 L-5 -6 M0 9 L5 -6 M0 9 L15 -3' fill='none' stroke='%23f3e6c8' stroke-opacity='.05' stroke-width='.9' stroke-linecap='round'/><path d='M22 3 Q44 -17 66 3' fill='none' stroke='%23f3e6c8' stroke-opacity='.10' stroke-width='1.1'/><path d='M44 9 L29 -3 M44 9 L39 -6 M44 9 L49 -6 M44 9 L59 -3' fill='none' stroke='%23f3e6c8' stroke-opacity='.05' stroke-width='.9' stroke-linecap='round'/></svg>"),
+    linear-gradient(180deg, rgba(111,201,189,.10), rgba(7,21,23,.10));
   background-size: 44px 26px, 100% 100%;
   background-attachment: fixed, scroll;
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
 }
-html.lm-dark .nav { box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,131,138,.18); }
-html.lm-dark .nav__badge { box-shadow: inset 0 0 0 1px rgba(0,131,138,.18); }
+html.lm-dark .nav { box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 0 0 1px rgba(243,230,200,.10); }
+html.lm-dark .nav__badge { box-shadow: inset 0 0 0 1px rgba(243,230,200,.10); }
+html.lm-dark .nav__links a:not(.btn) { color: var(--lm-cream); }
+html.lm-dark .nav__home img, html.lm-dark .nav__badge img { filter: brightness(0) invert(1) sepia(.25) brightness(.95); }
+html.lm-dark .nav__toggle span { background: var(--lm-cream); }
 
 html.lm-dark .lm-mode { background: rgba(10,36,39,.85); border: 1px solid rgba(243,230,200,.2); }
 html.lm-dark .lm-mode button { color: var(--lm-cream); }
