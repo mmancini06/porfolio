@@ -54,6 +54,10 @@
   pointer-events: none;
 }
 .lm-tagline { font-size: clamp(17px, 2vw, 24px); letter-spacing: .08em; margin-top: 4px; }
+.lm-tagline { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; text-transform: uppercase; }
+.lm-tagline__main { font-size: clamp(26px, 3.4vw, 42px); letter-spacing: .04em; line-height: 1; }
+.lm-rule { font-size: clamp(10px, .9vw, 12px); letter-spacing: .14em; line-height: 1; padding: 4px 6px 3px; border: 1.5px solid currentColor; border-radius: 2px; opacity: .85; }
+@media (max-width: 900px) { .lm-tagline { align-items: center; } }
 .lm-hero__poster { width: 100%; max-width: 340px; justify-self: center; transform: rotate(3deg); border-radius: 6px; box-shadow: 0 24px 40px rgba(0,0,0,.28); }
 .lm-hero__waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56px; display: none; }
 
