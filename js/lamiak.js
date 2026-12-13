@@ -166,5 +166,56 @@
   }, { passive: true });
   window.addEventListener("resize", placeFeet);
 
+  // ----- Ink swatches: a duck foot in each ink color (shown in Lamiak mode) -----
+  document.querySelectorAll(".lm-inks span").forEach(function (sp) {
+    var f = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    f.setAttribute("class", "lm-ink-foot");
+    f.setAttribute("viewBox", "-6 -6 112 112");
+    f.setAttribute("aria-hidden", "true");
+    f.innerHTML = '<use href="#duckfoot"/>';
+    sp.insertBefore(f, sp.firstChild);
+  });
+
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ----- Bubbles: many sizes, speeds and paths -----
+  var bubbles = document.querySelector(".lm-bubbles");
+  if (bubbles && !calm) {
+    var html = "", n = window.innerWidth < 700 ? 18 : 30;
+    for (var b = 0; b < n; b++) {
+      var r = Math.random();
+      // mostly small, some medium, a few big
+      var size = r < 0.55 ? 3 + Math.random() * 6 : r < 0.88 ? 9 + Math.random() * 10 : 20 + Math.random() * 18;
+      var dur = 22 - size * 0.35 + Math.random() * 8;           // big bubbles rise a little faster
+      html += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + size.toFixed(1) + 'px;--d:' + dur.toFixed(1) +
+        's;--delay:-' + (Math.random() * dur).toFixed(1) + 's;--sway:' + (6 + Math.random() * 22).toFixed(0) + 'px;--o:' +
+        (0.45 + Math.random() * 0.5).toFixed(2) + '"></i>';
+    }
+    bubbles.innerHTML = html;
+  }
+
+  // ----- Tap the background to make the water ripple (Lamiak mode) -----
+  var sea = document.querySelector(".lm-sea");
+  var solid = "a, button, input, label, textarea, select, [contenteditable], img, figure, video, svg, p, h1, h2, h3, li, small, b, " +
+    ".cs-card, .lm-hero, .lm-tabs, .lm-mode, .nav, .finale, .lm-steps, .lm-sets, .lm-ligs, .lm-words, .lm-themes, .lm-gallery, .lm-mark";
+  document.addEventListener("pointerdown", function (e) {
+    if (calm || !sea || !root.classList.contains("lm-dark")) return;
+    if (e.button && e.button !== 0) return;
+    if (e.target.closest && e.target.closest(solid)) return;   // only the open water, not the content
+    var rip = document.createElement("span");
+    rip.className = "lm-ripple";
+    rip.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+    var parts = "<b></b><b></b><b></b><b></b>";
+    for (var k = 0; k < 6; k++) {
+      var a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 50;
+      parts += '<i style="--s:' + (4 + Math.random() * 9).toFixed(0) + 'px;--dx:' + (Math.cos(a) * d).toFixed(0) +
+        'px;--dy:' + (Math.sin(a) * d - 40).toFixed(0) + 'px;animation-delay:' + (Math.random() * 0.2).toFixed(2) + 's"></i>';
+    }
+    rip.innerHTML = parts;
+    sea.appendChild(rip);
+    sea.classList.remove("lm-sea--stir"); void sea.offsetWidth; sea.classList.add("lm-sea--stir");
+    setTimeout(function () { rip.remove(); }, 2400);
+  });
+
   setTheme(root.classList.contains("lm-dark") ? "dark" : "light", false);
 })();
