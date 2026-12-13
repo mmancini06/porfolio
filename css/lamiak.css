@@ -180,7 +180,9 @@
 
 /* poster tab */
 .lm-inks { display: flex; flex-wrap: wrap; gap: 14px; }
-.lm-inks span { display: inline-flex; align-items: center; gap: 8px; }
+.lm-inks span { display: inline-grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; line-height: 1.2; }
+.lm-inks span::before { grid-row: 1 / span 2; }
+.lm-inks small { grid-column: 2; font-family: var(--font-narrow); font-size: 12px; letter-spacing: .04em; opacity: .6; }
 .lm-inks span::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: 1px solid rgba(0,0,0,.15); }
 .lm-poster { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .lm-poster > .lm-frame img { max-height: 820px; object-fit: cover; }
