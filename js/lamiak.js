@@ -181,7 +181,7 @@
   // ----- Bubbles: many sizes, speeds and paths -----
   var bubbles = document.querySelector(".lm-bubbles");
   if (bubbles && !calm) {
-    var html = "", n = window.innerWidth < 700 ? 18 : 30;
+    var html = "", n = window.innerWidth < 700 ? 11 : 18;
     for (var b = 0; b < n; b++) {
       var r = Math.random();
       // mostly small, some medium, a few big
