@@ -355,26 +355,10 @@ html.lm-dark .lm-sea.lm-sea--stir .lm-caustics { animation: lm-drift 18s ease-in
 .lm-mark__word, .lm-mark__reflect, .lm-kicker, .lm-themes li, .lm-steps li::before, .lm-set button,
 .cs-sec h2 .lm-d, .lm-lig li b, .lm-tagline, .lm-family, .lm-kr, .lm-hl__g, .lm-lig__g, .lm-words p { font-weight: 400; }
 
-/* ---------- Lamiak was here: her golden comb, a strand of hair and drips on the nav (dark only) ---------- */
-.lm-comb, .lm-hair, .lm-drips { display: none; }
+/* ---------- Lamiak was here: drips on the nav, badge knocked askew (dark only) ---------- */
+.lm-drips { display: none; }
 html.lm-dark .nav { rotate: -.35deg; }
 html.lm-dark .nav__badge { rotate: -9deg; translate: -50% calc(-50% + 3px); }
-html.lm-dark .lm-comb {
-  display: block; position: absolute; z-index: 3; pointer-events: none;
-  width: 112px; height: auto; left: calc(50% - 210px); top: -26px;
-  rotate: -24deg; filter: sepia(.25) drop-shadow(0 6px 6px rgba(0,0,0,.45));
-  animation: lm-comb-bob 6s ease-in-out infinite;
-}
-@keyframes lm-comb-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -2px; rotate: -22.5deg; } }
-.lm-comb__glint { animation: lm-glint 5.5s ease-in-out infinite; }
-@keyframes lm-glint { 0%, 55% { transform: skewX(-20deg) translateX(0); } 85%, 100% { transform: skewX(-20deg) translateX(210px); } }
-html.lm-dark .lm-hair {
-  display: block; position: absolute; z-index: 2; pointer-events: none;
-  left: calc(50% - 168px); top: 8px; width: 34px; height: 78px;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
-  transform-origin: 50% 0; animation: lm-sway 5s ease-in-out infinite;
-}
-@keyframes lm-sway { 0%,100% { rotate: -4deg; } 50% { rotate: 5deg; } }
 html.lm-dark .lm-drips { display: block; position: absolute; inset: auto 0 0 0; height: 0; pointer-events: none; z-index: 2; }
 .lm-drips i {
   position: absolute; top: -2px; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
@@ -393,10 +377,8 @@ html.lm-dark .lm-drips { display: block; position: absolute; inset: auto 0 0 0; 
   100% { transform: translateY(70px) scale(.6, 1); opacity: 0; }
 }
 @media (max-width: 900px) {
-  html.lm-dark .lm-comb { width: 80px; left: auto; right: 70px; top: -12px; }
-  html.lm-dark .lm-hair { left: auto; right: 112px; top: 6px; width: 26px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lm-comb, .lm-comb__glint, .lm-drips i, .lm-hair { animation: none !important; }
+  .lm-drips i { animation: none !important; }
   .lm-drips { display: none !important; }
 }
