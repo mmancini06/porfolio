@@ -645,3 +645,75 @@ img.cs-h { height: auto; max-width: 100%; }
   .vs-sample { grid-column: 1 / -1; }
   .vs-inuse { flex-direction: column; align-items: stretch; }
 }
+
+/* ================= Mobile refinements ================= */
+.nav__toggle { display: none; }
+@media (max-width: 820px) {
+  /* compact one-row nav with a menu button */
+  .site-header { padding: 14px 14px 0; position: relative; z-index: 100; }
+  .nav { position: relative; }
+  .nav { flex-wrap: nowrap; justify-content: space-between; min-height: 60px; padding: 8px 14px 8px 16px; border-radius: 16px; }
+  .nav__home img { height: 40px; }
+  .nav__toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--grad-pill); cursor: pointer; }
+  .nav__toggle span { display: block; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
+  .nav.is-open .nav__toggle span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.is-open .nav__toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav__links { display: none; }
+  .nav.is-open .nav__links { display: flex; flex-direction: column; align-items: stretch; gap: 4px; position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding: 12px; background: #fff; border-radius: 18px; box-shadow: var(--shadow); z-index: 20; }
+  .nav.is-open .nav__links a { display: block; padding: 12px 14px; font-size: 17px; border-radius: 12px; text-align: center; }
+  .nav.is-open .nav__links a:not(.btn):hover { background: rgba(0,0,0,.05); }
+  .nav.is-open .nav__links .btn { margin-top: 6px; }
+
+  /* tighter vertical rhythm */
+  .hero { padding: 56px 0 10px; }
+  .hero__hello { margin: 28px auto 20px; }
+  .about { margin-top: 56px; }
+  .section, #projects { padding-top: 80px; }
+  .page-hero { padding-top: 56px; }
+  .finale { margin-top: 100px; }
+  .cs { gap: 72px; padding-top: 32px; }
+  .cs-intro { font-size: 17px; }
+  .cs-card { padding: 24px; }
+  .cs-lead { font-size: 18px; }
+  .cs-name { font-size: 24px; }
+  .cs-title { font-size: 21px; }
+  section[aria-labelledby="tools-title"] { padding-top: 70px; }
+  section[aria-labelledby="journey-title"] { padding-top: 70px; }
+
+  /* banners never cropped */
+  .feature .media--banner, .slide .media--banner { aspect-ratio: 1658 / 1108; }
+
+  /* PrepWise kit: smaller specimens, stacked labels, 2-col swatches */
+  .cs-type div { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .cs-type div:nth-child(1) span:first-child { font-size: 38px !important; }
+  .cs-type div:nth-child(2) span:first-child { font-size: 30px !important; }
+  .cs-type div:nth-child(3) span:first-child,
+  .cs-type div:nth-child(4) span:first-child { font-size: 22px !important; }
+  .cs-cols[style*="repeat(4"] { grid-template-columns: repeat(2, 1fr) !important; }
+  .cs-word { font-size: 64px; }
+  .cs-screens { gap: 22px; justify-content: center; }
+  .cs-screen { width: 150px; }
+  .cs-screen .phone { --w: 134px !important; }
+
+  /* Outset visual system */
+  .vs-row { grid-template-columns: repeat(2, 1fr); }
+  .vs-chip { height: 70px; }
+  .vs-chip--glow { height: 120px; }
+  .vs-type { grid-template-columns: 64px 1fr; gap: 6px 16px; }
+  .vs-aa { font-size: 36px; overflow: hidden; }
+  .vs-sample { grid-column: 1 / -1; font-size: 24px !important; overflow-wrap: anywhere; }
+  .vs-sample[style*="Hegarty"], .vs-sample[style*="Climate"] { font-size: 30px !important; }
+  .vs-inuse { padding: 24px; }
+  .vs-bal { font-size: 30px; }
+  .vs-tag { font-size: 20px; }
+
+  /* live prototype: make the full-screen link obvious */
+  .cs-stage { padding: 24px 14px 22px; border-radius: 28px; }
+  .cs-hint { font-size: 13px; text-align: center; }
+  .cs-hint a { display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.15); text-decoration: none; }
+  .cs-next img { width: 100%; }
+}
+@media (max-width: 420px) {
+  .vs-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cs-logos img { height: 30px; }
+}

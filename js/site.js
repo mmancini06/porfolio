@@ -91,6 +91,17 @@
     fit(); window.addEventListener("resize", fit);
   });
 
+  // ----- Mobile menu -----
+  var navToggle = document.querySelector(".nav__toggle");
+  if (navToggle) {
+    var navEl = navToggle.closest(".nav");
+    navToggle.addEventListener("click", function () {
+      var open = navEl.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  }
+
   // ----- Contact form: opens the visitor's email app with the message filled in -----
   var form = document.getElementById("contact-form");
   if (form) {
