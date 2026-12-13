@@ -612,3 +612,36 @@ img.cs-h { height: auto; max-width: 100%; }
 
 .cs-photo--lg { flex-basis: 282px; width: 282px; height: 282px; }
 @media (max-width: 900px) { .cs-photo--lg { width: 220px; height: 220px; flex-basis: auto; } }
+
+/* Outset visual system section */
+.vs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.vs-row--3 { grid-template-columns: repeat(3, 1fr); }
+.vs-color, .vs-grad { display: flex; flex-direction: column; gap: 6px; }
+.vs-color b, .vs-grad b, .vs-meta b { font-size: 17px; font-weight: 600; }
+.vs-color p, .vs-grad p, .vs-meta p { font-size: 13px; line-height: 1.4; opacity: .75; }
+.vs-chip { height: 96px; border-radius: 18px; }
+.vs-chip--glow { height: 170px; border-radius: 24px; }
+.vs-orbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.vs-orb { width: 56px; height: 56px; border-radius: 50%; }
+.vs-type { display: grid; grid-template-columns: 130px 300px 1fr; align-items: center; gap: 32px; padding: 22px 0; border-top: 1px solid rgba(0,0,0,.12); }
+.vs-aa { font-size: 64px; line-height: 1; }
+.vs-meta { display: flex; flex-direction: column; gap: 4px; }
+.vs-sample { line-height: 1.1; }
+.vs-inuse { display: flex; align-items: center; gap: 28px; padding: 36px 40px; border-radius: 32px; box-shadow: var(--shadow); color: #fff; }
+.vs-glass { display: flex; flex-direction: column; gap: 6px; padding: 22px 26px; border-radius: 28px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(20px); }
+.vs-k { font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.vs-bal { font-family: 'BBH Hegarty', var(--font-body); font-size: 44px; }
+.vs-gain { font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 14px; color: #5CD68C; }
+.vs-right { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.vs-tag { font-family: 'Teachers', var(--font-body); font-weight: 500; font-size: 24px; color: #FFF9E8; }
+.vs-btns { display: flex; gap: 10px; }
+.vs-btn { font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 12px 26px; border-radius: 100px; }
+.vs-btn--p { background: linear-gradient(90deg, #D54A8E, #F96764); }
+.vs-btn--g { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+@media (max-width: 900px) {
+  .vs-row { grid-template-columns: repeat(2, 1fr); }
+  .vs-row--3 { grid-template-columns: 1fr; }
+  .vs-type { grid-template-columns: 80px 1fr; }
+  .vs-sample { grid-column: 1 / -1; }
+  .vs-inuse { flex-direction: column; align-items: stretch; }
+}
