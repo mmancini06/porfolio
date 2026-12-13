@@ -206,9 +206,9 @@
     rip.className = "lm-ripple";
     rip.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
     var parts = "<b></b><b></b><b></b><b></b>";
-    for (var k = 0; k < 6; k++) {
+    for (var k = 0; k < 3; k++) {
       var a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 50;
-      parts += '<i style="--s:' + (4 + Math.random() * 9).toFixed(0) + 'px;--dx:' + (Math.cos(a) * d).toFixed(0) +
+      parts += '<i style="--s:' + (3 + Math.random() * 5).toFixed(0) + 'px;--dx:' + (Math.cos(a) * d).toFixed(0) +
         'px;--dy:' + (Math.sin(a) * d - 40).toFixed(0) + 'px;animation-delay:' + (Math.random() * 0.2).toFixed(2) + 's"></i>';
     }
     rip.innerHTML = parts;
