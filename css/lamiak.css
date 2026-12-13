@@ -357,11 +357,11 @@ html.lm-dark .nav { rotate: -.35deg; }
 html.lm-dark .nav__badge { rotate: -9deg; translate: -50% calc(-50% + 3px); }
 html.lm-dark .lm-comb {
   display: block; position: absolute; z-index: 3; pointer-events: none;
-  width: 118px; height: auto; left: calc(50% - 205px); top: -30px;
-  rotate: -14deg; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45));
+  width: 112px; height: auto; left: calc(50% - 210px); top: -26px;
+  rotate: -24deg; filter: sepia(.25) drop-shadow(0 6px 6px rgba(0,0,0,.45));
   animation: lm-comb-bob 6s ease-in-out infinite;
 }
-@keyframes lm-comb-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -2px; rotate: -12.5deg; } }
+@keyframes lm-comb-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -2px; rotate: -22.5deg; } }
 .lm-comb__glint { animation: lm-glint 5.5s ease-in-out infinite; }
 @keyframes lm-glint { 0%, 55% { transform: skewX(-20deg) translateX(0); } 85%, 100% { transform: skewX(-20deg) translateX(210px); } }
 html.lm-dark .lm-hair {
