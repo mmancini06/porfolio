@@ -610,21 +610,3 @@ html.lm-dark .lm-mode.has-slide > .slide-ind { background: var(--lm-gold); }
 html.lm-dark .lm-tabs.has-slide > .slide-ind { background: var(--lm-gold); box-shadow: none; }
 .lm-riso__pieces.has-slide > .slide-ind { background: #000; box-shadow: none; }
 html.lm-dark .lm-riso__pieces.has-slide > .slide-ind { background: var(--lm-gold, #d9a94a); }
-
-/* Lamiak mode water: keep it visibly moving (the old 18s drift read as frozen) */
-html.lm-dark .lm-caustics { animation: lm-drift 8s ease-in-out infinite alternate; }
-html.lm-dark .lm-sea.lm-sea--stir .lm-caustics { animation: lm-drift 8s ease-in-out infinite alternate, lm-stir .9s ease-out; }
-@keyframes lm-drift { from { transform: translate3d(-4%, -2%, 0) rotate(-2deg); } to { transform: translate3d(4%, 3%, 0) rotate(2.5deg); } }
-.lm-caustics::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    repeating-linear-gradient(100deg, rgba(170,240,228,.05) 0 3px, transparent 3px 70px),
-    repeating-linear-gradient(80deg, rgba(170,240,228,.035) 0 2px, transparent 2px 110px);
-  animation: lm-shimmer 6s linear infinite;
-}
-@keyframes lm-shimmer { from { background-position: 0 0, 0 0; } to { background-position: 140px 0, -220px 0; } }
-
-/* fewer drips under the nav: two, spaced out */
-.lm-drips i:nth-child(2), .lm-drips i:nth-child(4) { display: none; }
-.lm-drips i { animation-duration: 7s; }
-@media (prefers-reduced-motion: reduce) { .lm-caustics::after { animation: none; } }
