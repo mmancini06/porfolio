@@ -170,7 +170,7 @@
     // front (the printed postcard photo, cropped to the card)
     var front = el("g", {}, card);
     el("polygon", { points: shapePts.join(" "), fill: "#fbf7ee", stroke: "#cfc4b0" }, front);
-    el("image", { href: "assets/lamiak/postcard-front.jpg", x: 0, y: 0, width: W, height: H + Z, "clip-path": "url(#lm-fold-front-clip)", preserveAspectRatio: "none" }, front);
+    el("image", { href: "assets/lamiak/postcard-front.jpg?v=202612131929", x: 0, y: 0, width: W, height: H + Z, "clip-path": "url(#lm-fold-front-clip)", preserveAspectRatio: "none" }, front);
 
     // back: six panels, each carrying its slice of the artwork
     var back = el("g", {}, card), strips = [];
