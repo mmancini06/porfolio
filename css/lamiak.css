@@ -596,3 +596,9 @@ html:not(.lm-dark) .lm-riso__stage {
 }
 html:not(.lm-dark) .lm-hl__g,
 html:not(.lm-dark) .lm-lig__g { background: transparent; border-bottom: 1px solid rgba(0,0,0,.85); }
+
+/* two-sides K: centre the letter's ink (not its line box) and pin the markers to the letter itself */
+.lm-k span { position: relative; letter-spacing: 0; transform: translate(-.0125em, -.13em); }
+.lm-k .lm-pin { font-family: var(--font-body); line-height: 1; transform: translate(-50%, -50%); }
+.lm-k .lm-pin--1 { left: 4%; top: 30%; right: auto; bottom: auto; }   /* the flared top serif: the sharp, Basque side */
+.lm-k .lm-pin--2 { left: 118%; top: 76%; right: auto; bottom: auto; } /* just outside the curl: the whimsical side */
