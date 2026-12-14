@@ -288,6 +288,22 @@
     setPlaying(playing); render(t);
   })();
 
+  // ----- Keep the theme toggle off the footer links: it rides up above the footer bar once that scrolls into view -----
+  (function () {
+    var toggle = document.querySelector(".lm-mode"), bar = document.querySelector(".footer-bar");
+    if (!toggle || !bar) return;
+    var queued = false;
+    function place() {
+      queued = false;
+      var lift = Math.max(0, window.innerHeight - bar.getBoundingClientRect().top + 14);
+      toggle.style.transform = lift ? "translateY(" + (-lift) + "px)" : "";
+    }
+    function q() { if (!queued) { queued = true; requestAnimationFrame(place); } }
+    window.addEventListener("scroll", q, { passive: true });
+    window.addEventListener("resize", q);
+    place();
+  })();
+
   // ----- Riso printing: each piece builds up one ink pass at a time -----
   (function () {
     var box = document.getElementById("lm-riso");
