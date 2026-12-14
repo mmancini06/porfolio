@@ -422,3 +422,11 @@ html.lm-dark .lm-pair { background: #0e3134; color: var(--lm-cream); }
 html.lm-dark .lm-exp__samples .lm-eus { color: #6fc9bd; }
 @media (max-width: 900px) { .lm-pairs { grid-template-columns: repeat(7, 1fr); } }
 @media (max-width: 600px) { .lm-pairs { grid-template-columns: repeat(4, 1fr); } .lm-hl__g.lm-low { font-size: 36px; } }
+
+/* Cursor: her golden comb (tip = top-left corner); sparkles over anything clickable */
+body.lm { cursor: url("../assets/lamiak/comb-cursor.svg") 10 2, auto; }
+body.lm a, body.lm button, body.lm label, body.lm summary, body.lm [role="tab"], body.lm input[type="range"], body.lm input[type="checkbox"], body.lm .archive__open {
+  cursor: url("../assets/lamiak/comb-cursor-hover.svg") 10 2, pointer;
+}
+body.lm [contenteditable="true"], body.lm input[type="text"], body.lm textarea { cursor: text; }
+
