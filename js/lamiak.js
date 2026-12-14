@@ -302,7 +302,7 @@
     };
     var ORDER = ["poster", "front", "back"];
     // tiny misregistration, like a real riso: each drum lands a hair off
-    var NUDGE = { mint: [-.35, .25], melon: [.2, -.3], lake: [.3, .35], teal: [-.25, -.2], black: [.15, .2] };
+    var NUDGE = { mint: [-.12, .08], melon: [.06, -.1], lake: [.1, .12], teal: [-.08, -.06], black: [.05, .06] };
     var LEAD = .8, SWEEP = 1.7, GAP = .45, HOLD = 2.4;
     var piece, layers = [], drum, t = 0, playing = true, visible = false, last = 0, raf = 0;
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -314,7 +314,7 @@
       PIECES[name].forEach(function (p, i) {
         var img = document.createElement("img");
         img.className = "lm-riso__layer"; img.alt = ""; img.decoding = "async";
-        img.src = "assets/lamiak/riso/" + name + "-" + p[0] + ".png";
+        img.src = "assets/lamiak/riso/" + name + "-" + p[0] + ".png?v=2";
         var n = NUDGE[p[0]]; img.style.transform = "translate(" + n[0] + "%," + n[1] + "%)";
         sheet.appendChild(img); layers.push(img);
         var li = document.createElement("li");
