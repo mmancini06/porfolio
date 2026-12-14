@@ -150,6 +150,119 @@
     });
   }
 
+  // ----- Postcard → duck foot: flip, fold into sixths, pinch, fan out -----
+  var fold = document.getElementById("lm-fold");
+  if (fold) (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var N = 6, SW = 60, W = 360, H = 286, Z = 26;
+    var card = document.getElementById("lm-fold-card"), art = document.getElementById("lm-fold-art");
+    function el(n, a, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
+    function zz(k) { return k % 2 ? Z : 0; }
+    // back artwork, in flat-card coordinates (words run up the card, one word across two panels)
+    el("rect", { x: 0, y: 0, width: W, height: H + Z, fill: "#fbf7ee" }, art);
+    ["FLIP", "FLAP", "FLOP"].forEach(function (w, j) {
+      var x = j * 120;
+      el("polygon", { points: [x + 6, H - 16, x + 114, H - 16, x + 114, H, x + 60, H + Z, x + 6, H].join(" "), fill: "#ffae3b" }, art);
+      var t = el("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 84, fill: "#f2a33a", transform: "translate(" + (x + 60 + 26) + " " + (H / 2 - 8) + ") rotate(-90)" }, art);
+      t.textContent = w;
+    });
+    for (var k = 1; k < N; k++) el("line", { x1: k * SW, y1: 0, x2: k * SW, y2: H + zz(k), stroke: "#000", "stroke-opacity": .08 }, art);
+    var outline = [];
+    for (var k2 = 0; k2 <= N; k2++) outline.push([k2 * SW, H + zz(k2)]);
+    var shapePts = [[0, 0], [W, 0]].concat(outline.reverse());
+    document.getElementById("lm-fold-front-shape").setAttribute("points", shapePts.map(function (p) { return p.join(","); }).join(" "));
+
+    // front (the printed postcard photo, cropped to the card)
+    var front = el("g", {}, card);
+    el("polygon", { points: shapePts.join(" "), fill: "#fbf7ee", stroke: "#cfc4b0" }, front);
+    var sc = W / 1220;
+    el("image", { href: "assets/lamiak/ex-6626.jpg", x: -150 * sc, y: -100 * sc, width: 1600 * sc, height: 1067 * sc, "clip-path": "url(#lm-fold-front-clip)", preserveAspectRatio: "none" }, front);
+
+    // back: six panels, each carrying its slice of the artwork
+    var back = el("g", {}, card), strips = [];
+    for (var i = 0; i < N; i++) {
+      var g = el("g", {}, back);
+      var cp = el("clipPath", { id: "lm-fold-c" + i }, art.parentNode);
+      el("polygon", { points: [i * SW, -2, (i + 1) * SW, -2, (i + 1) * SW, H + zz(i + 1), i * SW, H + zz(i)].join(" ") }, cp);
+      var paper = el("polygon", { fill: "#fbf7ee", stroke: "#cfc4b0", "stroke-width": 1, "stroke-linejoin": "round" }, g);
+      var m = el("g", {}, g);
+      el("use", { href: "#lm-fold-art", "clip-path": "url(#lm-fold-c" + i + ")" }, m);
+      var shade = el("polygon", { fill: "#3b2a12", "fill-opacity": 0 }, g);
+      strips.push({ paper: paper, m: m, shade: shade });
+    }
+
+    // geometry for one panel in each state: [TL, TR, BR, BL] plus base points for the art transform
+    function flat(i, c) {
+      var x0 = (W - W * c) / 2 + i * SW * c, x1 = x0 + SW * c;
+      return { v: [[x0, 0], [x1, 0], [x1, H + zz(i + 1)], [x0, H + zz(i)]], a: [x0, 0], b: [x0, H], c: [x1, H] };
+    }
+    function fan(i, deg) {
+      var D = deg * Math.PI / 180, P = [W / 2, 0];
+      function pt(k, r) { var a = (k - 3) * D; return [P[0] + r * Math.sin(a), P[1] + r * Math.cos(a)]; }
+      return { v: [P, P, pt(i + 1, H + zz(i + 1)), pt(i, H + zz(i))], a: P, b: pt(i, H), c: pt(i + 1, H) };
+    }
+    function lerpP(p, q, u) { return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; }
+    function lerpS(A, B, u) { return { v: A.v.map(function (p, k) { return lerpP(p, B.v[k], u); }), a: lerpP(A.a, B.a, u), b: lerpP(A.b, B.b, u), c: lerpP(A.c, B.c, u) }; }
+    function ease(u) { u = Math.min(1, Math.max(0, u)); return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+    var C = .16; // how flat the folded stack gets
+
+    // timeline (seconds): hold front, flip, hold, fold, hold, pinch, hold, fan, hold
+    var segs = [["front", 1], ["flip", .9], ["back", 1], ["fold", 1.6], ["folded", .5], ["pinch", 1.2], ["pinched", .4], ["fan", 1.4], ["foot", 2.4]];
+    var stepOf = { front: 0, flip: 0, back: 0, fold: 1, folded: 1, pinch: 2, pinched: 2, fan: 3, foot: 3 };
+    var starts = [], total = 0;
+    segs.forEach(function (s) { starts.push(total); total += s[1]; });
+    var stepBtns = Array.prototype.slice.call(fold.querySelectorAll("[data-step]"));
+
+    function render(t) {
+      var k = 0; while (k < segs.length - 1 && t >= starts[k + 1]) k++;
+      var name = segs[k][0], u = ease((t - starts[k]) / segs[k][1]);
+      var flip = name === "front" ? 0 : name === "flip" ? u : 1;
+      var showFront = flip < .5;
+      front.style.display = showFront ? "" : "none"; back.style.display = showFront ? "none" : "";
+      var sx = Math.abs(Math.cos(Math.PI * flip));
+      var rot = name === "fan" ? -18 * u : name === "foot" ? -18 : 0;
+      card.setAttribute("transform", "rotate(" + rot + " " + W / 2 + " " + H / 2 + ") translate(" + W / 2 + " 0) scale(" + Math.max(sx, .02) + " 1) translate(" + -W / 2 + " 0)");
+      var foldAmt = { fold: u, folded: 1, pinch: 1, pinched: 1, fan: 1, foot: 1 }[name] || 0;
+      strips.forEach(function (s, i) {
+        var st;
+        if (name === "fold") st = flat(i, 1 - (1 - C) * u);
+        else if (name === "folded") st = flat(i, C);
+        else if (name === "pinch") st = lerpS(flat(i, C), fan(i, 2.2), u);
+        else if (name === "pinched") st = fan(i, 2.2);
+        else if (name === "fan") st = fan(i, 2.2 + (13 - 2.2) * u);
+        else if (name === "foot") st = fan(i, 13);
+        else st = flat(i, 1);
+        var pts = st.v.map(function (p) { return p[0].toFixed(2) + "," + p[1].toFixed(2); }).join(" ");
+        s.paper.setAttribute("points", pts); s.shade.setAttribute("points", pts);
+        s.shade.setAttribute("fill-opacity", (foldAmt * (i % 2 ? .24 : .03)).toFixed(3));
+        var x0 = i * SW, A = st.a, B = st.b, Cc = st.c;
+        var a = (Cc[0] - B[0]) / SW, b = (Cc[1] - B[1]) / SW, c = (B[0] - A[0]) / H, d = (B[1] - A[1]) / H;
+        s.m.setAttribute("transform", "matrix(" + [a, b, c, d, A[0] - a * x0, A[1] - b * x0].map(function (n) { return n.toFixed(4); }).join(" ") + ")");
+      });
+      var step = stepOf[name];
+      stepBtns.forEach(function (bt, j) { if (j === step) bt.setAttribute("aria-current", "step"); else bt.removeAttribute("aria-current"); });
+    }
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var playBtn = fold.querySelector(".lm-fold__play");
+    var playing = !reduce, visible = false, t = reduce ? total - .01 : 0, last = null;
+    var stepStart = [0, starts[3], starts[5], starts[7]], stepEnd = [starts[3] - .01, starts[5] - .01, starts[7] - .01, total - .01];
+    function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "true" : "false"); last = null; if (p) requestAnimationFrame(tick); }
+    function tick(now) {
+      if (!playing || !visible) { last = null; return; }
+      if (last !== null) t = (t + (now - last) / 1000) % total;
+      last = now; render(t); requestAnimationFrame(tick);
+    }
+    playBtn.addEventListener("click", function () { setPlaying(!playing); });
+    stepBtns.forEach(function (bt, j) {
+      bt.addEventListener("click", function () { t = playing ? stepStart[j] : stepEnd[j]; render(t); });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && playing) { last = null; requestAnimationFrame(tick); } }).observe(fold);
+    } else visible = true;
+    setPlaying(playing); render(t);
+  })();
+
   // ----- Duck footprints that walk down the page as you scroll (dark mode only) -----
   var feetBox = document.querySelector(".lm-feet"), feet = [];
   function placeFeet() {
