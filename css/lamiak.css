@@ -579,3 +579,20 @@ html.lm-dark .lm-riso .lm-riso__pieces .chip[aria-pressed="true"] { background: 
 /* big single letters: give the line box room for curls below the baseline (K, Q) so no browser clips them */
 .lm-k span { display: block; line-height: 1.4; }
 .lm-inspect__g { line-height: 1.4; }
+
+/* light mode: no cream/yellow panels. Letter boxes are clear glass with a thin black line;
+   the glyph strips at the top of cards are separated by a black rule instead of a fill */
+html:not(.lm-dark) .lm-k,
+html:not(.lm-dark) .lm-inspect,
+html:not(.lm-dark) .lm-para,
+html:not(.lm-dark) .lm-pair,
+html:not(.lm-dark) .lm-after__set,
+html:not(.lm-dark) .lm-fold__stage,
+html:not(.lm-dark) .lm-riso__stage {
+  background: rgba(255,255,255,.32);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(0,0,0,.85);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+html:not(.lm-dark) .lm-hl__g,
+html:not(.lm-dark) .lm-lig__g { background: transparent; border-bottom: 1px solid rgba(0,0,0,.85); }
