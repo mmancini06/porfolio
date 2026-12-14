@@ -446,21 +446,15 @@ html.lm-dark .lm-fold__steps button[aria-current="step"] { background: rgba(255,
 html.lm-dark .lm-fold__play { color: var(--lm-cream); border-color: rgba(243,230,200,.4); }
 @media (max-width: 900px) { .lm-fold { grid-template-columns: 1fr; } }
 
-/* ---------- hero poster, sunk under water (both modes) ---------- */
-.lm-hero__water { position: relative; width: 100%; max-width: 340px; justify-self: center; transform: rotate(3deg); border-radius: 6px; overflow: hidden; box-shadow: 0 24px 40px rgba(0,0,0,.28); animation: lm-sink 7s ease-in-out infinite; }
-.lm-hero__water .lm-hero__poster { display: block; max-width: none; transform: scale(1.04); border-radius: 0; box-shadow: none; filter: url(#lm-underwater) blur(.4px); }
-.lm-water__tint, .lm-water__caustics, .lm-water__rays { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.lm-water__tint { background: linear-gradient(180deg, rgba(120,210,200,.28) 0%, rgba(40,130,130,.38) 55%, rgba(6,40,46,.55) 100%); mix-blend-mode: multiply; }
-.lm-water__caustics { mix-blend-mode: screen; opacity: .32; }
-.lm-water__rays { background: repeating-linear-gradient(100deg, rgba(220,255,248,.10) 0 18px, transparent 18px 70px), linear-gradient(180deg, rgba(230,255,250,.22), transparent 45%); mix-blend-mode: screen; animation: lm-rays 9s ease-in-out infinite alternate; }
-@keyframes lm-sink { 0%, 100% { transform: translateY(0) rotate(3deg); } 50% { transform: translateY(-8px) rotate(2.2deg); } }
-@keyframes lm-rays { from { background-position: 0 0, 0 0; opacity: .7; } to { background-position: 60px 0, 0 0; opacity: 1; } }
+/* ---------- hero poster, half under water (both modes, no animation) ---------- */
+.lm-hero__water { --wl: 52%; position: relative; width: 100%; max-width: 340px; justify-self: center; transform: rotate(3deg); border-radius: 6px; overflow: hidden; box-shadow: 0 24px 40px rgba(0,0,0,.28); }
+.lm-hero__water .lm-hero__poster { display: block; max-width: none; transform: none; border-radius: 0; box-shadow: none; }
+.lm-water__sub { position: absolute; inset: 0; clip-path: inset(var(--wl) 0 0 0); }
+.lm-water__below { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#lm-underwater) blur(.5px); transform: scale(1.02); }
+.lm-water__tint, .lm-water__caustics { position: absolute; left: 0; right: 0; top: var(--wl); bottom: 0; width: 100%; height: calc(100% - var(--wl)); pointer-events: none; }
+.lm-water__tint { background: linear-gradient(180deg, rgba(120,210,200,.30) 0%, rgba(40,130,130,.45) 50%, rgba(6,40,46,.62) 100%); mix-blend-mode: multiply; }
+.lm-water__caustics { mix-blend-mode: screen; opacity: .26; }
+.lm-water__line { position: absolute; left: -2%; width: 104%; top: calc(var(--wl) - 10px); height: 20px; pointer-events: none; }
 html.lm-dark .lm-hero__water { box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(79,179,169,.15); }
-html.lm-dark .lm-water__tint { background: linear-gradient(180deg, rgba(110,200,190,.35) 0%, rgba(30,110,115,.48) 55%, rgba(4,28,32,.7) 100%); }
+html.lm-dark .lm-water__tint { background: linear-gradient(180deg, rgba(110,200,190,.36) 0%, rgba(30,110,115,.52) 50%, rgba(4,28,32,.72) 100%); }
 @media (max-width: 900px) { .lm-hero__water { max-width: 240px; } }
-@media (prefers-reduced-motion: reduce) {
-  .lm-hero__water, .lm-water__rays { animation: none; }
-  .lm-hero__water .lm-hero__poster { filter: none; }
-  .lm-water__caustics { display: none; }
-}
-
