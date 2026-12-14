@@ -119,13 +119,34 @@
   if (out) {
     size.addEventListener("input", function () { out.style.fontSize = size.value + "px"; });
     lig.addEventListener("change", function () { out.style.fontFeatureSettings = lig.checked ? '"dlig" 1' : '"dlig" 0'; });
-    document.querySelectorAll(".lm-presets .chip").forEach(function (c) {
+    out.closest(".lm-tester").querySelectorAll(".lm-presets .chip").forEach(function (c) {
       c.addEventListener("click", function () { out.textContent = c.getAttribute("data-t"); });
     });
     out.addEventListener("paste", function (e) {
       e.preventDefault();
       var t = (e.clipboardData || window.clipboardData).getData("text");
       document.execCommand("insertText", false, t);
+    });
+  }
+
+  // ----- Experiment: lowercase built with Claude (pairs + its own tester) -----
+  var pairs = document.getElementById("lm-pairs");
+  if (pairs) {
+    "abcdefghijklmnopqrstuvwxyz".split("").forEach(function (c) {
+      var d = document.createElement("div"); d.className = "lm-pair";
+      d.innerHTML = '<span class="lm-font" aria-hidden="true">' + c.toUpperCase() + '</span><span class="lm-low" aria-label="lowercase ' + c + '">' + c + "</span>";
+      pairs.appendChild(d);
+    });
+  }
+  var lowOut = document.getElementById("lm-low-out"), lowSize = document.getElementById("lm-low-size");
+  if (lowOut) {
+    lowSize.addEventListener("input", function () { lowOut.style.fontSize = lowSize.value + "px"; });
+    lowOut.closest(".lm-tester").querySelectorAll(".lm-presets .chip").forEach(function (c) {
+      c.addEventListener("click", function () { lowOut.textContent = c.getAttribute("data-t"); });
+    });
+    lowOut.addEventListener("paste", function (e) {
+      e.preventDefault();
+      document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text"));
     });
   }
 

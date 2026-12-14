@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/lamiak/lamiak.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=2026121220521">
-  <link rel="stylesheet" href="css/lamiak.css?v=202612131547">
+  <link rel="stylesheet" href="css/lamiak.css?v=202612131603">
 </head>
 <body class="lm">
 
@@ -169,8 +169,40 @@
   </div>
 </section>
 
+<section class="cs-sec lm-exp" aria-label="Experimentation: a lowercase built with Claude">
+  <p class="cs-eyebrow">06 / Experimentation · built with Claude</p>
+  <h2><span class="sr-only">What if Lamiak had a lowercase?</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-x1.svg" width="752" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">What if Lamiak had a lowercase?</span></h2>
+  <p class="cs-intro">Lamiak shipped as unicase. After the project I ran an experiment with Claude: build a lowercase using only parts already in the typeface. Every letter below is cut and put back together from our own stems, serifs, bowls and curls. It isn’t part of the finished group typeface. It’s a sketch of where Lamiak could go next.</p>
+  <span class="lm-exp__tag">Experiment · Built with Claude</span>
+  <div class="cs-card lm-exp__set">
+    <p class="cs-label">The lowercase, next to its capitals</p>
+    <div class="lm-pairs" id="lm-pairs"></div>
+  </div>
+  <div class="lm-cards4">
+    <div class="lm-hl"><p class="lm-hl__g lm-low">J<span>→</span>gjyt</p><p class="cs-title">J’s curl became every tail</p><p>The hook at the bottom of the J now finishes g, j and y below the line, and turns the other way to curl the feet of t and l.</p></div>
+    <div class="lm-hl"><p class="lm-hl__g lm-low">J<span>→</span>rf</p><p class="cs-title">Flip it for r and f</p><p>Turned upside down, the same J gives r and f their arch, ending in the curl at the top right.</p></div>
+    <div class="lm-hl"><p class="lm-hl__g lm-low">U<span>→</span>nmh</p><p class="cs-title">An upside-down U</p><p>Turn the U over and it’s an n: stems, arch and serifs included. Two side by side make an m.</p></div>
+    <div class="lm-hl"><p class="lm-hl__g lm-low">O<span>→</span>abdpq</p><p class="cs-title">One bowl, five letters</p><p>The outline of the O, with a plain oval counter, is the bowl of a, b, d, p and q. The I stem is attached on the left or right.</p></div>
+  </div>
+  <div class="cs-card lm-sizes lm-exp__samples">
+    <p class="lm-low" style="font-size:clamp(44px,8vw,96px)">Dark waters</p>
+    <p class="lm-low" style="font-size:clamp(28px,4.6vw,54px)">The Siren of the Caves</p>
+    <p class="lm-low" style="font-size:clamp(19px,2.6vw,30px)">She combs her hair with a golden comb, and some travelers never leave.</p>
+    <p class="lm-low lm-eus" style="font-size:clamp(19px,2.6vw,30px)">Kaixo! Zoragarri elurra, itsaso hotza.</p>
+    <p class="cs-cap">English / Euskara, in mixed case</p>
+  </div>
+  <div class="cs-card lm-tester">
+    <div class="lm-tester__bar">
+      <label>Size <input type="range" id="lm-low-size" min="24" max="160" value="80"></label>
+      <span class="lm-presets"><button type="button" class="chip" data-t="Siren that lurks under dark caves">Siren</button><button type="button" class="chip" data-t="The quick brown fox jumps over the lazy dog">Fox</button><button type="button" class="chip" data-t="abcdefghijklmnopqrstuvwxyz">a to z</button></span>
+    </div>
+    <p class="lm-tester__out lm-low lm-tester__out--low" id="lm-low-out" contenteditable="true" spellcheck="false" role="textbox" aria-label="Type anything to try the experimental Lamiak lowercase" style="font-size:80px">Type in lowercase</p>
+    <p class="cs-cap">Try it: upper and lowercase both work here.</p>
+  </div>
+</section>
+
 <section class="cs-sec" aria-label="Letterform highlights">
-  <p class="cs-eyebrow">06 / Letterform highlights</p>
+  <p class="cs-eyebrow">07 / Letterform highlights</p>
   <h2><span class="sr-only">One curl ties it all together.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t6.svg" width="648" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">One curl ties it all together.</span></h2>
   <div class="cs-card">
     <div class="cs-row cs-row--top" style="gap:32px"><p class="cs-title" style="flex:0 0 260px">The system: the curl family</p><p class="cs-body" style="opacity:.85">The same round curl shows up on <b>15 of the 26 letters</b>. The other 11 stay sharp and plain, so every word has calm letters between the curly ones.</p></div>
@@ -189,7 +221,7 @@
 </section>
 
 <section class="cs-sec" aria-label="Built for Euskara">
-  <p class="cs-eyebrow">07 / Built for Euskara</p>
+  <p class="cs-eyebrow">08 / Built for Euskara</p>
   <h2><span class="sr-only">Built for Euskara.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t7.svg" width="396" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Built for Euskara.</span></h2>
   <p class="cs-intro">Euskara, the Basque language, is full of double letters and letter pairs. We designed a ligature for seven of them, so each pair joins into one shape. They work in English too.</p>
   <div class="lm-ligs" id="lm-ligs"></div>
@@ -203,7 +235,7 @@
 </section>
 
 <section class="cs-sec" aria-label="Typed examples">
-  <p class="cs-eyebrow">08 / Typed examples</p>
+  <p class="cs-eyebrow">09 / Typed examples</p>
   <h2><span class="sr-only">Big or small, it reads like a folktale.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t8.svg" width="471" height="125" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Big or small, it reads like a folktale.</span></h2>
   <div class="cs-card lm-sizes">
     <p class="lm-font" style="font-size:clamp(48px,9vw,110px)">DARK WATERS</p>
@@ -233,7 +265,7 @@
 </section>
 
 <section class="cs-sec" aria-label="Reflection">
-  <p class="cs-eyebrow">09 / Reflection</p>
+  <p class="cs-eyebrow">10 / Reflection</p>
   <h2><span class="sr-only">Three designers, one typeface.</span><img class="cs-h lm-l" src="assets/site/type/cs-lm-t9.svg" width="722" height="68" alt="" aria-hidden="true"><span class="lm-d" aria-hidden="true">Three designers, one typeface.</span></h2>
   <div class="cs-stack">
     <div class="cs-card" style="padding:36px"><p class="cs-title">The hard part was agreeing.</p><p class="cs-body">At the start it was hard to make letters that looked like they belonged together — and that all three of us liked 100% — when we’re three designers with different tastes. But we came together, made compromises and took every idea into account, and Lamiak is better for having all three of us in it.</p></div>
@@ -365,6 +397,6 @@
   </footer>
 
   <script src="js/site.js?v=2026121220521" defer></script>
-  <script src="js/lamiak.js?v=202612131537" defer></script>
+  <script src="js/lamiak.js?v=202612131603" defer></script>
 </body>
 </html>

@@ -7,6 +7,12 @@
   src: url("../assets/lamiak/lamiak.woff2") format("woff2");
   font-display: swap;
 }
+/* Experimental lowercase (built with Claude from Lamiak's own parts): caps + a–z */
+@font-face {
+  font-family: "Lamiak Lowercase";
+  src: url("../assets/lamiak/lamiak-lowercase.woff2") format("woff2");
+  font-display: swap;
+}
 
 .lm {
   --lm-ink: #111;
@@ -382,3 +388,21 @@ html.lm-dark .lm-drips { display: block; position: absolute; inset: auto 0 0 0; 
   .lm-drips i { animation: none !important; }
   .lm-drips { display: none !important; }
 }
+
+/* ---------- 06 experiment: lowercase built with Claude ---------- */
+.lm-low { font-family: "Lamiak Lowercase", "Lamiak", var(--font-body); font-weight: 400; letter-spacing: .01em; text-transform: none; }
+.lm-exp__tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-narrow); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px 6px; border-radius: 999px; border: 1.5px dashed currentColor; opacity: .8; }
+.lm-exp__tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e06a2e; }
+.lm-exp__set { display: flex; flex-direction: column; gap: 18px; }
+.lm-pairs { display: grid; grid-template-columns: repeat(13, 1fr); gap: 8px; }
+.lm-pair { display: flex; align-items: baseline; justify-content: center; gap: 2px; padding: 14px 0 12px; border-radius: 14px; background: #f6eedf; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; }
+.lm-pair .lm-font { opacity: .35; }
+.lm-hl__g.lm-low { font-size: 46px; white-space: nowrap; }
+.lm-hl__g.lm-low span { font-family: var(--font-body); font-size: 24px; opacity: .4; margin: 0 8px; vertical-align: middle; }
+.lm-exp__samples p.lm-low { line-height: 1.15; }
+.lm-exp__samples .lm-eus { color: #2f7f78; }
+.lm-tester__out--low { text-transform: none; }
+html.lm-dark .lm-pair { background: #0e3134; color: var(--lm-cream); }
+html.lm-dark .lm-exp__samples .lm-eus { color: #6fc9bd; }
+@media (max-width: 900px) { .lm-pairs { grid-template-columns: repeat(7, 1fr); } }
+@media (max-width: 600px) { .lm-pairs { grid-template-columns: repeat(4, 1fr); } .lm-hl__g.lm-low { font-size: 36px; } }
