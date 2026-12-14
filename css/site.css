@@ -33,8 +33,8 @@ body {
   color: var(--black);
   background-color: #e47a63;
   background-image:
-    linear-gradient(180deg, #fff 0, #fff 100vh, #f1e7da 100%),   /* the whites warm to off-white further down the page */
-    url("../assets/site/background-tile.jpg?v=202612132016"),
+    linear-gradient(180deg, #fbf6ef 0, #f0e6d9 110vh, #e8dac8 100%),   /* the whites warm to off-white, deepening further down the page */
+    url("../assets/site/background-tile.jpg?v=202612132024"),
     linear-gradient(90deg, #e06a2e 0%, #e47c78 26%, #e086b8 50%, #e47c78 74%, #e06a2e 100%);
   background-repeat: no-repeat, repeat-y, no-repeat;   /* whole circles repeat all the way down long pages */
   background-position: top center, top center, top center;
