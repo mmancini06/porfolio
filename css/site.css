@@ -755,3 +755,16 @@ img.cs-h { height: auto; max-width: 100%; }
   .feature { grid-template-columns: 540px 1fr; gap: 32px; }
   .feature--flip { grid-template-columns: 1fr 540px; }
 }
+
+/* Home "Recent projects": smaller cards so more of the neighbours show and nothing feels oversized */
+@media (min-width: 821px) {
+  .carousel__track { gap: 24px; padding-left: max(var(--gutter), calc(50% - 330px)); padding-right: max(var(--gutter), calc(50% - 330px)); }
+  .slide { flex-basis: min(660px, 86vw); grid-template-columns: 370px 1fr; gap: 24px; padding: 18px; }
+  .slide .media { border-radius: 22px; }
+  .slide__text { gap: 10px; }
+  .slide__text .type--lg, .slide__text h3 { font-size: 30px; }
+  .slide__text .kicker { font-size: 15px; }
+  .slide__text .blurb { font-size: 12.5px; }
+  .slide__text .btn { font-size: 13px; padding: 9px 16px; }
+}
+
