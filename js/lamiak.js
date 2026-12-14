@@ -25,10 +25,10 @@
     o.innerHTML = '<div class="lm-curse__water">' +
       '<svg class="lm-curse__wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="lm-curse__w2" d="M0 30 Q150 6 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V60 H0Z"/><path class="lm-curse__w1" d="M0 34 Q150 58 300 34 T600 34 T900 34 T1200 34 T1500 34 T1800 34 T2100 34 T2400 34 V60 H0Z"/></svg>' +
       '<div class="lm-curse__body">' + bubbles + '</div></div>' +
-      '<p class="lm-curse__words">Never look back</p>';
+      '<p class="lm-curse__words lm-curse__rule">Rule No.1</p><p class="lm-curse__words lm-curse__never">Never look back</p>';
     document.body.appendChild(o);
-    setTimeout(function () { setTheme("dark"); o.classList.add("is-drain"); }, 3700); // words are gone by 3.3s
-    setTimeout(function () { o.remove(); cursing = false; }, 5300);
+    setTimeout(function () { setTheme("dark"); o.classList.add("is-drain"); }, 4500); // both lines are gone by 4.2s
+    setTimeout(function () { o.remove(); cursing = false; }, 6100);
   }
   modeBtns.forEach(function (b) {
     b.addEventListener("click", function () {
