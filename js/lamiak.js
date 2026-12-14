@@ -154,7 +154,7 @@
   var fold = document.getElementById("lm-fold");
   if (fold) (function () {
     var NS = "http://www.w3.org/2000/svg";
-    var N = 6, SW = 60, W = 360, H = 225, Z = 15; // card art is 360 × 240; the zigzag cut is the bottom 15
+    var N = 6, SW = 60, W = 360, H = 240, Z = 0; // card art is 360 × 240, shown whole so the orange triangles stay
     var card = document.getElementById("lm-fold-card"), art = document.getElementById("lm-fold-art");
     function el(n, a, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
     function zz(k) { return k % 2 ? Z : 0; }
