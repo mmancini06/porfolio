@@ -782,3 +782,6 @@ img.cs-h { height: auto; max-width: 100%; }
 .has-slide > button, .has-slide > .chip { position: relative; transition: color .3s ease .08s; }
 .has-slide > [aria-pressed="true"], .has-slide > [aria-selected="true"] { background: transparent !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .has-slide.slide-ready > .slide-ind { transition: none; } }
+
+/* the Lamiak banner's off-white top would melt into the card: give it a thin black outline */
+.media--banner:has(img[src*="banner-lamiak"]) { outline: 1.5px solid #000; outline-offset: -1.5px; }
