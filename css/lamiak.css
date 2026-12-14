@@ -47,7 +47,11 @@
 /* ---------- hero ---------- */
 .lm-hero {
   position: relative; width: 100%; overflow: hidden; border-radius: 40px; box-shadow: var(--shadow);
-  background: linear-gradient(160deg, #fbf5ea 0%, #f3e6cf 100%);
+  /* frosted glass over the page's gradient */
+  background: linear-gradient(160deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.16) 100%);
+  border: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.18), 0 24px 60px rgba(120,40,40,.18);
   display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 24px;
   padding: 64px 56px 72px; text-align: left; color: var(--lm-ink);
 }
@@ -274,7 +278,7 @@ html.lm-dark .lm-mode button { color: var(--lm-cream); }
 html.lm-dark .lm-mode button[aria-pressed="true"] { background: var(--lm-gold); color: #111; }
 
 /* hero */
-html.lm-dark .lm-hero { background: transparent; box-shadow: none; color: var(--lm-cream); overflow: visible; }
+html.lm-dark .lm-hero { background: transparent; box-shadow: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--lm-cream); overflow: visible; }
 html.lm-dark .lm-kicker { color: var(--lm-teal); }
 html.lm-dark .lm-mark__word { color: var(--lm-cream); text-shadow: 0 0 40px rgba(79,179,169,.35); }
 html.lm-dark .lm-mark__reflect { color: #6fc9bd; opacity: .35; filter: url(#lm-ripple); }
