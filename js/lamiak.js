@@ -2,15 +2,15 @@
 (function () {
   var root = document.documentElement;
 
-  // ----- Theme switch (light = site theme, dark = Lamiak mode) -----
+  // ----- Theme switch (light = site theme, dark = Lamiak mode). Not remembered: every visit opens in light mode -----
+  try { localStorage.removeItem("lamiak-theme"); } catch (e) {}
   var modeBtns = document.querySelectorAll(".lm-mode button");
-  function setTheme(t, save) {
+  function setTheme(t) {
     root.classList.toggle("lm-dark", t === "dark");
     modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme") === t ? "true" : "false"); });
-    if (save) { try { localStorage.setItem("lamiak-theme", t); } catch (e) {} }
     placeFeet();
   }
-  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme"), true); }); });
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme")); }); });
 
   // ----- Tabs -----
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.lm-tabs [role="tab"]'));

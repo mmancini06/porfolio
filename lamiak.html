@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lamiak — Typeface Case Study | Madison Mancini</title>
   <meta name="description" content="Lamiak: a Basque display typeface with sharp serifs and siren curls, designed by Claire McNeel-Caird, Gretchen Riccobuono and Madison Mancini. Type design, poster, postcard and exhibition.">
-  <script>try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||(q!=='light'&&localStorage.getItem('lamiak-theme')==='dark'))document.documentElement.classList.add('lm-dark')}catch(e){}</script>
+  <script>/* always opens in light mode; ?theme=dark is only for screenshots */try{if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('lm-dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/lamiak/lamiak.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=202612131626">
-  <link rel="stylesheet" href="css/lamiak.css?v=202612131942">
+  <link rel="stylesheet" href="css/lamiak.css?v=202612131945">
 </head>
 <body class="lm">
 
@@ -55,6 +55,7 @@
   <div class="lm-mode" role="group" aria-label="Page theme">
     <button type="button" data-theme="light" aria-pressed="true"><span aria-hidden="true">☀</span> Light</button>
     <button type="button" data-theme="dark" aria-pressed="false"><svg aria-hidden="true" width="16" height="16"><use href="#duckfoot"/></svg> Lamiak</button>
+    <span class="lm-leak" aria-hidden="true"><span class="lm-leak__water"></span><i></i><i></i><i></i><b></b></span>
   </div>
 
   <main class="cs">
@@ -430,6 +431,6 @@
   </footer>
 
   <script src="js/site.js?v=2026121220521" defer></script>
-  <script src="js/lamiak.js?v=202612131930" defer></script>
+  <script src="js/lamiak.js?v=202612131945" defer></script>
 </body>
 </html>
