@@ -54,6 +54,9 @@
 .lm-kicker { font-family: "Lamiak", serif; letter-spacing: .14em; font-size: 20px; color: #b77a12; text-transform: uppercase; }
 .lm-mark { position: relative; line-height: .9; margin: 14px 0 6px; }
 .lm-mark__word, .lm-mark__reflect { display: block; font-family: "Lamiak", serif; font-size: clamp(64px, 10vw, 136px); letter-spacing: .06em; white-space: nowrap; }
+/* the word always sits on top of its reflection (the K curl dips into it) */
+.lm-mark__word { position: relative; z-index: 2; }
+.lm-mark__reflect { position: relative; z-index: 1; }
 .lm-mark__reflect {
   transform: scaleY(-1); margin-top: -.12em; opacity: .28; color: #2f55b8;
   -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 70%); mask-image: linear-gradient(to top, #000 0%, transparent 70%);
