@@ -575,3 +575,7 @@ html.lm-dark .lm-riso__passes li.is-now { background: rgba(243,230,200,.08); }
 .lm-riso .lm-riso__pieces .chip[aria-pressed="true"] { background: #000; color: #fff; }
 html.lm-dark .lm-riso .chip { color: var(--lm-cream); border-color: rgba(243,230,200,.4); }
 html.lm-dark .lm-riso .lm-riso__pieces .chip[aria-pressed="true"] { background: var(--lm-gold, #d9a94a); color: #0a2427; }
+
+/* big single letters: give the line box room for curls below the baseline (K, Q) so no browser clips them */
+.lm-k span { display: block; line-height: 1.4; }
+.lm-inspect__g { line-height: 1.4; }
