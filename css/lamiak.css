@@ -610,3 +610,6 @@ html.lm-dark .lm-mode.has-slide > .slide-ind { background: var(--lm-gold); }
 html.lm-dark .lm-tabs.has-slide > .slide-ind { background: var(--lm-gold); box-shadow: none; }
 .lm-riso__pieces.has-slide > .slide-ind { background: #000; box-shadow: none; }
 html.lm-dark .lm-riso__pieces.has-slide > .slide-ind { background: var(--lm-gold, #d9a94a); }
+
+/* no droplets under the nav in Lamiak mode */
+html.lm-dark .lm-drips { display: none !important; }
