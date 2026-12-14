@@ -10,7 +10,33 @@
     modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-theme") === t ? "true" : "false"); });
     placeFeet();
   }
-  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme")); }); });
+  // Switching to Lamiak mode curses you: the screen floods with water, then drains into Lamiak mode
+  var cursing = false;
+  function curse() {
+    if (cursing) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { setTheme("dark"); return; }
+    cursing = true;
+    var o = document.createElement("div");
+    o.className = "lm-curse"; o.setAttribute("aria-hidden", "true");
+    var bubbles = "";
+    for (var i = 0; i < 18; i++) {
+      bubbles += '<i style="left:' + (3 + Math.random() * 94).toFixed(1) + '%;--s:' + (5 + Math.random() * 16).toFixed(0) + 'px;animation-delay:' + (.2 + Math.random() * 1.3).toFixed(2) + 's;animation-duration:' + (1.4 + Math.random() * 1.2).toFixed(2) + 's"></i>';
+    }
+    o.innerHTML = '<div class="lm-curse__water">' +
+      '<svg class="lm-curse__wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="lm-curse__w2" d="M0 30 Q150 6 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V60 H0Z"/><path class="lm-curse__w1" d="M0 34 Q150 58 300 34 T600 34 T900 34 T1200 34 T1500 34 T1800 34 T2100 34 T2400 34 V60 H0Z"/></svg>' +
+      '<div class="lm-curse__body">' + bubbles + '</div></div>' +
+      '<p class="lm-curse__words">Never look back</p>';
+    document.body.appendChild(o);
+    setTimeout(function () { setTheme("dark"); o.classList.add("is-drain"); }, 1900);
+    setTimeout(function () { o.remove(); cursing = false; }, 3000);
+  }
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-theme");
+      if (t === "dark" && !root.classList.contains("lm-dark")) curse();
+      else setTheme(t);
+    });
+  });
 
   // ----- Tabs -----
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.lm-tabs [role="tab"]'));
