@@ -224,6 +224,7 @@ html.lm-dark body.lm {
   color: var(--lm-cream);
   background-color: var(--lm-deep);
   background-image: radial-gradient(120% 60% at 50% 0%, #12403f 0%, #0a2427 45%, var(--lm-deep) 100%);
+  background-blend-mode: normal;   /* the light-mode off-white tint must not darken the water */
   background-size: 100% 100%;
   --card: rgba(16, 46, 48, .72);
   --lm-line: rgba(243,230,200,.14);
