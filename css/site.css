@@ -461,10 +461,9 @@ section[aria-labelledby="journey-title"] { padding-top: 94px; }
 
   /* inner page titles */
   .page-hero { padding-top: 84px; }
-  .page-hero img[src*="h-my-work"], .page-hero img[src*="h-archives"] { height: 168px; }
-  .page-hero img[src*="h-more-about-me"] { height: 150px; }
-  .page-hero img[src*="h-say-hi"] { height: 170px; }
-  .page-hero h1 span[aria-hidden] { font-size: 150px !important; }
+  /* every page title is the same size */
+  .page-hero h1 img.type--hero { height: 160px; }
+  .page-hero h1 span[aria-hidden] { font-size: 142px !important; }
   .filters { margin-top: 35px; }
 
   /* Home hero */
@@ -768,21 +767,7 @@ img.cs-h { height: auto; max-width: 100%; }
   .slide__text .btn { font-size: 13px; padding: 9px 16px; }
 }
 
-/* Home hero as the focal point: it fills the first screen, the name is bigger and sits in a soft glow */
-.hero {
-  min-height: calc(100svh - 120px); box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 40px 0 72px; position: relative;
-}
-.hero::before {
-  content: ""; position: absolute; left: 50%; top: 46%; width: min(1100px, 120vw); aspect-ratio: 2 / 1;
-  transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255,240,235,.38), rgba(255,240,235,.12) 55%, transparent);
-  filter: blur(10px);
-}
-.hero__logo .logotype { width: min(860px, 86vw); filter: drop-shadow(0 10px 40px rgba(120,30,60,.18)); }
-.hero__role { height: clamp(14px, 2.4vw, 27px); bottom: -46px; }
-.hero__hello { font-size: clamp(15px, 1.9vw, 22px); margin: 92px auto 26px; }
-.hero .btn { font-size: 16px; padding: 14px 30px; }
-@media (max-width: 820px) { .hero { min-height: 0; padding: 48px 0 40px; } .hero__role { bottom: -30px; } .hero__hello { margin-top: 60px; } }
+/* case-study heroes (Outset, PrepWise, Lamiak) are all exactly the same size */
+.cs-hero .cs-banner { width: 100%; aspect-ratio: 1658 / 1108; object-fit: cover; }
+@media (min-width: 901px) { .cs-hero .lm-hero { aspect-ratio: 1658 / 1108; box-sizing: border-box; } }
 
