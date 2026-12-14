@@ -198,33 +198,38 @@
     function lerpP(p, q, u) { return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; }
     function lerpS(A, B, u) { return { v: A.v.map(function (p, k) { return lerpP(p, B.v[k], u); }), a: lerpP(A.a, B.a, u), b: lerpP(A.b, B.b, u), c: lerpP(A.c, B.c, u) }; }
     function ease(u) { u = Math.min(1, Math.max(0, u)); return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
-    var C = .16; // how flat the folded stack gets
+    var C = .32; // how flat the folded stack gets (not too scrunched)
 
     // timeline (seconds): hold front, flip, hold, fold, hold, pinch, hold, fan, hold
-    var segs = [["front", 1], ["flip", .9], ["back", 1], ["fold", 1.6], ["folded", .5], ["pinch", 1.2], ["pinched", .4], ["fan", 1.4], ["foot", 2.4]];
-    var stepOf = { front: 0, flip: 0, back: 0, fold: 1, folded: 1, pinch: 2, pinched: 2, fan: 3, foot: 3 };
+    var SPREAD = 6.5; // degrees between folds once it opens into a foot
+    var segs = [["front", 1], ["flip", .9], ["back", 1], ["fold", 1.6], ["folded", .5], ["pinch", 1.2], ["pinched", .4], ["fan", 1.1], ["waddle", 3], ["gone", .6]];
+    var stepOf = { front: 0, flip: 0, back: 0, fold: 1, folded: 1, pinch: 2, pinched: 2, fan: 3, waddle: 3, gone: 3 };
     var starts = [], total = 0;
     segs.forEach(function (s) { starts.push(total); total += s[1]; });
     var stepBtns = Array.prototype.slice.call(fold.querySelectorAll("[data-step]"));
 
     function render(t) {
       var k = 0; while (k < segs.length - 1 && t >= starts[k + 1]) k++;
-      var name = segs[k][0], u = ease((t - starts[k]) / segs[k][1]);
+      var name = segs[k][0], raw = Math.min(1, (t - starts[k]) / segs[k][1]), u = ease(raw);
       var flip = name === "front" ? 0 : name === "flip" ? u : 1;
       var showFront = flip < .5;
       front.style.display = showFront ? "" : "none"; back.style.display = showFront ? "none" : "";
       var sx = Math.abs(Math.cos(Math.PI * flip));
-      var rot = name === "fan" ? -18 * u : name === "foot" ? -18 : 0;
-      card.setAttribute("transform", "rotate(" + rot + " " + W / 2 + " " + H / 2 + ") translate(" + W / 2 + " 0) scale(" + Math.max(sx, .02) + " 1) translate(" + -W / 2 + " 0)");
-      var foldAmt = { fold: u, folded: 1, pinch: 1, pinched: 1, fan: 1, foot: 1 }[name] || 0;
+      // once it is a foot, turn the toes forward and waddle off to the right
+      var rot = 0, dx = 0, dy = 0;
+      if (name === "fan") rot = -80 * u;
+      if (name === "waddle") { rot = -80 + 13 * Math.sin(raw * Math.PI * 6); dx = raw * 520; dy = -14 * Math.abs(Math.sin(raw * Math.PI * 6)); }
+      if (name === "gone") { rot = -80; dx = 520; }
+      card.setAttribute("transform", "translate(" + dx.toFixed(1) + " " + dy.toFixed(1) + ") rotate(" + rot.toFixed(2) + " " + W / 2 + " " + H / 2 + ") translate(" + W / 2 + " 0) scale(" + Math.max(sx, .02) + " 1) translate(" + -W / 2 + " 0)");
+      var foldAmt = { fold: u, folded: 1, pinch: 1, pinched: 1, fan: 1, waddle: 1, gone: 1 }[name] || 0;
       strips.forEach(function (s, i) {
         var st;
         if (name === "fold") st = flat(i, 1 - (1 - C) * u);
         else if (name === "folded") st = flat(i, C);
         else if (name === "pinch") st = lerpS(flat(i, C), fan(i, 2.2), u);
         else if (name === "pinched") st = fan(i, 2.2);
-        else if (name === "fan") st = fan(i, 2.2 + (13 - 2.2) * u);
-        else if (name === "foot") st = fan(i, 13);
+        else if (name === "fan") st = fan(i, 2.2 + (SPREAD - 2.2) * u);
+        else if (name === "waddle" || name === "gone") st = fan(i, SPREAD);
         else st = flat(i, 1);
         var pts = st.v.map(function (p) { return p[0].toFixed(2) + "," + p[1].toFixed(2); }).join(" ");
         s.paper.setAttribute("points", pts); s.shade.setAttribute("points", pts);
@@ -240,7 +245,7 @@
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var playBtn = fold.querySelector(".lm-fold__play");
     var playing = !reduce, visible = false, t = reduce ? total - .01 : 0, last = null;
-    var stepStart = [0, starts[3], starts[5], starts[7]], stepEnd = [starts[3] - .01, starts[5] - .01, starts[7] - .01, total - .01];
+    var stepStart = [0, starts[3], starts[5], starts[7]], stepEnd = [starts[3] - .01, starts[5] - .01, starts[7] - .01, starts[8] - .01];
     function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "true" : "false"); last = null; if (p) requestAnimationFrame(tick); }
     function tick(now) {
       if (!playing || !visible) { last = null; return; }
