@@ -448,7 +448,11 @@ html.lm-dark .lm-fold__play { color: var(--lm-cream); border-color: rgba(243,230
 
 /* ---------- hero poster, sunk under water (both modes, still) ---------- */
 .lm-hero__water { position: relative; width: 100%; max-width: 340px; justify-self: center; transform: rotate(3deg); border-radius: 6px; overflow: hidden; box-shadow: 0 24px 40px rgba(0,0,0,.28); }
-.lm-hero__water .lm-hero__poster { display: block; max-width: none; transform: scale(1.04); border-radius: 0; box-shadow: none; filter: url(#lm-underwater) blur(.4px); }
+.lm-hero__water .lm-hero__poster { display: block; max-width: none; transform: none; border-radius: 0; box-shadow: none; }
+/* the water only covers the poster in Lamiak mode; light mode shows the plain poster */
+.lm-hero__water .lm-water__tint, .lm-hero__water .lm-water__caustics, .lm-hero__water .lm-water__rays { display: none; }
+html.lm-dark .lm-hero__water .lm-water__tint, html.lm-dark .lm-hero__water .lm-water__caustics, html.lm-dark .lm-hero__water .lm-water__rays { display: block; }
+html.lm-dark .lm-hero__water .lm-hero__poster { transform: scale(1.04); filter: url(#lm-underwater) blur(.4px); }
 .lm-water__tint, .lm-water__caustics, .lm-water__rays { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lm-water__tint { background: linear-gradient(180deg, rgba(120,210,200,.28) 0%, rgba(40,130,130,.38) 55%, rgba(6,40,46,.55) 100%); mix-blend-mode: multiply; }
 .lm-water__caustics { mix-blend-mode: screen; opacity: .32; }
