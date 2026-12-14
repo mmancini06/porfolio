@@ -602,3 +602,11 @@ html:not(.lm-dark) .lm-lig__g { background: transparent; border-bottom: 1px soli
 .lm-k .lm-pin { font-family: var(--font-body); line-height: 1; transform: translate(-50%, -50%); }
 .lm-k .lm-pin--1 { left: 4%; top: 30%; right: auto; bottom: auto; }   /* the flared top serif: the sharp, Basque side */
 .lm-k .lm-pin--2 { left: 118%; top: 76%; right: auto; bottom: auto; } /* just outside the curl: the whimsical side */
+
+/* sliding highlights for the Lamiak toggles, in each toggle's own active colour */
+.lm-mode.has-slide > .slide-ind { background: #000; box-shadow: none; }
+html.lm-dark .lm-mode.has-slide > .slide-ind { background: var(--lm-gold); }
+.lm-tabs.has-slide > .slide-ind { background: var(--grad-pill); box-shadow: 0 6px 16px rgba(200,80,90,.25); }
+html.lm-dark .lm-tabs.has-slide > .slide-ind { background: var(--lm-gold); box-shadow: none; }
+.lm-riso__pieces.has-slide > .slide-ind { background: #000; box-shadow: none; }
+html.lm-dark .lm-riso__pieces.has-slide > .slide-ind { background: var(--lm-gold, #d9a94a); }

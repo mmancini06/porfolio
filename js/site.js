@@ -124,3 +124,28 @@
     });
   }
 })();
+
+// ----- Sliding toggles: one highlight glides between the options of every toggle group -----
+(function () {
+  var GROUPS = ".filters, .lm-mode, .lm-tabs, .lm-riso__pieces";
+  function activeIn(g) { return g.querySelector('[aria-pressed="true"], [aria-selected="true"]'); }
+  function sync(g) {
+    var ind = g.querySelector(":scope > .slide-ind"), a = activeIn(g);
+    if (!ind || !a || !a.offsetWidth) return;
+    ind.style.width = a.offsetWidth + "px"; ind.style.height = a.offsetHeight + "px";
+    ind.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+  }
+  document.querySelectorAll(GROUPS).forEach(function (g) {
+    if (!activeIn(g) && !g.querySelector("[aria-pressed], [aria-selected]")) return;
+    var ind = document.createElement("span");
+    ind.className = "slide-ind"; ind.setAttribute("aria-hidden", "true");
+    g.insertBefore(ind, g.firstChild);
+    g.classList.add("has-slide");
+    sync(g);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add("slide-ready"); }); });
+    new MutationObserver(function () { sync(g); }).observe(g, { subtree: true, attributes: true, attributeFilter: ["aria-pressed", "aria-selected"] });
+    if ("ResizeObserver" in window) new ResizeObserver(function () { sync(g); }).observe(g);
+    window.addEventListener("resize", function () { sync(g); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sync(g); });
+  });
+})();
