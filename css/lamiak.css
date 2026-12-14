@@ -470,32 +470,16 @@ html.lm-dark .lm-water__tint { background: linear-gradient(180deg, rgba(110,200,
 .lm-leak { display: none; }
 html:not(.lm-dark) .lm-mode { overflow: visible; }
 html:not(.lm-dark) .lm-leak { display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-/* water pooled along the bottom of the pill */
-.lm-leak__water {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 9px; border-radius: 0 0 999px 999px; overflow: hidden;
-  background: linear-gradient(180deg, rgba(150,225,215,.0), rgba(111,201,189,.42) 45%, rgba(79,179,169,.55));
-}
-.lm-leak__water::before {
-  content: ""; position: absolute; left: -20%; right: -20%; top: 1px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7) 20%, transparent 40%, rgba(255,255,255,.55) 65%, transparent 85%);
-  animation: lm-leak-slosh 4s ease-in-out infinite alternate;
-}
-/* drops that swell under the pill and fall */
+/* drops that swell under the Lamiak button and fall */
 .lm-leak i {
   position: absolute; top: calc(100% - 3px); width: 6px; height: 8px; margin-left: -3px;
   border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
   background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9) 0 18%, rgba(111,201,189,.85) 45%, rgba(56,150,145,.8));
   transform-origin: 50% 0; opacity: 0; animation: lm-leak-drip 5.5s cubic-bezier(.5,0,.9,.5) infinite;
 }
-.lm-leak i:nth-child(2) { left: 22%; animation-delay: .6s; }
-.lm-leak i:nth-child(3) { left: 61%; animation-delay: 3.1s; width: 5px; height: 7px; }
-.lm-leak i:nth-child(4) { left: 84%; animation-delay: 4.4s; width: 4px; height: 6px; animation-duration: 7s; }
-/* a small wet patch where the drops land */
-.lm-leak b {
-  position: absolute; left: 12%; right: 10%; top: calc(100% + 13px); height: 6px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(111,201,189,.4), rgba(111,201,189,.12) 70%, transparent);
-  filter: blur(.4px);
-}
+.lm-leak i:nth-child(1) { left: 66%; animation-delay: .6s; }
+.lm-leak i:nth-child(2) { left: 79%; animation-delay: 3.1s; width: 5px; height: 7px; }
+.lm-leak i:nth-child(3) { left: 89%; animation-delay: 4.4s; width: 4px; height: 6px; animation-duration: 7s; }
 @keyframes lm-leak-drip {
   0% { transform: translateY(0) scale(.15); opacity: 0; }
   10% { opacity: 1; }
@@ -503,9 +487,8 @@ html:not(.lm-dark) .lm-leak { display: block; position: absolute; inset: 0; bord
   80% { transform: translateY(14px) scale(.85, 1.2); opacity: .9; }
   86%, 100% { transform: translateY(16px) scale(1.6, .2); opacity: 0; }
 }
-@keyframes lm-leak-slosh { from { transform: translateX(0); } to { transform: translateX(11px); } }
 @media (prefers-reduced-motion: reduce) {
-  .lm-leak i, .lm-leak__water::before { animation: none; }
+  .lm-leak i { animation: none; }
   .lm-leak i { opacity: 1; transform: none; }
   .lm-leak i:nth-child(n+3) { display: none; }
 }
