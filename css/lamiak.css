@@ -543,3 +543,35 @@ html:not(.lm-dark) .lm-leak { display: block; position: absolute; inset: 0; bord
 }
 @keyframes lm-drain { 0% { opacity: 1; } 100% { opacity: 0; filter: blur(6px); } }
 
+/* ---------- riso printing animation: each piece builds up one ink pass at a time ---------- */
+.lm-riso { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; padding: 28px; }
+.lm-riso__stage { position: relative; background: #e9e2d6; border-radius: 20px; aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center; }
+html.lm-dark .lm-riso__stage { background: #0e3134; }
+.lm-riso__sheet { position: relative; background: #fbf8f0; box-shadow: 0 14px 30px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.08); transition: opacity .45s, transform .45s; }
+.lm-riso__sheet[data-piece="poster"] { height: 86%; aspect-ratio: 1100 / 1700; }
+.lm-riso__sheet[data-piece="front"], .lm-riso__sheet[data-piece="back"] { width: 86%; aspect-ratio: 648 / 432; }
+.lm-riso__sheet.is-out { opacity: 0; transform: translateY(-14px); }
+.lm-riso__layer { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; clip-path: inset(0 0 100% 0); }
+.lm-riso__drum {
+  position: absolute; left: -5%; right: -5%; height: 16px; margin-top: -8px; top: 0; border-radius: 8px; opacity: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), var(--ink) 35%, var(--ink) 65%, rgba(0,0,0,.25));
+  box-shadow: 0 6px 14px rgba(0,0,0,.22); transition: opacity .2s;
+}
+.lm-riso__title { font-size: 22px; line-height: 1.2; margin: 6px 0 14px; }
+.lm-riso__pieces { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.lm-riso__pieces .chip[aria-pressed="true"] { background: var(--black, #000); color: #fff; }
+html.lm-dark .lm-riso__pieces .chip[aria-pressed="true"] { background: var(--lm-gold, #d9a94a); color: #0a2427; }
+.lm-riso__passes { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.lm-riso__passes li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 14px; border: 1px solid rgba(0,0,0,.08); font-size: 14px; opacity: .55; transition: opacity .3s, background .3s; }
+.lm-riso__passes li b { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.lm-riso__passes li small { display: block; opacity: .65; font-size: 12px; }
+.lm-riso__passes li.is-done { opacity: .85; }
+.lm-riso__passes li.is-now { opacity: 1; background: rgba(255,255,255,.6); border-color: var(--ink); }
+html.lm-dark .lm-riso__passes li { border-color: rgba(243,230,200,.14); }
+html.lm-dark .lm-riso__passes li.is-now { background: rgba(243,230,200,.08); }
+@media (max-width: 900px) { .lm-riso { grid-template-columns: 1fr; } }
+
+.lm-riso .chip { color: #000; border-color: rgba(0,0,0,.35); }
+.lm-riso .lm-riso__pieces .chip[aria-pressed="true"] { background: #000; color: #fff; }
+html.lm-dark .lm-riso .chip { color: var(--lm-cream); border-color: rgba(243,230,200,.4); }
+html.lm-dark .lm-riso .lm-riso__pieces .chip[aria-pressed="true"] { background: var(--lm-gold, #d9a94a); color: #0a2427; }

@@ -288,6 +288,78 @@
     setPlaying(playing); render(t);
   })();
 
+  // ----- Riso printing: each piece builds up one ink pass at a time -----
+  (function () {
+    var box = document.getElementById("lm-riso");
+    if (!box) return;
+    var sheet = box.querySelector(".lm-riso__sheet"), list = box.querySelector(".lm-riso__passes");
+    var chips = box.querySelectorAll(".lm-riso__pieces [data-piece]"), playBtn = box.querySelector(".lm-riso__play");
+    var INK = { mint: "#82d8d5", melon: "#ffae3b", lake: "#235ba8", teal: "#00838a", black: "#141416" };
+    var PIECES = {
+      poster: [["mint", "Mint", "the duck feet"], ["melon", "Melon", "the siren"], ["lake", "Lake", "the rippling type"]],
+      front: [["mint", "Mint", "the footprints"], ["melon", "Melon", "the siren"], ["teal", "Teal", "LAM IAK"], ["black", "Black", "Never look back"]],
+      back: [["melon", "Melon", "FLIP FLAP FLOP"]]
+    };
+    var ORDER = ["poster", "front", "back"];
+    // tiny misregistration, like a real riso: each drum lands a hair off
+    var NUDGE = { mint: [-.35, .25], melon: [.2, -.3], lake: [.3, .35], teal: [-.25, -.2], black: [.15, .2] };
+    var LEAD = .8, SWEEP = 1.7, GAP = .45, HOLD = 2.4;
+    var piece, layers = [], drum, t = 0, playing = true, visible = false, last = 0, raf = 0;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function build(name) {
+      piece = name;
+      sheet.setAttribute("data-piece", name);
+      sheet.innerHTML = ""; list.innerHTML = ""; layers = [];
+      PIECES[name].forEach(function (p, i) {
+        var img = document.createElement("img");
+        img.className = "lm-riso__layer"; img.alt = ""; img.decoding = "async";
+        img.src = "assets/lamiak/riso/" + name + "-" + p[0] + ".png";
+        var n = NUDGE[p[0]]; img.style.transform = "translate(" + n[0] + "%," + n[1] + "%)";
+        sheet.appendChild(img); layers.push(img);
+        var li = document.createElement("li");
+        li.style.setProperty("--ink", INK[p[0]]);
+        li.innerHTML = "<b></b><span>Pass " + (i + 1) + " · " + p[1] + "<small>" + p[2] + "</small></span>";
+        list.appendChild(li);
+      });
+      drum = document.createElement("span"); drum.className = "lm-riso__drum"; sheet.appendChild(drum);
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-piece") === name ? "true" : "false"); });
+      t = 0;
+    }
+    function total() { return LEAD + PIECES[piece].length * (SWEEP + GAP) + HOLD; }
+    function render() {
+      var items = list.children, now = -1;
+      layers.forEach(function (img, i) {
+        var start = LEAD + i * (SWEEP + GAP), p = Math.max(0, Math.min(1, (t - start) / SWEEP));
+        img.style.clipPath = "inset(0 0 " + ((1 - p) * 100).toFixed(2) + "% 0)";
+        if (p > 0 && p < 1) { now = i; drum.style.top = (p * 100).toFixed(2) + "%"; drum.style.setProperty("--ink", INK[PIECES[piece][i][0]]); }
+        items[i].className = p >= 1 ? "is-done" : p > 0 ? "is-now" : "";
+      });
+      drum.style.opacity = now >= 0 ? 1 : 0;
+    }
+    function next() {
+      sheet.classList.add("is-out");
+      setTimeout(function () { build(ORDER[(ORDER.indexOf(piece) + 1) % ORDER.length]); render(); sheet.classList.remove("is-out"); }, 450);
+    }
+    function tick(ts) {
+      raf = 0;
+      if (!playing || !visible) return;
+      var dt = last ? Math.min(.1, (ts - last) / 1000) : 0; last = ts;
+      t += dt;
+      if (t >= total()) { t = 0; render(); next(); last = 0; raf = setTimeout(function () { raf = requestAnimationFrame(tick); }, 450); return; }
+      render(); raf = requestAnimationFrame(tick);
+    }
+    function go() { if (!raf && playing && visible) { last = 0; raf = requestAnimationFrame(tick); } }
+    function setPlaying(v) { playing = v; playBtn.setAttribute("aria-pressed", v ? "true" : "false"); playBtn.textContent = v ? "Pause" : "Play"; go(); }
+    chips.forEach(function (c) { c.addEventListener("click", function () { build(c.getAttribute("data-piece")); render(); if (reduce) { t = total() - .01; render(); } }); });
+    playBtn.addEventListener("click", function () { setPlaying(!playing); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; go(); }, { threshold: .25 }).observe(box);
+    } else visible = true;
+    build("poster");
+    if (reduce) { t = total() - .01; render(); setPlaying(false); } else { render(); go(); }
+  })();
+
   // ----- Duck footprints that walk down the page as you scroll (dark mode only) -----
   var feetBox = document.querySelector(".lm-feet"), feet = [];
   function placeFeet() {

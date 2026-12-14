@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/lamiak/lamiak.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=202612132019">
-  <link rel="stylesheet" href="css/lamiak.css?v=202612132022">
+  <link rel="stylesheet" href="css/lamiak.css?v=202612132030">
 </head>
 <body class="lm">
 
@@ -300,6 +300,22 @@
       <div class="cs-field"><p class="cs-label">Postcard inks</p><p class="lm-inks"><span style="--c:#00838a">Teal<small>#00838A</small></span><span style="--c:#000000">Black<small>#000000</small></span><span style="--c:#ffae3b">Melon<small>#FFAE3B</small></span><span style="--c:#82d8d5">Mint<small>#82D8D5</small></span></p></div>
     </div>
   </div>
+  <div class="cs-card lm-riso" id="lm-riso">
+    <div class="lm-riso__stage" role="img" aria-label="Animation: each piece printing on the Risograph one ink at a time. The poster prints in mint, melon and lake; the postcard front in mint, melon, teal and black; the postcard back in melon.">
+      <div class="lm-riso__sheet" data-piece="poster"></div>
+    </div>
+    <div class="lm-riso__side">
+      <p class="cs-label">Off the riso</p>
+      <h3 class="lm-riso__title">Watch it print, one ink at a time</h3>
+      <div class="lm-riso__pieces" role="group" aria-label="Choose a piece">
+        <button type="button" class="chip" data-piece="poster" aria-pressed="true">Poster</button>
+        <button type="button" class="chip" data-piece="front" aria-pressed="false">Postcard front</button>
+        <button type="button" class="chip" data-piece="back" aria-pressed="false">Postcard back</button>
+      </div>
+      <ol class="lm-riso__passes"></ol>
+      <button type="button" class="chip lm-riso__play" aria-pressed="true">Pause</button>
+    </div>
+  </div>
 </section>
 
 <section class="cs-sec" aria-label="The poster">
@@ -435,6 +451,6 @@
   </footer>
 
   <script src="js/site.js?v=2026121220521" defer></script>
-  <script src="js/lamiak.js?v=202612131958" defer></script>
+  <script src="js/lamiak.js?v=202612132029" defer></script>
 </body>
 </html>
