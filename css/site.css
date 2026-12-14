@@ -778,7 +778,7 @@ img.cs-h { height: auto; max-width: 100%; }
   position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; pointer-events: none;
   background: var(--white); box-shadow: 0 4px 12px rgba(0,0,0,.12);
 }
-.has-slide.slide-ready > .slide-ind { transition: transform .55s cubic-bezier(.34, 1.35, .5, 1), width .55s cubic-bezier(.34, 1.35, .5, 1), height .3s ease, background .3s; }
+.has-slide.slide-ready > .slide-ind { transition: transform .5s cubic-bezier(.3, 1.12, .5, 1), width .5s cubic-bezier(.3, 1.12, .5, 1), height .3s ease, background .3s; }
 .has-slide > button, .has-slide > .chip { position: relative; transition: color .3s ease .08s; }
 .has-slide > [aria-pressed="true"], .has-slide > [aria-selected="true"] { background: transparent !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .has-slide.slide-ready > .slide-ind { transition: none; } }
