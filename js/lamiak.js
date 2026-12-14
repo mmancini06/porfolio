@@ -303,7 +303,7 @@
     var ORDER = ["poster", "front", "back"];
     // tiny misregistration, like a real riso: each drum lands a hair off
     var NUDGE = { mint: [-.12, .08], melon: [.06, -.1], lake: [.1, .12], teal: [-.08, -.06], black: [.05, .06] };
-    var LEAD = .8, SWEEP = 1.7, GAP = .45, HOLD = 2.4;
+    var LEAD = .5, SWEEP = 1.1, GAP = .25, HOLD = 1.8;
     var piece, layers = [], drum, t = 0, playing = true, visible = false, last = 0, raf = 0;
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
