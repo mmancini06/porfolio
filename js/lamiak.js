@@ -154,18 +154,13 @@
   var fold = document.getElementById("lm-fold");
   if (fold) (function () {
     var NS = "http://www.w3.org/2000/svg";
-    var N = 6, SW = 60, W = 360, H = 286, Z = 26;
+    var N = 6, SW = 60, W = 360, H = 225, Z = 15; // card art is 360 × 240; the zigzag cut is the bottom 15
     var card = document.getElementById("lm-fold-card"), art = document.getElementById("lm-fold-art");
     function el(n, a, parent) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
     function zz(k) { return k % 2 ? Z : 0; }
-    // back artwork, in flat-card coordinates (words run up the card, one word across two panels)
-    el("rect", { x: 0, y: 0, width: W, height: H + Z, fill: "#fbf7ee" }, art);
-    ["FLIP", "FLAP", "FLOP"].forEach(function (w, j) {
-      var x = j * 120;
-      el("polygon", { points: [x + 6, H - 16, x + 114, H - 16, x + 114, H, x + 60, H + Z, x + 6, H].join(" "), fill: "#ffae3b" }, art);
-      var t = el("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 84, fill: "#f2a33a", transform: "translate(" + (x + 60 + 26) + " " + (H / 2 - 8) + ") rotate(-90)" }, art);
-      t.textContent = w;
-    });
+    // back artwork (the real FLIP FLAP FLOP file in melon), in flat-card coordinates
+    el("rect", { x: 0, y: 0, width: W, height: H + Z, fill: "#fbf8f0" }, art);
+    el("image", { href: "assets/lamiak/postcard-back.jpg", x: 0, y: 0, width: W, height: H + Z, preserveAspectRatio: "none" }, art);
     for (var k = 1; k < N; k++) el("line", { x1: k * SW, y1: 0, x2: k * SW, y2: H + zz(k), stroke: "#000", "stroke-opacity": .08 }, art);
     var outline = [];
     for (var k2 = 0; k2 <= N; k2++) outline.push([k2 * SW, H + zz(k2)]);
@@ -175,8 +170,7 @@
     // front (the printed postcard photo, cropped to the card)
     var front = el("g", {}, card);
     el("polygon", { points: shapePts.join(" "), fill: "#fbf7ee", stroke: "#cfc4b0" }, front);
-    var sc = W / 1220;
-    el("image", { href: "assets/lamiak/ex-6626.jpg", x: -150 * sc, y: -100 * sc, width: 1600 * sc, height: 1067 * sc, "clip-path": "url(#lm-fold-front-clip)", preserveAspectRatio: "none" }, front);
+    el("image", { href: "assets/lamiak/postcard-front.jpg", x: 0, y: 0, width: W, height: H + Z, "clip-path": "url(#lm-fold-front-clip)", preserveAspectRatio: "none" }, front);
 
     // back: six panels, each carrying its slice of the artwork
     var back = el("g", {}, card), strips = [];
