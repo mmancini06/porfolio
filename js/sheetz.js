@@ -69,7 +69,8 @@
   function fit() {
     var top = frame.getBoundingClientRect().top + window.scrollY;
     var maxH = Math.max(150, window.innerHeight - Math.min(top, 300) - 160);
-    frame.style.setProperty("--frame-w", Math.round(Math.min(root.clientWidth, maxH * 2)) + "px");
+    var room = root.clientWidth - (window.innerWidth > 820 ? 136 : 0);   // leave room for the side arrows
+    frame.parentNode.style.setProperty("--frame-w", Math.round(Math.min(room, maxH * 2)) + "px");
     var loops = Math.max(8, Math.round(book.clientHeight / 22));
     book.style.setProperty("--loops", loops);
     drawCoil(loops);

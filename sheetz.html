@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=202612160206">
-  <link rel="stylesheet" href="css/sheetz.css?v=202612160206">
+  <link rel="stylesheet" href="css/site.css?v=202612160210">
+  <link rel="stylesheet" href="css/sheetz.css?v=202612160210">
 </head>
 <body>
 
@@ -34,6 +34,8 @@
   <p class="cs-eyebrow">Brand book · 30 pages · Spiral bound</p>
   <h2 style="margin:0"><img class="cs-h" src="assets/site/type/cs-sz-01.svg" width="670" height="68" alt="Flip through the whole book."></h2>
   <div class="sb" data-flipbook data-pages="30" data-vellum="28">
+    <div class="sb-stage">
+    <button class="arrow sb-side sb-side--prev" type="button" data-prev aria-label="Previous page">←</button>
     <div class="sb-frame">
       <div class="sb-book" tabindex="0" role="group" aria-roledescription="flipbook" aria-label="Sheetz Brand Guidelines. Use the arrow keys to turn pages.">
         <div class="sb-stack sb-stack--l" aria-hidden="true"></div>
@@ -42,10 +44,10 @@
         <div class="sb-coil" aria-hidden="true"></div>
       </div>
     </div>
+    <button class="arrow sb-side sb-side--next" type="button" data-next aria-label="Next page">→</button>
+    </div>
     <div class="sb-controls">
-      <button class="arrow" type="button" data-prev aria-label="Previous page">←</button>
       <span class="sb-count" aria-live="polite">Cover</span>
-      <button class="arrow" type="button" data-next aria-label="Next page">→</button>
     </div>
     <input class="sb-range" type="range" min="0" max="16" value="0" aria-label="Jump to a spread">
     <p class="sb-hint">Click or swipe to turn the page. After the back cover it starts over. Page 28 is printed on vellum to show how the logo would look on parchment paper. Page 29 is a real sticker sheet: peel the stickers off and stick them anywhere on the page.</p>
@@ -71,7 +73,7 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=202612160206" defer></script>
-  <script src="js/sheetz.js?v=202612160206" defer></script>
+  <script src="js/site.js?v=202612160210" defer></script>
+  <script src="js/sheetz.js?v=202612160210" defer></script>
 </body>
 </html>
