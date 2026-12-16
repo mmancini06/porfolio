@@ -65,7 +65,7 @@
   if (viewer && viewer.showModal) {
     var vTitle = viewer.querySelector("#viewer-title"), vMeta = viewer.querySelector(".viewer__meta"),
         vDesc = viewer.querySelector(".viewer__desc"), vPages = viewer.querySelector(".viewer__pages");
-    document.querySelectorAll(".archive__open").forEach(function (btn) {
+    document.querySelectorAll("button.archive__open").forEach(function (btn) {
       btn.addEventListener("click", function () {
         vTitle.textContent = btn.dataset.title;
         vMeta.textContent = btn.dataset.meta;
