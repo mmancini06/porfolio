@@ -33,6 +33,7 @@
     [36.375, 8.125, 18.188, "drive"], [11.094, 28.938, 20.875, "sway"], [70.531, 39.688, 25.969, "float"],
     [29.656, 40.438, 13.656, "wiggle"], [45.25, 41.125, 16.75, "wave"], [4.156, 53, 13.625, "bounce"],
     [17.25, 64.062, 15.375, "bounce"], [60.188, 65.312, 35.781, "pulse"], [38.75, 71.062, 19.375, "bounce"]];
+  function flapHTML(src) { return '<span class="pc-flap" aria-hidden="true"><span class="pc-back" style="--m:url(' + src + ')"></span></span>'; }
   function stickerSrc(i) { return "assets/sheetz/stickers/sticker-" + String(i + 1).padStart(2, "0") + ".png"; }
 
   function file(n) { return "assets/sheetz/page-" + String(n).padStart(2, "0") + ".jpg"; }
@@ -41,7 +42,8 @@
     if (n === "v") inner = '<img data-src="assets/sheetz/page-28-vellum.png" alt="' + (side === "front" ? "Page 28, the logo printed on vellum" : "") + '" draggable="false">';
     else if (n === 29) inner = '<img data-src="assets/sheetz/page-29-empty.jpg" alt="Page 29: a sheet of Sheetz stickers you can peel off" draggable="false">' +
       '<div class="sb-stickers">' + STICKERS.map(function (k, i) {
-        return '<img class="sb-sticker" data-id="' + i + '" data-src="' + stickerSrc(i) + '" alt="" draggable="false" style="left:' + k[0] + '%;top:' + k[1] + '%;width:' + k[2] + '%">';
+        return '<span class="sb-sticker" data-id="' + i + '" style="left:' + k[0] + '%;top:' + k[1] + '%;width:' + k[2] + '%">' +
+          '<img data-src="' + stickerSrc(i) + '" alt="" draggable="false">' + flapHTML(stickerSrc(i)) + '</span>';
       }).join("") + '</div>';
     else if (n) inner = '<img data-src="' + file(n) + '" alt="Page ' + n + ': ' + parts[n] + '" draggable="false">';
     else cls += " is-blank";
@@ -229,10 +231,11 @@
     el.className = "sz-sticker"; el.style.width = w + "px";
     var src = stickerSrc(+id);
     el.innerHTML = '<div class="sz-move sz-move--' + STICKERS[id][3] + '" style="animation-delay:' + (-Math.random() * 5).toFixed(2) + 's">' +
-      '<img src="' + src + '" alt="" draggable="false"><span class="sz-gloss" style="--m:url(' + src + ')"></span></div>';
+      '<img src="' + src + '" alt="" draggable="false"><span class="sz-gloss" style="--m:url(' + src + ')"></span>' + flapHTML(src) + '</div>';
     layer.appendChild(el);
     var p = placed[id] = { el: el, x: 0, y: 0, r: 0, w: w };
     el.addEventListener("pointerdown", function (e) { hold(e, id, null); });
+    peelable(el.querySelector(".sz-move"), el);
     return p;
   }
 
@@ -298,8 +301,74 @@
     saved[h.id] = { cx: Math.round(p.x - docMid()), y: Math.round(p.y), r: +p.r.toFixed(2), w: Math.round(p.w) };
     save();
   }
+  // hover: the corner nearest the pointer folds back, showing the sticker's paper back
+  // how far in from each corner of its box a sticker's die-cut edge starts (as a share of its width)
+  var depths = {};
+  function cornerDepth(img) {
+    var key = img.currentSrc || img.src;
+    if (depths[key]) return depths[key];
+    if (!img.naturalWidth) return null;
+    var w = 160, h = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    var cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, w, h);
+    var a = cx.getImageData(0, 0, w, h).data, d = { tl: 1e9, tr: 1e9, br: 1e9, bl: 1e9 };
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      if (a[(y * w + x) * 4 + 3] < 140) continue;
+      d.tl = Math.min(d.tl, x + y); d.tr = Math.min(d.tr, (w - x) + y);
+      d.br = Math.min(d.br, (w - x) + (h - y)); d.bl = Math.min(d.bl, x + (h - y));
+    }
+    for (var c in d) d[c] /= w;
+    return (depths[key] = d);
+  }
+  function peelable(box, hoverEl) {
+    var img = box.querySelector("img"), flap = box.querySelector(".pc-flap"), back = box.querySelector(".pc-back");
+    var c = 0, goal = 0, vel = 0, corner = "tr", running = false, over = false;
+    function draw() {
+      var W = box.offsetWidth, H = box.offsetHeight, k = Math.max(0, c);
+      if (k < 0.5) { img.style.clipPath = ""; flap.style.display = "none"; return; }
+      var tri, m, at;
+      if (corner === "tl") { tri = [[0, 0], [k, 0], [0, k]]; m = [0, -1, -1, 0, k, k]; at = "0 0"; }
+      if (corner === "tr") { tri = [[W - k, 0], [W, 0], [W, k]]; m = [0, 1, 1, 0, W - k, k - W]; at = "100% 0"; }
+      if (corner === "br") { tri = [[W, H - k], [W, H], [W - k, H]]; m = [0, -1, -1, 0, W + H - k, W + H - k]; at = "100% 100%"; }
+      if (corner === "bl") { tri = [[0, H - k], [0, H], [k, H]]; m = [0, 1, 1, 0, k - H, H - k]; at = "0 100%"; }
+      var poly = function (pts) { return "polygon(" + pts.map(function (q) { return q[0].toFixed(1) + "px " + q[1].toFixed(1) + "px"; }).join(",") + ")"; };
+      var keep = { tl: [[k, 0], [W, 0], [W, H], [0, H], [0, k]], tr: [[0, 0], [W - k, 0], [W, k], [W, H], [0, H]],
+        br: [[0, 0], [W, 0], [W, H - k], [W - k, H], [0, H]], bl: [[0, 0], [W, 0], [W, H], [k, H], [0, H - k]] }[corner];
+      img.style.clipPath = poly(keep);
+      flap.style.display = "block";
+      flap.style.transform = "matrix(" + m.join(",") + ")";
+      back.style.clipPath = poly(tri);
+      back.style.backgroundImage = "radial-gradient(circle " + (k * 1.05).toFixed(1) + "px at " + at + ", #c9bfb5, #e9e3dc 55%, #fbf8f4)";
+    }
+    function tick() {
+      vel += (goal - c) * 0.16; vel *= 0.72; c += vel;
+      draw();
+      if (Math.abs(goal - c) < 0.3 && Math.abs(vel) < 0.3) { c = goal; draw(); running = false; return; }
+      requestAnimationFrame(tick);
+    }
+    function go(to) { goal = to; if (!running) { running = true; requestAnimationFrame(tick); } }
+    hoverEl.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "touch" || hoverEl.classList.contains("is-held")) return;
+      over = true;
+      var r = hoverEl.getBoundingClientRect();
+      if (c < 1) corner = (e.clientY < r.top + r.height / 2 ? "t" : "b") + (e.clientX < r.left + r.width / 2 ? "l" : "r");
+      var W = box.offsetWidth, d = cornerDepth(img);
+      var edge = d ? d[corner] * W : 0;
+      if (c < edge) { c = edge; vel = 0; }
+      go(edge + Math.min(W, box.offsetHeight) * 0.26);
+    });
+    hoverEl.addEventListener("pointerleave", function () {
+      over = false;
+      var d = cornerDepth(img);
+      go(d ? d[corner] * box.offsetWidth * 0.98 : 0);
+      setTimeout(function () { if (!over && !running) { goal = 0; c = 0; draw(); } }, 900);
+    });
+    hoverEl.addEventListener("pointerdown", function () { goal = 0; c = 0; vel = 0; draw(); });
+  }
+
   Object.keys(onSheet).forEach(function (id) {
     var el = onSheet[id];
+    peelable(el, el);
     el.addEventListener("pointerdown", function (e) { if (!el.classList.contains("is-peeled")) hold(e, id, el); });
     ["click", "touchstart", "touchend"].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   });
