@@ -10,7 +10,7 @@
   var count = root.querySelector(".sb-count"), range = root.querySelector(".sb-range");
   var prevBtn = root.querySelector("[data-prev]"), nextBtn = root.querySelector("[data-next]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var TURN = reduce ? 0 : 1250;
+  var TURN = reduce ? 0 : 950;
 
   // the sheets of the printed book: [front, back]; 0 = blank side, "v" = the vellum sheet
   var sheets = [];
@@ -34,7 +34,7 @@
     if (n === "v") inner = '<img data-src="assets/sheetz/page-28-vellum.png" alt="' + (side === "front" ? "Page 28, the logo printed on vellum" : "") + '" draggable="false">';
     else if (n) inner = '<img data-src="' + file(n) + '" alt="Page ' + n + ': ' + parts[n] + '" draggable="false">';
     else cls += " is-blank";
-    return '<div class="' + cls + '">' + inner + '<span class="sb-shade"></span></div>';
+    return '<div class="' + cls + '">' + inner + '</div>';
   }
   var leaves = sheets.map(function (s) {
     var el = document.createElement("div");
@@ -83,28 +83,12 @@
     if (!animate) { void book.offsetWidth; book.classList.remove("no-anim"); }
   }
 
-  // a paper-like turn: the sheet lifts from the outer edge, bows as it crosses the spine, then settles
+  // a plain, smooth turn around the coil
   function flip(leaf, forward) {
     var P = "perspective(120cqw) ";
-    var kf = [
-      { transform: P + "rotateY(0deg) skewY(0deg) scaleX(1)" },
-      { transform: P + "rotateY(-28deg) skewY(-3deg) scaleX(.985)", offset: .25 },
-      { transform: P + "rotateY(-90deg) skewY(-1.5deg) scaleX(.97)", offset: .55 },
-      { transform: P + "rotateY(-158deg) skewY(1.5deg) scaleX(.99)", offset: .82 },
-      { transform: P + "rotateY(-180deg) skewY(0deg) scaleX(1)" }
-    ];
-    if (!forward) kf = kf.slice().reverse().map(function (f, i, a) { return { transform: f.transform, offset: i === 0 ? 0 : i === a.length - 1 ? 1 : 1 - kf[a.length - 1 - i].offset }; });
-    var opts = { duration: TURN, easing: "cubic-bezier(.42, 0, .3, 1)" };
-    var front = leaf.querySelector(".sb-front .sb-shade"), back = leaf.querySelector(".sb-back .sb-shade");
-    var dim = [{ opacity: 0 }, { opacity: .45, offset: .5 }, { opacity: 0 }];
-    var anims = [leaf.animate(kf, opts)];
-    // the face going away darkens as it tips toward the spine; the face arriving lightens as it lands
-    anims.push(front.animate(forward ? [{ opacity: 0 }, { opacity: .5, offset: .5 }, { opacity: .5 }] : [{ opacity: .5 }, { opacity: .5, offset: .5 }, { opacity: 0 }], opts));
-    anims.push(back.animate(forward ? [{ opacity: .5 }, { opacity: .5, offset: .5 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: .5, offset: .5 }, { opacity: .5 }], opts));
-    // the lifted sheet casts a soft shadow on the page it's uncovering
-    cast.classList.toggle("is-left", !forward);
-    anims.push(cast.animate(dim, opts));
-    return anims[0].finished;
+    var kf = [{ transform: P + "rotateY(0deg)" }, { transform: P + "rotateY(-180deg)" }];
+    if (!forward) kf.reverse();
+    return leaf.animate(kf, { duration: TURN, easing: "cubic-bezier(.45, .05, .25, 1)" }).finished;
   }
 
   function turn(to, toSide) {
