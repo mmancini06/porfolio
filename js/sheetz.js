@@ -4,7 +4,7 @@
 (function () {
   var root = document.querySelector("[data-flipbook]");
   if (!root) return;
-  var frame = root.querySelector(".sb-frame"), book = root.querySelector(".sb-book");
+  var frame = root.querySelector(".sb-frame"), book = root.querySelector(".sb-book"), track = root.querySelector(".sb-coil-track");
   var stackL = root.querySelector(".sb-stack--l"), stackR = root.querySelector(".sb-stack--r");
   var cast = root.querySelector(".sb-cast");
   var count = root.querySelector(".sb-count"), range = root.querySelector(".sb-range");
@@ -78,7 +78,7 @@
   }
 
   function place(animate) {
-    if (!animate) book.classList.add("no-anim");
+    if (!animate) { book.classList.add("no-anim"); track.classList.add("no-anim"); }
     leaves.forEach(function (el, i) {
       var turned = i < v;
       el.classList.toggle("is-turned", turned);
@@ -90,12 +90,12 @@
     stackR.classList.toggle("is-empty", v === L);
     stackL.style.setProperty("--dl", (Math.min(v, 16) * 0.03 + 0.1).toFixed(2) + "cqw");
     stackR.style.setProperty("--dr", (Math.min(L - v, 16) * 0.03 + 0.1).toFixed(2) + "cqw");
-    book.style.transform = "translateX(" + (side === "R" ? "-50%" : "0%") + ")";
+    book.style.transform = track.style.transform = "translateX(" + (side === "R" ? "-50%" : "0%") + ")";
     var n = pageAt(v, side);
     count.textContent = parts[n] || "";
     range.value = v;
     range.style.setProperty("--pct", (v / L * 100).toFixed(2) + "%");
-    if (!animate) { void book.offsetWidth; book.classList.remove("no-anim"); }
+    if (!animate) { void book.offsetWidth; book.classList.remove("no-anim"); track.classList.remove("no-anim"); }
   }
 
   // the coil: one wire loop per hole pair, each a little different, like real bent wire
@@ -148,8 +148,8 @@
   }
 
   function restart(to, toSide) {
-    book.classList.add("is-fading");
-    setTimeout(function () { v = to; side = toSide; busy = null; place(false); book.classList.remove("is-fading"); }, reduce ? 0 : 300);
+    book.classList.add("is-fading"); track.classList.add("is-fading");
+    setTimeout(function () { v = to; side = toSide; busy = null; place(false); book.classList.remove("is-fading"); track.classList.remove("is-fading"); }, reduce ? 0 : 300);
   }
 
   function next() {
