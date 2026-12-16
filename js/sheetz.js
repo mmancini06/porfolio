@@ -35,7 +35,7 @@
     [17.25, 64.062, 15.375, "bounce"], [60.188, 65.312, 35.781, "pulse"], [38.75, 71.062, 19.375, "bounce"]];
   function stickerSrc(i) { return "assets/sheetz/stickers/sticker-" + String(i + 1).padStart(2, "0") + ".png"; }
 
-  function file(n) { return "assets/sheetz/page-" + String(n).padStart(2, "0") + ".jpg"; }
+  function file(n) { return "assets/sheetz/page-" + String(n).padStart(2, "0") + ".jpg?v=2"; }
   function face(side, n) {
     var cls = "sb-face sb-" + side, inner = "";
     if (n === "v") inner = '<img data-src="assets/sheetz/page-28-vellum.png" alt="' + (side === "front" ? "Page 28, the logo printed on vellum" : "") + '" draggable="false">';
