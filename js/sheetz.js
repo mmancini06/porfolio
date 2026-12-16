@@ -321,15 +321,32 @@
   function toot() {
     resetBtn.classList.remove("is-tooting"); void resetBtn.offsetWidth; resetBtn.classList.add("is-tooting");
     try {
+      // iPhone: play even when the ring/silent switch is on, since this sound was asked for
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-      var lfo = audio.createOscillator(), depth = audio.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(2300, t); o.frequency.linearRampToValueAtTime(2550, t + .08);
-      lfo.frequency.value = 38; depth.gain.value = 140; lfo.connect(depth); depth.connect(o.frequency);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02);
-      g.gain.setValueAtTime(.07, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
-      o.connect(g); g.connect(audio.destination);
-      o.start(t); lfo.start(t); o.stop(t + .46); lfo.stop(t + .46);
+      var play = function () {
+        var t = audio.currentTime + .02, out = audio.createGain();
+        out.gain.value = .9; out.connect(audio.destination);
+        // the pea rattling: a fast warble on a bright tone, with a little breath of noise
+        [[2350, 1], [3520, .35]].forEach(function (tone) {
+          var o = audio.createOscillator(), g = audio.createGain(), lfo = audio.createOscillator(), depth = audio.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(tone[0] * .92, t); o.frequency.exponentialRampToValueAtTime(tone[0], t + .06);
+          lfo.type = "square"; lfo.frequency.value = 32; depth.gain.value = tone[0] * .05;
+          lfo.connect(depth); depth.connect(o.frequency);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22 * tone[1], t + .025);
+          g.gain.setValueAtTime(.22 * tone[1], t + .38); g.gain.exponentialRampToValueAtTime(.0001, t + .55);
+          o.connect(g); g.connect(out);
+          o.start(t); lfo.start(t); o.stop(t + .56); lfo.stop(t + .56);
+        });
+        var len = Math.floor(audio.sampleRate * .5), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
+        for (var k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+        var nz = audio.createBufferSource(), bp = audio.createBiquadFilter(), ng = audio.createGain();
+        nz.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 1.2;
+        ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(.05, t + .02); ng.gain.exponentialRampToValueAtTime(.0001, t + .5);
+        nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t); nz.stop(t + .5);
+      };
+      if (audio.state === "suspended") audio.resume().then(play, play); else play();
     } catch (e) {}
   }
   var stickerView = sheets.findIndex(function (sh) { return sh[0] === 29; });
