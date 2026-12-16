@@ -203,12 +203,15 @@
   document.body.appendChild(layer);
   var resetBtn = document.createElement("button");
   resetBtn.className = "sz-recall"; resetBtn.type = "button"; resetBtn.hidden = true;
-  resetBtn.innerHTML = '<span class="sz-recall__icon" aria-hidden="true"><svg viewBox="1 -.8 24 24" width="22" height="22">' +
-    '<circle cx="3.6" cy="6.9" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
-    '<circle cx="9" cy="12.6" r="6.3" fill="currentColor"/>' +
-    '<path d="M9 6.3h12a1.6 1.6 0 0 1 1.6 1.6v2.2a1.6 1.6 0 0 1-1.6 1.6h-7z" fill="currentColor"/>' +
-    '<path d="M11.6 6.3h3.2l-1 2.1h-2.2z" fill="#fff"/>' +
-    '<circle cx="9" cy="12.6" r="2.3" fill="#fff"/></svg></span> Call stickers back';
+  resetBtn.setAttribute("aria-label", "Call the stickers back"); resetBtn.title = "Call the stickers back";
+  resetBtn.innerHTML = '<svg class="sz-recall__whistle" viewBox="1 -.8 24 24" width="30" height="30" aria-hidden="true">' +
+    '<circle cx="3.6" cy="6.9" r="1.8" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+    '<circle cx="9" cy="12.6" r="6.3" fill="#fff"/>' +
+    '<path d="M9 6.3h12a1.6 1.6 0 0 1 1.6 1.6v2.2a1.6 1.6 0 0 1-1.6 1.6h-7z" fill="#fff"/>' +
+    '<path d="M11.6 6.3h3.2l-1 2.1h-2.2z" fill="#c32034"/>' +
+    '<circle cx="9" cy="12.6" r="2.3" fill="#c32034"/></svg>' +
+    '<span class="sz-toot" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M29 29 19 19M35 23 32 9M23 35 9 32" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>' +
+    '<b>TWEET!</b></span>';
   document.body.appendChild(resetBtn);
   var KEY = "sheetz-stickers", saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
@@ -312,15 +315,29 @@
     Object.keys(placed).forEach(function (id) { var k = saved[id]; if (k) { placed[id].x = k.cx + docMid(); pose(placed[id], 0, 1); } });
   });
   // call them back: open the book at the sticker sheet and fly each one home
-  var recalling = false;
+  var recalling = false, audio = null;
+  // the whistle: a wiggle, a "TWEET!" and a short, quiet referee trill
+  function toot() {
+    resetBtn.classList.remove("is-tooting"); void resetBtn.offsetWidth; resetBtn.classList.add("is-tooting");
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+      var lfo = audio.createOscillator(), depth = audio.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(2300, t); o.frequency.linearRampToValueAtTime(2550, t + .08);
+      lfo.frequency.value = 38; depth.gain.value = 140; lfo.connect(depth); depth.connect(o.frequency);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02);
+      g.gain.setValueAtTime(.07, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); lfo.start(t); o.stop(t + .46); lfo.stop(t + .46);
+    } catch (e) {}
+  }
   var stickerView = sheets.findIndex(function (sh) { return sh[0] === 29; });
   resetBtn.addEventListener("click", function () {
     var ids = Object.keys(placed);
     if (!ids.length || recalling) return;
     recalling = true;
-    var icon = resetBtn.querySelector(".sz-recall__icon");
-    icon.animate([{ transform: "rotate(0)" }, { transform: "rotate(-18deg) scale(1.15)" }, { transform: "rotate(14deg) scale(1.15)" }, { transform: "rotate(-10deg)" }, { transform: "rotate(0)" }], { duration: reduce ? 0 : 380 });
-    setTimeout(function () { resetBtn.hidden = true; }, reduce ? 0 : 380);
+    toot();
+    setTimeout(function () { resetBtn.hidden = true; resetBtn.classList.remove("is-tooting"); }, reduce ? 0 : 900);
     if (v !== stickerView || side !== "R") jump(stickerView);
     side = "R"; place(false);
     var r = book.getBoundingClientRect();
