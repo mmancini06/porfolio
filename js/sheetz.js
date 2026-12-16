@@ -203,7 +203,9 @@
   document.body.appendChild(layer);
   var resetBtn = document.createElement("button");
   resetBtn.className = "sz-recall"; resetBtn.type = "button"; resetBtn.hidden = true;
-  resetBtn.innerHTML = '<span class="sz-recall__icon" aria-hidden="true">↩</span> Call stickers back';
+  resetBtn.innerHTML = '<span class="sz-recall__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20">' +
+    '<path d="M3 8.5h9.5V6.2H20a1 1 0 0 1 1 1v2.6a1 1 0 0 1-1 1h-2.3A6.2 6.2 0 1 1 3 8.5z" fill="currentColor"/>' +
+    '<circle cx="9.1" cy="13.6" r="2.2" fill="#fff"/><path d="M2.5 6.2 1 4.4M5.2 4.9 4.6 2.6M8 4.6l.3-2.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span> Call stickers back';
   document.body.appendChild(resetBtn);
   var KEY = "sheetz-stickers", saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
@@ -307,11 +309,15 @@
     Object.keys(placed).forEach(function (id) { var k = saved[id]; if (k) { placed[id].x = k.cx + docMid(); pose(placed[id], 0, 1); } });
   });
   // call them back: open the book at the sticker sheet and fly each one home
+  var recalling = false;
   var stickerView = sheets.findIndex(function (sh) { return sh[0] === 29; });
   resetBtn.addEventListener("click", function () {
     var ids = Object.keys(placed);
-    if (!ids.length) return;
-    resetBtn.hidden = true;
+    if (!ids.length || recalling) return;
+    recalling = true;
+    var icon = resetBtn.querySelector(".sz-recall__icon");
+    icon.animate([{ transform: "rotate(0)" }, { transform: "rotate(-18deg) scale(1.15)" }, { transform: "rotate(14deg) scale(1.15)" }, { transform: "rotate(-10deg)" }, { transform: "rotate(0)" }], { duration: reduce ? 0 : 380 });
+    setTimeout(function () { resetBtn.hidden = true; }, reduce ? 0 : 380);
     if (v !== stickerView || side !== "R") jump(stickerView);
     side = "R"; place(false);
     var r = book.getBoundingClientRect();
@@ -333,7 +339,7 @@
             p.el.remove();
           });
       });
-      placed = {}; saved = {}; save();
+      placed = {}; saved = {}; save(); recalling = false;
     }, reduce ? 0 : 450);
   });
   restore();

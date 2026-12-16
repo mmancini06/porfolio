@@ -133,7 +133,7 @@ html, body { overflow-x: clip; }
   padding: 10px 18px 10px 14px; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.25); animation: sz-recall-in .35s ease-out; }
 .sz-recall[hidden] { display: none; }
 .sz-recall:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.3); }
-.sz-recall__icon { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #c32034; font-size: 14px; }
+.sz-recall__icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #c32034; font-size: 14px; }
 @keyframes sz-recall-in { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-width: 820px) { .sz-recall { right: 12px; bottom: 12px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) {
