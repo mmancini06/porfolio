@@ -785,3 +785,13 @@ img.cs-h { height: auto; max-width: 100%; }
 
 /* the Lamiak banner's off-white top would melt into the card: give it a thin black outline */
 .media--banner:has(img[src*="banner-lamiak"]) { outline: 1.5px solid #000; outline-offset: -1.5px; }
+
+/* Small phones (≤ 380px): long pills wrap instead of pushing cards off-screen */
+.about__card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 380px) {
+  .pill { white-space: normal; text-align: left; }
+  .about__card { padding-left: 18px; padding-right: 18px; }
+}
+
+/* Tablets / small laptops: the centre badge would cover the nav links, so hide it until there's room */
+@media (min-width: 821px) and (max-width: 1060px) { .nav__badge { display: none; } }

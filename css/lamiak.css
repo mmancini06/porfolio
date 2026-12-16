@@ -613,3 +613,8 @@ html.lm-dark .lm-riso__pieces.has-slide > .slide-ind { background: var(--lm-gold
 
 /* no droplets under the nav in Lamiak mode */
 html.lm-dark .lm-drips { display: none !important; }
+
+/* Small phones: the three case-study tabs share the width instead of overflowing */
+@media (max-width: 380px) {
+  .lm-tabs button { flex: 1 1 0; min-width: 0; padding: 9px 6px; font-size: 12.5px; white-space: normal; text-align: center; }
+}
