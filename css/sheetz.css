@@ -3,7 +3,7 @@
 
 .sb { width: min(1500px, calc(100vw - 112px)); display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
-.sb-frame { position: relative; width: var(--frame-w, 100%); margin: -3% auto 0; padding: 3% 0 5%; overflow: hidden; }
+.sb-frame { position: relative; width: var(--frame-w, 100%); margin: 10px auto 0; padding: 3% 0 5%; overflow: hidden; }
 
 /* the open book = two 12 × 6 pages side by side; sizes inside use cqw of the book */
 .sb-book {
