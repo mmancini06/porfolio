@@ -94,6 +94,7 @@
     var n = pageAt(v, side);
     count.textContent = parts[n] || "";
     range.value = v;
+    range.style.setProperty("--pct", (v / L * 100).toFixed(2) + "%");
     if (!animate) { void book.offsetWidth; book.classList.remove("no-anim"); }
   }
 

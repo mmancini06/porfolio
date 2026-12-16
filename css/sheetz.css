@@ -79,7 +79,22 @@
 /* controls */
 .sb-controls { display: flex; align-items: center; gap: 16px; color: var(--white); }
 .sb-count { min-width: 120px; text-align: center; font-family: var(--font-narrow); font-size: 16px; letter-spacing: .06em; }
-.sb-range { width: min(420px, 80%); accent-color: #c32034; }
+.sb-range { width: min(420px, 80%); height: 44px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.sb-range:focus { outline: none; }
+.sb-range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #c32034 var(--pct, 0%), rgba(255,255,255,.85) var(--pct, 0%)); }
+.sb-range::-moz-range-track { height: 8px; border-radius: 4px; background: rgba(255,255,255,.85); }
+.sb-range::-moz-range-progress { height: 8px; border-radius: 4px; background: #c32034; }
+/* the handle is a Sheetz Freak head */
+.sb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; margin-top: -18px; border: 0;
+  background: url("../assets/sheetz/freak-head.png") center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3));
+  transition: transform .2s cubic-bezier(.34, 1.5, .64, 1); }
+.sb-range::-moz-range-thumb { width: 44px; height: 44px; border: 0; border-radius: 0; background: url("../assets/sheetz/freak-head.png") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); transition: transform .2s cubic-bezier(.34, 1.5, .64, 1); }
+.sb-range:hover::-webkit-slider-thumb { transform: scale(1.12) rotate(-8deg); }
+.sb-range:hover::-moz-range-thumb { transform: scale(1.12) rotate(-8deg); }
+.sb-range:active::-webkit-slider-thumb { transform: scale(1.2) rotate(10deg); }
+.sb-range:active::-moz-range-thumb { transform: scale(1.2) rotate(10deg); }
+.sb-range:focus-visible::-webkit-slider-thumb { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
 .sb-hint { color: var(--white); opacity: .8; font-size: 14px; line-height: 1.6; margin: -6px auto 0; max-width: 640px; text-align: center; text-wrap: balance; }
 @media (max-width: 600px) { .sb-hint br { display: none; } }
 
