@@ -466,3 +466,19 @@
 
   setTheme(root.classList.contains("lm-dark") ? "dark" : "light", false);
 })();
+
+// "Back to top" on the Lamiak page lands on the section tabs, not the very top
+(function () {
+  var link = document.querySelector("[data-lm-top]"), bar = document.querySelector(".lm-tabs");
+  if (!link || !bar) return;
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    var prev = bar.style.position;
+    bar.style.position = "static";                  // measure where the sticky bar normally sits
+    var y = bar.getBoundingClientRect().top + window.scrollY - 48;
+    bar.style.position = prev;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+    var sel = bar.querySelector('[aria-selected="true"]'); if (sel) sel.focus({ preventScroll: true });
+  });
+})();
