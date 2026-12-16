@@ -202,8 +202,9 @@
   layer.className = "sz-layer"; layer.setAttribute("aria-hidden", "true");
   document.body.appendChild(layer);
   var resetBtn = document.createElement("button");
-  resetBtn.className = "sb-reset"; resetBtn.type = "button"; resetBtn.textContent = "Put the stickers back"; resetBtn.hidden = true;
-  root.appendChild(resetBtn);
+  resetBtn.className = "sz-recall"; resetBtn.type = "button"; resetBtn.hidden = true;
+  resetBtn.innerHTML = '<span class="sz-recall__icon" aria-hidden="true">↩</span> Call stickers back';
+  document.body.appendChild(resetBtn);
   var KEY = "sheetz-stickers", saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} resetBtn.hidden = !Object.keys(saved).length; }
@@ -305,13 +306,35 @@
   window.addEventListener("resize", function () {
     Object.keys(placed).forEach(function (id) { var k = saved[id]; if (k) { placed[id].x = k.cx + docMid(); pose(placed[id], 0, 1); } });
   });
+  // call them back: open the book at the sticker sheet and fly each one home
+  var stickerView = sheets.findIndex(function (sh) { return sh[0] === 29; });
   resetBtn.addEventListener("click", function () {
-    Object.keys(placed).forEach(function (id) {
-      var p = placed[id];
-      p.el.animate([{ opacity: 1 }, { opacity: 0, transform: p.el.style.transform + " scale(.6)" }], { duration: reduce ? 0 : 260 }).finished.then(function () { p.el.remove(); });
-      onSheet[id].classList.remove("is-peeled");
-    });
-    placed = {}; saved = {}; save();
+    var ids = Object.keys(placed);
+    if (!ids.length) return;
+    resetBtn.hidden = true;
+    if (v !== stickerView || side !== "R") jump(stickerView);
+    side = "R"; place(false);
+    var r = book.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) frame.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    setTimeout(function () {
+      ids.forEach(function (id, n) {
+        var p = placed[id], home = onSheet[id], t = home.getBoundingClientRect();
+        var sc = t.width / p.w, h = p.el.offsetHeight;
+        var tx = t.left + window.scrollX - p.w * (1 - sc) / 2, ty = t.top + window.scrollY - h * (1 - sc) / 2;
+        var from = p.el.style.transform;
+        var mid = "translate(" + ((p.x + tx) / 2) + "px," + (Math.min(p.y, ty) - 80) + "px) rotate(" + (p.r + 12) + "deg) scale(1.12)";
+        var to = "translate(" + tx + "px," + ty + "px) rotate(0deg) scale(" + sc + ")";
+        p.el.classList.add("is-held");
+        p.el.animate([{ transform: from }, { transform: mid, offset: 0.45 }, { transform: to }],
+          { duration: reduce ? 0 : 700, delay: reduce ? 0 : n * 90, easing: "cubic-bezier(.5, 0, .25, 1)", fill: "forwards" })
+          .finished.then(function () {
+            home.classList.remove("is-peeled");
+            home.animate([{ transform: "scale(1.06)" }, { transform: "scale(.97)" }, { transform: "scale(1)" }], { duration: reduce ? 0 : 260 });
+            p.el.remove();
+          });
+      });
+      placed = {}; saved = {}; save();
+    }, reduce ? 0 : 450);
   });
   restore();
 
