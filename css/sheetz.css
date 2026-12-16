@@ -100,9 +100,15 @@ html, body { overflow-x: clip; }
 /* ---- page 29: a real sticker sheet ---- */
 .sb-stickers { position: absolute; inset: 0; z-index: 2; }
 .sb-face .sb-sticker { position: absolute; height: auto; object-fit: contain; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
-  filter: drop-shadow(0 .06cqw .08cqw rgba(0,0,0,.25)); transition: transform .25s ease, filter .25s ease; transform-origin: 20% 80%; }
+  filter: drop-shadow(0 .06cqw .08cqw rgba(0,0,0,.25)); transform-origin: 12% 88%;
+  transition: transform .45s cubic-bezier(.34, 1.5, .64, 1), filter .35s ease; }
 @media (hover: hover) {
-  .sb-face .sb-sticker:hover { transform: translateY(-.25cqw) rotate(-2deg) scale(1.02); filter: drop-shadow(0 .5cqw .45cqw rgba(0,0,0,.3)); }
+  /* hover: the sticker starts to peel, its top corner lifting off the sheet */
+  .sb-face .sb-sticker:hover { transform: perspective(500px) rotateX(16deg) rotateY(-14deg) rotateZ(-2deg) translateZ(6px);
+    filter: drop-shadow(.25cqw .55cqw .45cqw rgba(0,0,0,.32)); }
+  .sz-sticker img, .sz-gloss { transform-origin: 12% 88%; transition: transform .45s cubic-bezier(.34, 1.5, .64, 1), filter .35s ease; }
+  .sz-sticker:not(.is-held):hover img, .sz-sticker:not(.is-held):hover .sz-gloss { transform: perspective(500px) rotateX(16deg) rotateY(-14deg) rotateZ(-2deg) translateZ(6px);
+    filter: drop-shadow(5px 12px 10px rgba(0,0,0,.3)); }
 }
 .sb-face .sb-sticker.is-peeled { visibility: hidden; }
 
@@ -116,7 +122,7 @@ html, body { overflow-x: clip; }
 .sz-gloss { position: absolute; inset: 0; pointer-events: none;
   -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
   background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 60%) 120% 0 / 300% 100% no-repeat;
-  transition: background-position .9s ease; }
+  transition: background-position .9s ease, transform .45s cubic-bezier(.34, 1.5, .64, 1); }
 .sz-sticker:hover .sz-gloss { background-position: -20% 0; }
 
 .sz-move--bounce { animation-name: sz-bounce; animation-duration: 1.6s; }
