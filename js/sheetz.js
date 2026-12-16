@@ -28,10 +28,21 @@
     24: "Ad Campaign · Instagram", 25: "Ad Campaign · Billboard", 26: "Ad Campaign · Magazine", 27: "Ad Campaign · Web Banners",
     v: "Logo on Parchment", 29: "Sticker Sheet", 30: "Back Cover" };
 
+  // page 29's stickers, cut out along their die lines: [left %, top %, width %, how it moves once stuck down]
+  var STICKERS = [[56.375, 3.062, 31.469, "sway"], [19.781, 4.688, 18.281, "float"], [4.031, 8.125, 18.188, "rock"],
+    [36.375, 8.125, 18.188, "drive"], [11.094, 28.938, 20.875, "sway"], [70.531, 39.688, 25.969, "float"],
+    [29.656, 40.438, 13.656, "wiggle"], [45.25, 41.125, 16.75, "wave"], [4.156, 53, 13.625, "bounce"],
+    [17.25, 64.062, 15.375, "bounce"], [60.188, 65.312, 35.781, "pulse"], [38.75, 71.062, 19.375, "bounce"]];
+  function stickerSrc(i) { return "assets/sheetz/stickers/sticker-" + String(i + 1).padStart(2, "0") + ".png"; }
+
   function file(n) { return "assets/sheetz/page-" + String(n).padStart(2, "0") + ".jpg"; }
   function face(side, n) {
     var cls = "sb-face sb-" + side, inner = "";
     if (n === "v") inner = '<img data-src="assets/sheetz/page-28-vellum.png" alt="' + (side === "front" ? "Page 28, the logo printed on vellum" : "") + '" draggable="false">';
+    else if (n === 29) inner = '<img data-src="assets/sheetz/page-29-empty.jpg" alt="Page 29: a sheet of Sheetz stickers you can peel off" draggable="false">' +
+      '<div class="sb-stickers">' + STICKERS.map(function (k, i) {
+        return '<img class="sb-sticker" data-id="' + i + '" data-src="' + stickerSrc(i) + '" alt="" draggable="false" style="left:' + k[0] + '%;top:' + k[1] + '%;width:' + k[2] + '%">';
+      }).join("") + '</div>';
     else if (n) inner = '<img data-src="' + file(n) + '" alt="Page ' + n + ': ' + parts[n] + '" draggable="false">';
     else cls += " is-blank";
     return '<div class="' + cls + '">' + inner + '</div>';
@@ -158,9 +169,9 @@
   range.max = L;
   range.addEventListener("input", function () { jump(+range.value); });
 
-  var swiped = false;
+  var swiped = false, peeling = false;
   book.addEventListener("click", function (e) {
-    if (swiped) return;
+    if (swiped || peeling) return;
     var r = frame.getBoundingClientRect();
     if (e.clientX - r.left < r.width * 0.3) prev(); else next();
   });
@@ -185,6 +196,124 @@
     if (s[0] === want || (want === 28 && s[0] === "v")) { v = i; side = "R"; }
     if (s[1] === want) { v = i + 1; side = "L"; }
   });
+
+  // ---- stickers: peel one off page 29, carry it anywhere on the page and stick it down ----
+  var layer = document.createElement("div");
+  layer.className = "sz-layer"; layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  var resetBtn = document.createElement("button");
+  resetBtn.className = "sb-reset"; resetBtn.type = "button"; resetBtn.textContent = "Put the stickers back"; resetBtn.hidden = true;
+  root.appendChild(resetBtn);
+  var KEY = "sheetz-stickers", saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} resetBtn.hidden = !Object.keys(saved).length; }
+  var onSheet = {};
+  book.querySelectorAll(".sb-sticker").forEach(function (el) { onSheet[el.dataset.id] = el; });
+  var placed = {};   // id -> { el, x, y, r }
+  function docMid() { return document.documentElement.clientWidth / 2; }
+  function pose(p, tilt, scale) {
+    p.el.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px) rotate(" + (p.r + tilt).toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+  }
+  function makePlaced(id, w) {
+    var el = document.createElement("div");
+    el.className = "sz-sticker"; el.style.width = w + "px";
+    var src = stickerSrc(+id);
+    el.innerHTML = '<div class="sz-move sz-move--' + STICKERS[id][3] + '" style="animation-delay:' + (-Math.random() * 5).toFixed(2) + 's">' +
+      '<img src="' + src + '" alt="" draggable="false"><span class="sz-gloss" style="--m:url(' + src + ')"></span></div>';
+    layer.appendChild(el);
+    var p = placed[id] = { el: el, x: 0, y: 0, r: 0, w: w };
+    el.addEventListener("pointerdown", function (e) { hold(e, id, null); });
+    return p;
+  }
+
+  var held = null;
+  function hold(e, id, sheetEl) {
+    if (e.button > 0 || busy) return;
+    e.preventDefault(); e.stopPropagation();
+    peeling = true;
+    held = { id: id, sheetEl: sheetEl, sx: e.pageX, sy: e.pageY, lx: e.pageX, vel: 0, tilt: 0, scale: 1, moved: false, p: placed[id] || null };
+    window.addEventListener("pointermove", drag);
+    window.addEventListener("pointerup", drop);
+    window.addEventListener("pointercancel", drop);
+  }
+  function lift(h, e) {
+    if (!h.p) {   // first pull: it comes off the sheet
+      var r = h.sheetEl.getBoundingClientRect();
+      h.p = makePlaced(h.id, r.width);
+      h.p.x = r.left + window.scrollX; h.p.y = r.top + window.scrollY; h.p.r = 0;
+      h.sheetEl.classList.add("is-peeled");
+      h.target = (Math.random() * 16 - 8);
+    } else h.target = h.p.r;
+    h.ox = h.sx - h.p.x; h.oy = h.sy - h.p.y;
+    h.p.el.classList.add("is-held");
+    layer.appendChild(h.p.el);   // on top of the others
+    (function loop() {
+      if (held !== h) return;
+      h.vel *= 0.82;
+      h.tilt += (Math.max(-22, Math.min(22, h.vel * 1.4)) - h.tilt) * 0.18;
+      h.scale += (1.12 - h.scale) * 0.25;
+      h.p.r += (h.target - h.p.r) * 0.15;
+      pose(h.p, h.tilt, h.scale);
+      requestAnimationFrame(loop);
+    })();
+  }
+  function drag(e) {
+    var h = held; if (!h) return;
+    if (!h.moved) {
+      if (Math.abs(e.pageX - h.sx) + Math.abs(e.pageY - h.sy) < 6) return;
+      h.moved = true; lift(h, e);
+    }
+    h.vel += (e.pageX - h.lx) * 0.5; h.lx = e.pageX;
+    h.p.x = e.pageX - h.ox; h.p.y = e.pageY - h.oy;
+  }
+  function drop() {
+    var h = held; held = null;
+    window.removeEventListener("pointermove", drag);
+    window.removeEventListener("pointerup", drop);
+    window.removeEventListener("pointercancel", drop);
+    setTimeout(function () { peeling = false; }, 0);
+    if (!h) return;
+    if (!h.moved) {   // just a tap: give it a little wiggle so it looks peelable
+      var el = h.sheetEl || h.p.el.querySelector(".sz-move");
+      el.animate([{ transform: "rotate(0)" }, { transform: "rotate(-6deg) scale(1.04)" }, { transform: "rotate(4deg)" }, { transform: "rotate(0)" }], { duration: 420, easing: "ease-out" });
+      return;
+    }
+    var p = h.p;
+    p.r = p.r + h.tilt * 0.3;
+    p.el.classList.remove("is-held");
+    var to = "translate(" + p.x + "px," + p.y + "px) rotate(" + p.r + "deg) ";
+    p.el.animate([{ transform: to + "scale(" + h.scale + ")" }, { transform: to + "scale(.95)", offset: 0.55 }, { transform: to + "scale(1.02)", offset: 0.8 }, { transform: to + "scale(1)" }],
+      { duration: reduce ? 0 : 380, easing: "ease-out" });
+    pose(p, 0, 1);
+    saved[h.id] = { cx: Math.round(p.x - docMid()), y: Math.round(p.y), r: +p.r.toFixed(2), w: Math.round(p.w) };
+    save();
+  }
+  Object.keys(onSheet).forEach(function (id) {
+    var el = onSheet[id];
+    el.addEventListener("pointerdown", function (e) { if (!el.classList.contains("is-peeled")) hold(e, id, el); });
+    ["click", "touchstart", "touchend"].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+  });
+  function restore() {
+    Object.keys(saved).forEach(function (id) {
+      var k = saved[id]; if (!onSheet[id]) return;
+      var p = placed[id] || makePlaced(id, k.w);
+      p.x = k.cx + docMid(); p.y = k.y; p.r = k.r; pose(p, 0, 1);
+      onSheet[id].classList.add("is-peeled");
+    });
+    save();
+  }
+  window.addEventListener("resize", function () {
+    Object.keys(placed).forEach(function (id) { var k = saved[id]; if (k) { placed[id].x = k.cx + docMid(); pose(placed[id], 0, 1); } });
+  });
+  resetBtn.addEventListener("click", function () {
+    Object.keys(placed).forEach(function (id) {
+      var p = placed[id];
+      p.el.animate([{ opacity: 1 }, { opacity: 0, transform: p.el.style.transform + " scale(.6)" }], { duration: reduce ? 0 : 260 }).finished.then(function () { p.el.remove(); });
+      onSheet[id].classList.remove("is-peeled");
+    });
+    placed = {}; saved = {}; save();
+  });
+  restore();
 
   window.addEventListener("resize", fit);
   fit();

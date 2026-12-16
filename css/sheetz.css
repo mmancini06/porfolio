@@ -88,3 +88,48 @@
 /* keep the nav above the book, and stop a turning page from widening the page */
 .site-header { position: relative; z-index: 50; }
 html, body { overflow-x: clip; }
+
+/* ---- page 29: a real sticker sheet ---- */
+.sb-stickers { position: absolute; inset: 0; z-index: 2; }
+.sb-face .sb-sticker { position: absolute; height: auto; object-fit: contain; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 .06cqw .08cqw rgba(0,0,0,.25)); transition: transform .25s ease, filter .25s ease; transform-origin: 20% 80%; }
+@media (hover: hover) {
+  .sb-face .sb-sticker:hover { transform: translateY(-.25cqw) rotate(-2deg) scale(1.02); filter: drop-shadow(0 .5cqw .45cqw rgba(0,0,0,.3)); }
+}
+.sb-face .sb-sticker.is-peeled { visibility: hidden; }
+
+.sz-layer { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 60; pointer-events: none; }
+.sz-sticker { position: absolute; top: 0; left: 0; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+.sz-sticker img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)); transition: filter .3s ease; }
+.sz-sticker.is-held { cursor: grabbing; }
+.sz-sticker.is-held img { filter: drop-shadow(0 22px 18px rgba(0,0,0,.3)); }
+.sz-sticker.is-held .sz-move { animation-play-state: paused; }
+.sz-move { position: relative; transform-origin: 50% 85%; animation: 3.2s ease-in-out infinite both; }
+.sz-gloss { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 60%) 120% 0 / 300% 100% no-repeat;
+  transition: background-position .9s ease; }
+.sz-sticker:hover .sz-gloss { background-position: -20% 0; }
+
+.sz-move--bounce { animation-name: sz-bounce; animation-duration: 1.6s; }
+.sz-move--wiggle { animation-name: sz-wiggle; animation-duration: 1.8s; }
+.sz-move--wave { animation-name: sz-wave; animation-duration: 2.2s; transform-origin: 60% 80%; }
+.sz-move--rock { animation-name: sz-rock; animation-duration: 3s; }
+.sz-move--drive { animation-name: sz-drive; animation-duration: .9s; }
+.sz-move--sway { animation-name: sz-sway; animation-duration: 4s; }
+.sz-move--float { animation-name: sz-float; animation-duration: 3.4s; }
+.sz-move--pulse { animation-name: sz-pulse; animation-duration: 2.4s; transform-origin: 50% 50%; }
+@keyframes sz-bounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 35% { transform: translateY(-9%) scale(.98, 1.03); } 55% { transform: translateY(0) scale(1.04, .95); } 70% { transform: translateY(-2%) scale(1, 1); } }
+@keyframes sz-wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes sz-wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-7deg); } 80% { transform: rotate(5deg); } 90% { transform: rotate(-4deg); } }
+@keyframes sz-rock { 0%, 100% { transform: rotate(-5deg) translateX(0); } 50% { transform: rotate(4deg) translateX(2%); } }
+@keyframes sz-drive { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(1.5%, -1.5%) rotate(-1.5deg); } 50% { transform: translate(0, 0) rotate(.5deg); } 75% { transform: translate(-1.5%, -1%) rotate(1.5deg); } }
+@keyframes sz-sway { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes sz-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6%) rotate(1deg); } }
+@keyframes sz-pulse { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.07) rotate(-2deg); } 30% { transform: scale(.98) rotate(1deg); } 45% { transform: scale(1); } }
+
+.sb-reset { font: inherit; font-size: 14px; color: var(--white); background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.sb-reset:hover { background: rgba(255,255,255,.3); }
+@media (prefers-reduced-motion: reduce) {
+  .sz-move { animation: none; }
+}
