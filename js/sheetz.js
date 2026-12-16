@@ -59,7 +59,9 @@
     var top = frame.getBoundingClientRect().top + window.scrollY;
     var maxH = Math.max(150, window.innerHeight - Math.min(top, 300) - 160);
     frame.style.setProperty("--frame-w", Math.round(Math.min(root.clientWidth, maxH * 2)) + "px");
-    book.style.setProperty("--loops", Math.max(8, Math.round(book.clientHeight / 22)));
+    var loops = Math.max(8, Math.round(book.clientHeight / 22));
+    book.style.setProperty("--loops", loops);
+    drawCoil(loops);
     place(false);
   }
 
@@ -81,6 +83,36 @@
     count.textContent = parts[n] || "";
     range.value = v;
     if (!animate) { void book.offsetWidth; book.classList.remove("no-anim"); }
+  }
+
+  // the coil: one wire loop per hole pair, each a little different, like real bent wire
+  var coil = root.querySelector(".sb-coil"), coilFor = 0;
+  function drawCoil(n) {
+    if (!coil || n === coilFor) return;
+    coilFor = n;
+    var seed = 7;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var j = function (a) { return ((rnd() * 2 - 1) * a).toFixed(2); };
+    var out = "";
+    for (var k = 0; k < n; k++) {
+      var y = k * 30 + 16 + +j(.7);
+      var x1 = 7 + +j(.5), x2 = 47 + +j(.5);
+      var lift = 1 + +j(1.6), tilt = +j(1.4);
+      var d = "M" + x1 + " " + y + " C " + (x1 + 2) + " " + (y - 15 + lift + tilt) + ", " + (x2 - 2) + " " + (y - 15 + lift - tilt) + ", " + x2 + " " + y;
+      var shine = (.55 + rnd() * .4).toFixed(2);
+      out +=
+        '<ellipse cx="' + x1 + '" cy="' + (y + .4) + '" rx="4.2" ry="3.4" fill="#000" fill-opacity=".55"/>' +
+        '<ellipse cx="' + x2 + '" cy="' + (y + .4) + '" rx="4.2" ry="3.4" fill="#000" fill-opacity=".55"/>' +
+        '<path d="' + d + '" transform="translate(1.2 2.4)" stroke="#000" stroke-opacity=".28" stroke-width="7"/>' +
+        '<path d="' + d + '" stroke="#262626" stroke-width="6.4"/>' +
+        '<path d="' + d + '" stroke="url(#w)" stroke-width="4.4"/>' +
+        '<path d="' + d + '" transform="translate(0 -1.1)" stroke="#fff" stroke-opacity="' + shine + '" stroke-width="1.1" stroke-dasharray="4 3 26 40"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 ' + n * 30 + '" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="w" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".3" stop-color="#e9e9e9"/>' +
+      '<stop offset=".55" stop-color="#b4b4b4"/><stop offset=".8" stop-color="#d9d9d9"/><stop offset="1" stop-color="#4d4d4d"/></linearGradient></defs>' +
+      '<g fill="none" stroke-linecap="round">' + out + '</g></svg>';
+    coil.style.background = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 0 0 / 100% 100% no-repeat';
   }
 
   // a plain, smooth turn around the coil
