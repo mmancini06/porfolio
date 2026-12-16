@@ -79,24 +79,19 @@
 /* controls */
 .sb-controls { display: flex; align-items: center; gap: 16px; color: var(--white); }
 .sb-count { min-width: 120px; text-align: center; font-family: var(--font-narrow); font-size: 16px; letter-spacing: .06em; }
-.sb-range { width: min(420px, 80%); height: 36px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.sb-range { width: min(420px, 80%); height: 28px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .sb-range:focus { outline: none; }
 .sb-range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #c32034 var(--pct, 0%), rgba(255,255,255,.85) var(--pct, 0%)); }
 .sb-range::-moz-range-track { height: 8px; border-radius: 4px; background: rgba(255,255,255,.85); }
 .sb-range::-moz-range-progress { height: 8px; border-radius: 4px; background: #c32034; }
-/* the handle is a Sheetz Freak head */
-.sb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border: 0;
-  background: url("../assets/sheetz/freak-head.png") center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3));
+/* the handle: a plain red dot */
+.sb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6px; border: 0; border-radius: 50%;
+  background: #c32034; box-shadow: 0 2px 5px rgba(0,0,0,.25); transition: transform .2s cubic-bezier(.34, 1.5, .64, 1); }
+.sb-range::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #c32034; box-shadow: 0 2px 5px rgba(0,0,0,.25);
   transition: transform .2s cubic-bezier(.34, 1.5, .64, 1); }
-.sb-range::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 0; background: url("../assets/sheetz/freak-head.png") center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); transition: transform .2s cubic-bezier(.34, 1.5, .64, 1); }
-.sb-range:hover::-webkit-slider-thumb { animation: fh-wiggle .7s ease-in-out infinite; }
-.sb-range:hover::-moz-range-thumb { animation: fh-wiggle .7s ease-in-out infinite; }
-.sb-range:active::-webkit-slider-thumb { animation: fh-squish .35s ease-in-out infinite alternate; }
-.sb-range:active::-moz-range-thumb { animation: fh-squish .35s ease-in-out infinite alternate; }
-@keyframes fh-wiggle { 0%, 100% { transform: scale(1.18) rotate(0); } 25% { transform: scale(1.18) rotate(-12deg) translateY(-2px); } 75% { transform: scale(1.18) rotate(12deg) translateY(-2px); } }
-@keyframes fh-squish { from { transform: scale(1.25, 1.1) rotate(-6deg); } to { transform: scale(1.1, 1.25) rotate(6deg); } }
-.sb-range:focus-visible::-webkit-slider-thumb { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+.sb-range:hover::-webkit-slider-thumb { transform: scale(1.2); }
+.sb-range:hover::-moz-range-thumb { transform: scale(1.2); }
+.sb-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 2px 5px rgba(0,0,0,.25); }
 .sb-hint { color: var(--white); opacity: .8; font-size: 14px; line-height: 1.6; margin: -6px auto 0; max-width: 640px; text-align: center; text-wrap: balance; }
 @media (max-width: 600px) { .sb-hint br { display: none; } }
 
