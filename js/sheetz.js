@@ -203,9 +203,12 @@
   document.body.appendChild(layer);
   var resetBtn = document.createElement("button");
   resetBtn.className = "sz-recall"; resetBtn.type = "button"; resetBtn.hidden = true;
-  resetBtn.innerHTML = '<span class="sz-recall__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20">' +
-    '<path d="M3 8.5h9.5V6.2H20a1 1 0 0 1 1 1v2.6a1 1 0 0 1-1 1h-2.3A6.2 6.2 0 1 1 3 8.5z" fill="currentColor"/>' +
-    '<circle cx="9.1" cy="13.6" r="2.2" fill="#fff"/><path d="M2.5 6.2 1 4.4M5.2 4.9 4.6 2.6M8 4.6l.3-2.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span> Call stickers back';
+  resetBtn.innerHTML = '<span class="sz-recall__icon" aria-hidden="true"><svg viewBox="1 -.8 24 24" width="22" height="22">' +
+    '<circle cx="3.6" cy="6.9" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+    '<circle cx="9" cy="12.6" r="6.3" fill="currentColor"/>' +
+    '<path d="M9 6.3h12a1.6 1.6 0 0 1 1.6 1.6v2.2a1.6 1.6 0 0 1-1.6 1.6h-7z" fill="currentColor"/>' +
+    '<path d="M11.6 6.3h3.2l-1 2.1h-2.2z" fill="#fff"/>' +
+    '<circle cx="9" cy="12.6" r="2.3" fill="#fff"/></svg></span> Call stickers back';
   document.body.appendChild(resetBtn);
   var KEY = "sheetz-stickers", saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
