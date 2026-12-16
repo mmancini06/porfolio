@@ -80,7 +80,8 @@
 .sb-controls { display: flex; align-items: center; gap: 16px; color: var(--white); }
 .sb-count { min-width: 120px; text-align: center; font-family: var(--font-narrow); font-size: 16px; letter-spacing: .06em; }
 .sb-range { width: min(420px, 80%); accent-color: #c32034; }
-.sb-hint { color: var(--white); opacity: .8; font-size: 14px; margin: -6px 0 0; text-align: center; }
+.sb-hint { color: var(--white); opacity: .8; font-size: 14px; line-height: 1.6; margin: -6px auto 0; max-width: 640px; text-align: center; text-wrap: balance; }
+@media (max-width: 600px) { .sb-hint br { display: none; } }
 
 @media (max-width: 820px) {
   .sb-side { width: 36px; height: 36px; font-size: 16px; background: rgba(0,0,0,.32); }
