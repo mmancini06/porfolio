@@ -1,4 +1,4 @@
-// Sheetz brand book: spiral-bound flipbook. Pages turn up and over the coil along the top edge.
+// Sheetz brand book: spiral-bound flipbook. Pages turn over the coil along the left edge.
 (function () {
   var root = document.querySelector("[data-flipbook]");
   if (!root) return;
@@ -25,8 +25,8 @@
     pages[i].querySelectorAll("img").forEach(function (im) { if (!im.src) im.src = src(i); });
   }
 
-  // loops along the top: about one every 32px of book width, matching the punched holes
-  function sizeCoil() { book.style.setProperty("--loops", Math.max(14, Math.round(book.clientWidth / 32))); }
+  // loops down the left edge: about one every 30px of book height, matching the punched holes
+  function sizeCoil() { book.style.setProperty("--loops", Math.max(7, Math.round(book.clientHeight / 30))); }
   sizeCoil(); window.addEventListener("resize", sizeCoil);
 
   function render(animate) {
