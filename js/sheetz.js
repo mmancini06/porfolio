@@ -326,26 +326,26 @@
       if (navigator.audioSession) navigator.audioSession.type = "playback";
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       var play = function () {
-        var t = audio.currentTime + .02, out = audio.createGain();
+        // one short, bright chirp: a quick pitch flick up with a fast warble and a snap off
+        var t = audio.currentTime + .01, out = audio.createGain();
         out.gain.value = .9; out.connect(audio.destination);
-        // the pea rattling: a fast warble on a bright tone, with a little breath of noise
-        [[2350, 1], [3520, .35]].forEach(function (tone) {
+        [[2700, 1], [4050, .3]].forEach(function (tone) {
           var o = audio.createOscillator(), g = audio.createGain(), lfo = audio.createOscillator(), depth = audio.createGain();
           o.type = "sine";
-          o.frequency.setValueAtTime(tone[0] * .92, t); o.frequency.exponentialRampToValueAtTime(tone[0], t + .06);
-          lfo.type = "square"; lfo.frequency.value = 32; depth.gain.value = tone[0] * .05;
+          o.frequency.setValueAtTime(tone[0] * .8, t); o.frequency.exponentialRampToValueAtTime(tone[0] * 1.06, t + .05);
+          o.frequency.exponentialRampToValueAtTime(tone[0], t + .16);
+          lfo.type = "square"; lfo.frequency.value = 45; depth.gain.value = tone[0] * .04;
           lfo.connect(depth); depth.connect(o.frequency);
-          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22 * tone[1], t + .025);
-          g.gain.setValueAtTime(.22 * tone[1], t + .38); g.gain.exponentialRampToValueAtTime(.0001, t + .55);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.26 * tone[1], t + .008);
+          g.gain.setValueAtTime(.26 * tone[1], t + .12); g.gain.exponentialRampToValueAtTime(.0001, t + .18);
           o.connect(g); g.connect(out);
-          o.start(t); lfo.start(t); o.stop(t + .56); lfo.stop(t + .56);
+          o.start(t); lfo.start(t); o.stop(t + .19); lfo.stop(t + .19);
         });
-        var len = Math.floor(audio.sampleRate * .5), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
-        for (var k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+        var len = Math.floor(audio.sampleRate * .06), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
+        for (var k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / len);
         var nz = audio.createBufferSource(), bp = audio.createBiquadFilter(), ng = audio.createGain();
-        nz.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 1.2;
-        ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(.05, t + .02); ng.gain.exponentialRampToValueAtTime(.0001, t + .5);
-        nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t); nz.stop(t + .5);
+        nz.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 3000; bp.Q.value = 1.5; ng.gain.value = .08;
+        nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t);
       };
       if (audio.state === "suspended") audio.resume().then(play, play); else play();
     } catch (e) {}
@@ -371,7 +371,7 @@
         { transform: "translate(0, 0) scale(1, 1)" }
       ], { duration: 560, delay: Math.random() * 90, easing: "ease-out" });
     });
-    setTimeout(function () { resetBtn.hidden = true; resetBtn.classList.remove("is-tooting"); }, reduce ? 0 : 900);
+    setTimeout(function () { resetBtn.hidden = true; resetBtn.classList.remove("is-tooting"); }, reduce ? 0 : 600);
     if (v !== stickerView || side !== "R") jump(stickerView);
     side = "R"; place(false);
     var r = book.getBoundingClientRect();
