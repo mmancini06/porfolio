@@ -355,6 +355,21 @@
     if (!ids.length || recalling) return;
     recalling = true;
     toot();
+    // startled by the whistle: a crouch, a scared hop straight up, a shaky landing
+    if (!reduce) ids.forEach(function (id) {
+      var mv = placed[id].el.querySelector(".sz-move"), up = 26 + Math.random() * 14;
+      mv.animate([
+        { transform: "translate(0, 0) scale(1, 1)" },
+        { transform: "translate(0, 4%) scale(1.12, .84)", offset: .12 },
+        { transform: "translate(0, -" + up + "%) scale(.9, 1.14) rotate(-4deg)", offset: .38 },
+        { transform: "translate(0, -" + (up * .8) + "%) scale(1, 1) rotate(3deg)", offset: .5 },
+        { transform: "translate(0, 3%) scale(1.1, .88)", offset: .68 },
+        { transform: "translate(-3%, 0) rotate(-3deg)", offset: .76 },
+        { transform: "translate(3%, 0) rotate(3deg)", offset: .84 },
+        { transform: "translate(-2%, 0) rotate(-2deg)", offset: .92 },
+        { transform: "translate(0, 0) scale(1, 1)" }
+      ], { duration: 560, delay: Math.random() * 90, easing: "ease-out" });
+    });
     setTimeout(function () { resetBtn.hidden = true; resetBtn.classList.remove("is-tooting"); }, reduce ? 0 : 900);
     if (v !== stickerView || side !== "R") jump(stickerView);
     side = "R"; place(false);
@@ -378,7 +393,7 @@
           });
       });
       placed = {}; saved = {}; save(); recalling = false;
-    }, reduce ? 0 : 450);
+    }, reduce ? 0 : 680);
   });
   restore();
 
