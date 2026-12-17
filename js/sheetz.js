@@ -33,13 +33,13 @@
     [36.375, 8.125, 18.188, "drive"], [11.094, 28.938, 20.875, "sway"], [70.531, 39.688, 25.969, "float"],
     [29.656, 40.438, 13.656, "wiggle"], [45.25, 41.125, 16.75, "wave"], [4.156, 53, 13.625, "bounce"],
     [17.25, 64.062, 15.375, "bounce"], [60.188, 65.312, 35.781, "pulse"], [38.75, 71.062, 19.375, "bounce"]];
-  function stickerSrc(i) { return "assets/sheetz/stickers/sticker-" + String(i + 1).padStart(2, "0") + ".png"; }
+  function stickerSrc(i) { return "assets/sheetz/stickers/sticker-" + String(i + 1).padStart(2, "0") + ".png?v=3"; }
 
-  function file(n) { return "assets/sheetz/page-" + String(n).padStart(2, "0") + ".jpg?v=2"; }
+  function file(n) { return "assets/sheetz/page-" + String(n).padStart(2, "0") + ".jpg?v=3"; }
   function face(side, n) {
     var cls = "sb-face sb-" + side, inner = "";
-    if (n === "v") inner = '<img data-src="assets/sheetz/page-28-vellum.png" alt="' + (side === "front" ? "Page 28, the logo printed on vellum" : "") + '" draggable="false">';
-    else if (n === 29) inner = '<img data-src="assets/sheetz/page-29-empty.jpg" alt="Page 29: a sheet of Sheetz stickers you can peel off" draggable="false">' +
+    if (n === "v") inner = '<img data-src="assets/sheetz/page-28-vellum.png?v=3" alt="' + (side === "front" ? "Page 28, the logo printed on vellum" : "") + '" draggable="false">';
+    else if (n === 29) inner = '<img data-src="assets/sheetz/page-29-empty.jpg?v=3" alt="Page 29: a sheet of Sheetz stickers you can peel off" draggable="false">' +
       '<div class="sb-stickers">' + STICKERS.map(function (k, i) {
         return '<img class="sb-sticker" data-id="' + i + '" data-src="' + stickerSrc(i) + '" alt="" draggable="false" style="left:' + k[0] + '%;top:' + k[1] + '%;width:' + k[2] + '%">';
       }).join("") + '</div>';
